@@ -11,7 +11,7 @@
 <script>
   (function () {
     /* Determine repository base path for GitHub Pages project sites (https://<user>.github.io/<repo>/)
-       vs custom root domains (https://el-peak.cloud/).
+       vs custom root domains.
        Only inject base href on github.io to prevent breaking file:// and custom domains. */
     if (window.location.protocol.indexOf('http') === 0 && window.location.hostname.indexOf('github.io') !== -1) {
       var parts = window.location.pathname.split('/').filter(Boolean);

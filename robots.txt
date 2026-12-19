@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://el-peak.cloud/sitemap.xml
-# [TODO: owner confirm the final domain before publishing]
+Sitemap: https://ferohero9.github.io/El-peak-web-service/sitemap.xml
