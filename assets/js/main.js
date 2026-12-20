@@ -15,7 +15,7 @@
    Every string the script generates lives in STR (en + ar), so the Arabic
    page composes Arabic WhatsApp messages, correctly URL-encoded.
 
-   Modules: header state · scrollspy + sliding indicator · mobile sheet
+   Modules: appearance (Light / Dark / System) · header state · scrollspy + sliding indicator · mobile sheet
    (focus trap, scroll lock, Escape) · reveal on scroll · demo filtering
    (FLIP / View Transitions) + quick previews · process line draw
    (IntersectionObserver fallback for scroll-driven CSS) · estimator ·
@@ -46,6 +46,11 @@
       copied: 'Copied',
       panel: { openLabel: 'Open menu', closeLabel: 'Close menu' },
       qty: { plus: 'Increase quantity', minus: 'Decrease quantity' },
+      theme: {
+        label: 'Appearance',
+        names: { light: 'Light', dark: 'Dark', system: 'System' },
+        changed: function (name) { return 'Appearance set to ' + name + '.'; }
+      },
       filter: {
         status: function (n, total) { return 'Showing ' + n + ' of ' + total + ' demos.'; }
       },
@@ -85,6 +90,11 @@
       copied: 'تم النسخ',
       panel: { openLabel: 'فتح القائمة', closeLabel: 'إغلاق القائمة' },
       qty: { plus: 'زيادة الكمية', minus: 'تقليل الكمية' },
+      theme: {
+        label: 'المظهر',
+        names: { light: 'فاتح', dark: 'داكن', system: 'حسب النظام' },
+        changed: function (name) { return 'تم ضبط المظهر: ' + name + '.'; }
+      },
       filter: {
         status: function (n, total) { return 'عرض ' + n + ' من ' + total + ' نماذج تجريبية.'; }
       },
@@ -175,6 +185,109 @@
     btn.classList.add('is-copied');
     window.clearTimeout(btn._copyTimer);
     btn._copyTimer = window.setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+  }
+
+  /* ------------------------------------------------------------------
+     Appearance · Light / Dark / System disclosure.
+     boot.js already applied the saved choice before first paint; this
+     wires the menu, persists to localStorage (shared across / and /ar/),
+     keeps aria-pressed / labels / meta theme-color in sync, and reacts
+     to operating-system changes while System is selected.
+  ------------------------------------------------------------------ */
+  function initTheme() {
+    const root = document.documentElement;
+    const control = $('#themeControl');
+    const toggle = $('#themeToggle');
+    const menu = $('#themeMenu');
+    if (!control || !toggle || !menu) { return; }
+    const opts = $$('.theme-opt', menu);
+    const KEY = 'elpeak-theme';
+    const COLORS = { light: '#F7F4EE', dark: '#141210' };
+    const meta = $('meta[name="theme-color"]');
+    let mq = null;
+    try { mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null; } catch (err) { mq = null; }
+    let mode = 'system';
+
+    function storedMode() {
+      try {
+        const v = window.localStorage.getItem(KEY);
+        if (v === 'light' || v === 'dark' || v === 'system') { return v; }
+      } catch (err) { /* storage blocked */ }
+      return 'system';
+    }
+    function resolvedFor(m) {
+      if (m === 'system') { return (mq && mq.matches) ? 'dark' : 'light'; }
+      return m;
+    }
+    function paint(nextMode, announceChange) {
+      const resolved = resolvedFor(nextMode);
+      root.setAttribute('data-mode', nextMode);
+      root.setAttribute('data-theme', resolved);
+      opts.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === nextMode));
+      });
+      const name = S.theme.names[nextMode] || S.theme.names.system;
+      const label = S.theme.label + ': ' + name;
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      if (meta) { meta.setAttribute('content', COLORS[resolved]); }
+      if (announceChange) { announce(S.theme.changed(name)); }
+    }
+
+    mode = storedMode();
+    paint(mode, false);
+
+    function openMenu() {
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      const active = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
+      if (active) { active.focus(); }
+    }
+    function closeMenu(returnFocus) {
+      if (menu.hidden) { return; }
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) { toggle.focus(); }
+    }
+
+    toggle.addEventListener('click', function () {
+      if (menu.hidden) { openMenu(); } else { closeMenu(false); }
+    });
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-theme-set');
+        try { window.localStorage.setItem(KEY, mode); } catch (err) { /* session only */ }
+        paint(mode, true);
+        closeMenu(true);
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !control.contains(e.target)) { closeMenu(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (menu.hidden) { return; }
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') { return; }
+      const i = opts.indexOf(document.activeElement);
+      if (i === -1) { return; }
+      e.preventDefault();
+      let n = i;
+      if (e.key === 'ArrowDown') { n = (i + 1) % opts.length; }
+      else if (e.key === 'ArrowUp') { n = (i - 1 + opts.length) % opts.length; }
+      else if (e.key === 'Home') { n = 0; }
+      else if (e.key === 'End') { n = opts.length - 1; }
+      opts[n].focus();
+    });
+    control.addEventListener('focusout', function (e) {
+      if (!menu.hidden && e.relatedTarget && !control.contains(e.relatedTarget)) { closeMenu(false); }
+    });
+    if (mq) {
+      const onSystemChange = function () {
+        if (mode === 'system') { paint('system', false); }
+      };
+      if (mq.addEventListener) { mq.addEventListener('change', onSystemChange); }
+      else if (mq.addListener) { mq.addListener(onSystemChange); }
+    }
   }
 
 
@@ -680,6 +793,7 @@
      Boot · every init guards its own markup, so the same file serves
      the home pages and the simpler legal and 404 pages
   ------------------------------------------------------------------ */
+  initTheme();
   initHeader();
   initScrollspy();
   initPanel();
