@@ -9,7 +9,7 @@
    - dynamic styling only via classes and CSSOM writes
      (element.style.x = value), never style="" attributes;
    - user input is always inserted with textContent, never innerHTML
-     (innerHTML is used only for one constant, hardcoded SVG string).
+     (innerHTML is used only for constant, hardcoded SVG markup).
 
    Every price on the site lives in PRICES.
    Every string the script generates lives in STR (en + ar), so the Arabic
@@ -19,9 +19,9 @@
    (focus trap, scroll lock, Escape) · reveal on scroll · demo filtering
    (FLIP / View Transitions) + quick previews · process line draw
    (IntersectionObserver fallback for scroll-driven CSS) · estimator ·
-   brief form (chips, adaptive placeholder, auto-grow, live preview,
-   popup-blocked fallback) · copy-to-clipboard with legacy fallback ·
-   sticky mobile CTA bar · footer year.
+   brief form (custom business-type dropdown, chips, adaptive placeholder,
+   auto-grow, live preview, popup-blocked fallback) · copy-to-clipboard
+   with legacy fallback · sticky mobile CTA bar · footer year.
    ========================================================================== */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
      Config · single source of every price
   ------------------------------------------------------------------ */
   const PRICES = { build: 1500, hosting: 500, update: 400 };
-  const WA_NUMBER = '201012464714';
+  const WA_NUMBER = '201014034992';
   const MSG_MAX = 600;
   const LANG = ((document.documentElement.getAttribute('lang') || 'en').slice(0, 2) === 'ar') ? 'ar' : 'en';
   const RTL = (document.documentElement.getAttribute('dir') || 'ltr') === 'rtl';
@@ -143,6 +143,20 @@
     if (text != null) { n.textContent = text; }
     return n;
   }
+  function svgIcon(cls, markup) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '1.7');
+    s.setAttribute('stroke-linecap', 'round');
+    s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    if (cls) { s.setAttribute('class', cls); }
+    s.innerHTML = markup; /* constant icon markup only, never user text */
+    return s;
+  }
   /* Currency and numerals stay identical on both language versions
      (EGP with Western digits). */
   function fmt(n) { return 'EGP ' + n.toLocaleString('en-US'); }
@@ -237,21 +251,32 @@
     mode = storedMode();
     paint(mode, false);
 
+    let closeTimer = null;
+    function closing() { return menu.classList.contains('is-closing'); }
     function openMenu() {
+      window.clearTimeout(closeTimer);
+      menu.classList.remove('is-closing');
       menu.hidden = false;
       toggle.setAttribute('aria-expanded', 'true');
       const active = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
       if (active) { active.focus(); }
     }
     function closeMenu(returnFocus) {
-      if (menu.hidden) { return; }
-      menu.hidden = true;
+      if (menu.hidden || closing()) { return; }
       toggle.setAttribute('aria-expanded', 'false');
       if (returnFocus) { toggle.focus(); }
+      if (REDUCED.matches) { menu.hidden = true; return; }
+      /* let the dropdown play its short exit before display:none */
+      menu.classList.add('is-closing');
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () {
+        menu.classList.remove('is-closing');
+        menu.hidden = true;
+      }, 120);
     }
 
     toggle.addEventListener('click', function () {
-      if (menu.hidden) { openMenu(); } else { closeMenu(false); }
+      if (menu.hidden || closing()) { openMenu(); } else { closeMenu(false); }
     });
     opts.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -604,10 +629,243 @@
   }
 
   /* ------------------------------------------------------------------
-     Brief form · quick chips, adaptive placeholder, auto-grow, counter,
-     live preview, validation with polite error announcements, WhatsApp
-     handoff with popup-blocked fallback, copy-message fallback.
-     No-JS fallback: the form GETs wa.me with the raw message field.
+     Custom select · progressive enhancement of the business-type
+     <select>. The native control stays in the form for no-JS fallback;
+     once enhanced it is visually hidden and a combobox button + listbox
+     take over, keeping the native value and change event in sync.
+     Keyboard: Arrow keys, Home/End, PageUp/PageDown, Enter/Space,
+     Escape, Tab and type-ahead. Reduced motion closes instantly.
+  ------------------------------------------------------------------ */
+  const SELECT_ICONS = {
+    restaurant: '<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M6 19h12M9 7c0-.9.8-1.4.8-2.4M13 7c0-.9.8-1.4.8-2.4"/>',
+    store: '<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/>',
+    clinic: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+    contractor: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>',
+    other: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>'
+  };
+  function enhanceSelect(select) {
+    if (!select) { return null; }
+    if (select._ui) { return select._ui; }
+    const field = select.closest('.field');
+    const label = field ? $('label[for="' + select.id + '"]', field) : null;
+    const wrap = el('div', 'select-field');
+    const btn = el('button', 'select-btn');
+    btn.type = 'button';
+    btn.id = select.id + 'Btn';
+    btn.setAttribute('role', 'combobox');
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', select.id + 'Menu');
+    btn.setAttribute('aria-required', 'true');
+    const described = select.getAttribute('aria-describedby');
+    if (described) { btn.setAttribute('aria-describedby', described); }
+    const val = el('span', 'select-val');
+    val.id = select.id + 'Val';
+    const caret = el('span', 'select-caret');
+    caret.setAttribute('aria-hidden', 'true');
+    caret.appendChild(svgIcon('ico', '<path d="m6 9 6 6 6-6"/>'));
+    btn.appendChild(val);
+    btn.appendChild(caret);
+    if (label) {
+      if (!label.id) { label.id = select.id + 'Label'; }
+      btn.setAttribute('aria-labelledby', label.id + ' ' + val.id);
+    }
+
+    const menu = el('ul', 'select-menu');
+    menu.id = select.id + 'Menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+    if (label) { menu.setAttribute('aria-labelledby', label.id); }
+
+    const items = [];
+    const labels = {};
+    let placeholder = '';
+    Array.prototype.forEach.call(select.options, function (opt, i) {
+      if (!opt.value) {
+        if (i === 0) { placeholder = opt.textContent.trim(); }
+        return;
+      }
+      labels[opt.value] = opt.textContent.trim();
+      const li = el('li', 'select-opt');
+      li.id = select.id + 'Opt-' + opt.value;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      li.setAttribute('data-value', opt.value);
+      const ico = el('span', 'select-opt-ico');
+      ico.setAttribute('aria-hidden', 'true');
+      ico.appendChild(svgIcon('ico', SELECT_ICONS[opt.value] || SELECT_ICONS.other));
+      li.appendChild(ico);
+      li.appendChild(el('span', 'select-opt-txt', labels[opt.value]));
+      li.appendChild(svgIcon('select-opt-tick', '<path d="m5 13 4 4L19 7"/>'));
+      menu.appendChild(li);
+      items.push(li);
+    });
+
+    if (select.parentNode) { select.parentNode.insertBefore(wrap, select); }
+    wrap.appendChild(select);
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    select.classList.add('select-native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+    if (label) { label.htmlFor = btn.id; }
+
+    let open = false;
+    let closingTimer = null;
+    let active = -1;
+    let typeBuf = '';
+    let typeTimer = null;
+
+    function itemFor(value) {
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].getAttribute('data-value') === value) { return items[i]; }
+      }
+      return null;
+    }
+    function sync() {
+      const v = select.value;
+      const has = Object.prototype.hasOwnProperty.call(labels, v);
+      val.textContent = has ? labels[v] : placeholder;
+      btn.classList.toggle('has-value', has);
+      items.forEach(function (li) {
+        li.setAttribute('aria-selected', li.getAttribute('data-value') === v ? 'true' : 'false');
+      });
+    }
+    function setActive(i, scroll) {
+      if (!items.length) { return; }
+      active = ((i % items.length) + items.length) % items.length;
+      items.forEach(function (li, idx) { li.classList.toggle('is-active', idx === active); });
+      const cur = items[active];
+      btn.setAttribute('aria-activedescendant', cur.id);
+      if (scroll) {
+        const mr = menu.getBoundingClientRect();
+        const cr = cur.getBoundingClientRect();
+        if (cr.top < mr.top + 6) { menu.scrollTop -= (mr.top + 6 - cr.top); }
+        else if (cr.bottom > mr.bottom - 6) { menu.scrollTop += (cr.bottom - (mr.bottom - 6)); }
+      }
+    }
+    function openMenu(dir) {
+      if (open || !items.length) { return; }
+      window.clearTimeout(closingTimer);
+      menu.classList.remove('is-closing');
+      const rect = btn.getBoundingClientRect();
+      const below = window.innerHeight - rect.bottom - 14;
+      const above = rect.top - 14;
+      const est = Math.min(items.length * 50 + 14, 344);
+      const up = below < Math.min(est, 220) && above > below;
+      menu.classList.toggle('is-up', up);
+      const room = Math.max(132, up ? above : below);
+      menu.style.maxHeight = Math.min(344, room) + 'px';
+      menu.hidden = false;
+      open = true;
+      btn.setAttribute('aria-expanded', 'true');
+      const cur = items.indexOf(itemFor(select.value));
+      setActive(cur >= 0 ? cur : (dir < 0 ? items.length - 1 : 0), true);
+    }
+    function closeMenu(refocus) {
+      window.clearTimeout(closingTimer);
+      if (refocus) { btn.focus(); }
+      if (!open && menu.hidden) { return; }
+      open = false;
+      active = -1;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.removeAttribute('aria-activedescendant');
+      items.forEach(function (li) { li.classList.remove('is-active'); });
+      if (menu.hidden) { return; }
+      if (REDUCED.matches) {
+        menu.classList.remove('is-closing');
+        menu.hidden = true;
+        return;
+      }
+      menu.classList.add('is-closing');
+      closingTimer = window.setTimeout(function () {
+        menu.classList.remove('is-closing');
+        menu.hidden = true;
+      }, 120);
+    }
+    function choose(i) {
+      const li = items[i];
+      if (!li) { return; }
+      select.value = li.getAttribute('data-value');
+      sync();
+      closeMenu(true);
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    btn.addEventListener('click', function () {
+      if (open) { closeMenu(false); } else { openMenu(0); }
+    });
+    btn.addEventListener('keydown', function (e) {
+      const k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') {
+        e.preventDefault();
+        if (!open) { openMenu(k === 'ArrowUp' ? -1 : 0); }
+        else { setActive(active + (k === 'ArrowDown' ? 1 : -1), true); }
+      } else if (k === 'Home' || k === 'End') {
+        if (open) { e.preventDefault(); setActive(k === 'Home' ? 0 : items.length - 1, true); }
+      } else if (k === 'Enter' || k === ' ') {
+        e.preventDefault();
+        if (e.repeat) { return; }
+        if (!open) { openMenu(0); }
+        else if (active >= 0) { choose(active); }
+      } else if (k === 'Escape') {
+        if (open || menu.classList.contains('is-closing')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeMenu(true);
+        }
+      } else if (k === 'Tab') {
+        if (open) { closeMenu(false); }
+      } else if (k === 'PageDown' || k === 'PageUp') {
+        if (open) { e.preventDefault(); setActive(active + (k === 'PageDown' ? 5 : -5), true); }
+      } else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && k !== ' ') {
+        if (!open) { openMenu(0); }
+        window.clearTimeout(typeTimer);
+        typeBuf += k.toLowerCase();
+        if (typeBuf.length > 1 && typeBuf.split('').every(function (c) { return c === typeBuf[0]; })) {
+          typeBuf = typeBuf[0];
+        }
+        typeTimer = window.setTimeout(function () { typeBuf = ''; }, 500);
+        const start = active < 0 ? 0 : active;
+        for (let step = 0; step < items.length; step++) {
+          const idx = (start + step) % items.length;
+          const text = (labels[items[idx].getAttribute('data-value')] || '').toLowerCase();
+          if (text.indexOf(typeBuf) === 0) { setActive(idx, true); break; }
+        }
+      }
+    });
+    menu.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    items.forEach(function (li, i) {
+      li.addEventListener('pointermove', function (e) {
+        if (open && e.pointerType === 'mouse' && active !== i) { setActive(i, false); }
+      });
+      li.addEventListener('click', function () { choose(i); });
+    });
+    select.addEventListener('change', sync);
+    document.addEventListener('pointerdown', function (e) {
+      if (open && !wrap.contains(e.target)) { closeMenu(false); }
+    });
+    wrap.addEventListener('focusout', function (e) {
+      if (open && !wrap.contains(e.relatedTarget)) { closeMenu(false); }
+    });
+    window.addEventListener('resize', function () { if (open) { closeMenu(false); } });
+    if (select.form) {
+      select.form.addEventListener('reset', function () { window.setTimeout(sync, 0); });
+    }
+
+    const ui = { trigger: btn, sync: sync, close: function () { closeMenu(false); } };
+    select._ui = ui;
+    sync();
+    return ui;
+  }
+
+  /* ------------------------------------------------------------------
+     Brief form · custom business-type dropdown, quick chips, adaptive
+     placeholder, auto-grow, counter, live preview, validation with polite
+     error announcements, WhatsApp handoff with popup-blocked fallback,
+     copy-message fallback.
+     No-JS fallback: the native select and the form GET wa.me with the raw
+     field values.
   ------------------------------------------------------------------ */
   function initForm() {
     const form = $('#briefForm');
@@ -623,6 +881,11 @@
     const fallback = $('#waFallback');
     const fallbackLink = $('#waFallbackLink');
     if (!nameF || !typeF || !msgF) { return; }
+    const typeUI = enhanceSelect(typeF);
+    const typeControl = typeUI ? typeUI.trigger : typeF;
+    /* Native bubbles would stop the submit event before the inline,
+       announced error messages below can appear; validation is ours. */
+    form.noValidate = true;
 
     function message(forPreview) {
       let n = nameF.value.trim();
@@ -636,7 +899,12 @@
       return S.form.msg(n, t, x);
     }
     function fieldOf(input) { return input.closest('.field'); }
-    function clearError(input) { const f = fieldOf(input); if (f) { f.classList.remove('has-error'); } }
+    function clearError(input) {
+      const f = fieldOf(input);
+      if (f) { f.classList.remove('has-error'); }
+      input.removeAttribute('aria-invalid');
+      if (input === typeF) { typeControl.removeAttribute('aria-invalid'); }
+    }
     function grow() {
       msgF.style.height = 'auto';
       msgF.style.height = Math.min(msgF.scrollHeight, 320) + 'px';
@@ -663,12 +931,13 @@
     typeF.addEventListener('change', function () {
       msgF.placeholder = S.form.placeholders[typeF.value] || S.form.placeholders.other;
       clearError(typeF);
+      refresh();
     });
     nameF.addEventListener('input', function () { clearError(nameF); refresh(); });
     msgF.addEventListener('input', function () { clearError(msgF); grow(); refresh(); });
 
     /* keep the focused field visible when the on-screen keyboard opens */
-    [nameF, typeF, msgF].forEach(function (input) {
+    [nameF, typeControl, msgF].forEach(function (input) {
       input.addEventListener('focus', function () {
         window.setTimeout(function () {
           input.scrollIntoView({ block: 'center', behavior: REDUCED.matches ? 'auto' : 'smooth' });
@@ -684,8 +953,17 @@
       function check(input, bad) {
         const f = fieldOf(input);
         if (!f) { return; }
-        if (bad) { f.classList.add('has-error'); ok = false; if (!firstBad) { firstBad = input; } }
-        else { f.classList.remove('has-error'); }
+        const ctrl = input === typeF ? typeControl : input;
+        if (bad) {
+          f.classList.add('has-error');
+          ctrl.setAttribute('aria-invalid', 'true');
+          ok = false;
+          if (!firstBad) { firstBad = ctrl; }
+        } else {
+          f.classList.remove('has-error');
+          ctrl.removeAttribute('aria-invalid');
+          if (ctrl !== input) { input.removeAttribute('aria-invalid'); }
+        }
       }
       check(nameF, !nameF.value.trim());
       check(typeF, !typeF.value);
@@ -700,7 +978,13 @@
       if (!validate()) { return; }
       const url = waLink(message(false));
       let win = null;
-      try { win = window.open(url, '_blank', 'noopener'); } catch (err) { win = null; }
+      /* Do not pass 'noopener' to window.open: the spec makes it return null
+         even on success. Opening a blank tab and severing opener keeps the
+         popup-blocker check working. */
+      try { win = window.open(url, '_blank'); } catch (err) { win = null; }
+      if (win) {
+        try { win.opener = null; } catch (err) { /* cross-origin or closed */ }
+      }
       sendBtn.classList.add('is-done');
       if (win) {
         sendLabel.textContent = S.form.opened;

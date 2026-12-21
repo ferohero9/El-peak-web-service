@@ -37,7 +37,7 @@ All four demos are fictional sample brands created to demonstrate frontend layou
 
 ## WhatsApp Behavior
 
-- **Main site (`index.html`, `ar/index.html`)**: Uses real WhatsApp links (`https://wa.me/201012464714?text=...`) on CTAs, the pricing estimator, and the brief contact form (`assets/js/main.js`). Nothing typed into the form is stored on the site; submitting encodes the message and opens WhatsApp.
+- **Main site (`index.html`, `ar/index.html`)**: Uses real WhatsApp links (`https://wa.me/201014034992?text=...`) on CTAs, the pricing estimator, and the brief contact form (`assets/js/main.js`). Nothing typed into the form is stored on the site; submitting encodes the message and opens WhatsApp. The call phone number is shown only on the main page (`index.html`, `ar/index.html`); legal pages, the 404 page and demos show no personal phone number, and demo templates use the placeholder `+20 100 000 0000`.
 - **Demos (`demos/*`)**: **Local previews only.** Order, booking, and quote flows validate inputs and show a simulated message preview inside the page. They never open WhatsApp or transmit messages.
 
 ## Folder Structure
@@ -58,8 +58,8 @@ El-peak-web-service-main/
 │   ├── js/
 │   │   ├── boot.js             <head> script: adds html.js and applies the saved Light/Dark/System theme before first paint
 │   │   └── main.js             Main interactivity (theme menu, nav, scrollspy, reveals, filters, estimator, form, copy)
-│   ├── img/                    Favicon, app icons, demo preview photos, og-image.svg, SOURCES.txt
-│   └── fonts/                  (Required before launch — currently missing; see below)
+│   ├── img/                    Favicon, app icons, demo preview photos, og-image.svg / .png / .jpg, SOURCES.txt
+│   └── fonts/                  9 self-hosted .woff2 web fonts (included; see below)
 ├── demos/
 │   ├── restaurant/             Al-Noor Kitchen (index.html, css/menu-style.css, js/menu-cart.js, assets/)
 │   ├── electronics/            Nile Mobiles (index.html, css/shop-style.css, js/shop-cart.js, assets/)
@@ -72,9 +72,9 @@ El-peak-web-service-main/
 └── README.md                   This file
 ```
 
-## Required Self-Hosted Fonts
+## Self-Hosted Fonts
 
-`assets/css/main.css` references these 9 self-hosted `.woff2` files under `assets/fonts/` (licensed under SIL OFL 1.1). They are **not currently included** in the repository and must be added before deployment so custom typography loads properly:
+`assets/css/main.css` references these 9 self-hosted `.woff2` files under `assets/fonts/` (licensed under SIL OFL 1.1). All nine are included in the repository (`archivo-var-latin.woff2` and `ibm-plex-sans-arabic-{400,500,700}.woff2` are preloaded from the home pages):
 
 - `assets/fonts/archivo-var-latin.woff2`
 - `assets/fonts/ibm-plex-sans-latin-400.woff2`
@@ -100,8 +100,8 @@ El-peak-web-service-main/
 | What | Where |
 |------|-------|
 | Prices (JS estimator) | `assets/js/main.js` → `PRICES` |
-| WhatsApp number | `assets/js/main.js` → `WA_NUMBER`, plus `wa.me/201012464714` links in `index.html`, `ar/index.html`, `404.html`, and legal pages |
-| Contact email / phone | `index.html`, `ar/index.html`, `404.html`, `privacy.html`, `terms.html`, `ar/privacy.html`, `ar/terms.html` |
+| WhatsApp number | `assets/js/main.js` → `WA_NUMBER` (`201014034992`), plus matching `wa.me/201014034992` links in `index.html`, `ar/index.html`, `404.html`, and the legal pages' header CTA buttons |
+| Contact email / phone | Email in every page footer/legal page; phone numbers are displayed only on `index.html` and `ar/index.html` (Call = `+20 101 246 4714`, WhatsApp = `+20 101 403 4992`) |
 | UI copy (JS-generated) | `assets/js/main.js` → `STR` (`en` and `ar`) |
 | Main colors & typography | `assets/css/main.css` → `:root`, `:root[data-theme="dark"]`, and the no-JS `prefers-color-scheme` block |
 | Appearance option labels / announcements | `assets/js/main.js` → `S.theme` (English and Arabic); control markup lives in each page header |
@@ -111,8 +111,8 @@ El-peak-web-service-main/
 
 ## Deployment Requirements
 
-1. Provide the 9 self-hosted `.woff2` files in `assets/fonts/`.
-2. Provide or export `assets/img/og-image.jpg` (1200×630) for Open Graph / Twitter social previews, or update social meta tags to point to an existing absolute URL.
+1. Confirm the 9 self-hosted `.woff2` files are present in `assets/fonts/` (they ship with the repository).
+2. Social preview art ships as `assets/img/og-image.png` (1200×630, rasterised from `og-image.svg` and referenced by every page's Open Graph / Twitter tags); a JPEG copy is also in `assets/img/og-image.jpg`.
 3. Upload the repository contents directly to your web host root (e.g. `public_html/` on cPanel shared hosting, or a static host such as GitHub Pages) so `index.html` sits at the site root.
 4. Enable HTTPS/SSL (e.g. AutoSSL on cPanel).
 5. Confirm the live URL (`https://ferohero9.github.io/El-peak-web-service/`) in canonical URLs, `robots.txt`, and `sitemap.xml` (update if a custom domain is attached later).
@@ -120,6 +120,5 @@ El-peak-web-service-main/
 
 ## Known Pre-Launch Gaps
 
-- **Social preview image format**: All pages currently point to `https://ferohero9.github.io/El-peak-web-service/assets/img/og-image.svg`; a 1200×630 JPEG (`og-image.jpg`) is recommended for broader social platform compatibility.
-- **Language coverage**: The four demos are English-only, and there is only an English `404.html` (with a short Arabic notice).
+- **Language coverage**: The four demos are English-only, and there is only an English `404.html` (with a short Arabic notice). `og-image.png` is the home artwork (English); per-page social images for legal pages are shared with the home page.
 - **Legal review**: Legal pages reflect the current freelance setup without placeholders, and should still be reviewed by a qualified lawyer familiar with Egyptian law before taking paid contracts.
