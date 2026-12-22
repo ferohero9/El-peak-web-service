@@ -36,7 +36,7 @@
         <span aria-hidden="true" style="display:inline-flex; vertical-align:middle; margin-right:4px;">
           <svg viewBox="0 0 40 40" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32 L16 10 L23 23 L28 13 L35 32"/></svg>
         </span>
-        Live showcase by <a href="../../index.html" style="color:inherit; text-decoration:underline;"><strong>El-Peak Services</strong></a> — interactive prototype (buttons simulate WhatsApp ordering)
+        Live showcase by <a href="../../index.html" style="color:inherit; text-decoration:underline;"><strong>El-Peak Services</strong></a> — interactive prototype (buttons simulate WhatsApp enquiries)
       </p>
       <a class="demo-banner-link" href="../../index.html">← Return to El-Peak Studio</a>
     </div>
@@ -94,6 +94,36 @@
     </section>
 
     <!-- ============================================================
+         3b. AT A GLANCE — stats band straight under the hero
+         ============================================================ -->
+    <section class="stats-band" aria-label="Bunyan Contracting at a glance">
+      <div class="container">
+        <dl class="stats-grid">
+          <div class="stat reveal">
+            <dt class="stat-label mono">Structural warranty</dt>
+            <dd class="stat-value">10-Year</dd>
+            <p class="stat-note">Stamped guarantee handed over at final settlement.</p>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat-label mono">Contract transparency</dt>
+            <dd class="stat-value">100%</dd>
+            <p class="stat-note">Itemized bill of quantities with fixed material specs.</p>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat-label mono">Service lines</dt>
+            <dd class="stat-value">06</dd>
+            <p class="stat-note">From turnkey builds to scheduled facility maintenance.</p>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat-label mono">Quote reply target</dt>
+            <dd class="stat-value">1 Day</dd>
+            <p class="stat-note">We answer every WhatsApp enquiry within one working day.</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================
          4. SERVICES — 6 numbered cards, rendered by JS from SERVICES
          ============================================================ -->
     <section class="section services" id="services" aria-labelledby="servicesTitle">
@@ -131,54 +161,96 @@
           <p class="section-sub">Delivered residential villas, corporate offices, and heritage restorations across Sheikh Zayed, Alexandria, Maadi, and Zamalek.</p>
         </div>
 
-        <div class="projects-grid">
-          <figure class="project-card reveal">
+        <div class="project-filters reveal">
+          <div class="filter-chips" id="projectFilters" role="group" aria-label="Filter projects by sector">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-chip__count">6</span></button>
+            <button class="filter-chip" type="button" data-filter="residential" aria-pressed="false">Residential <span class="filter-chip__count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="commercial" aria-pressed="false">Commercial <span class="filter-chip__count">1</span></button>
+            <button class="filter-chip" type="button" data-filter="outdoor" aria-pressed="false">Outdoor <span class="filter-chip__count">2</span></button>
+          </div>
+          <p class="project-status mono" id="projectStatus" role="status" aria-live="polite">Showing all 6 projects</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <figure class="project-card reveal" data-project-cat="residential">
             <a class="project-media" href="#contact" aria-label="Request a similar project: modern villa new build in Sheikh Zayed">
-              <img class="ratio-45" src="assets/x-villa.jpg" alt="Newly built modern villa with a clean stone façade and landscaped driveway in Sheikh Zayed" width="1200" height="1500" decoding="async">
+              <img class="ratio-43" src="assets/x-villa.jpg" alt="Newly built modern villa with a clean stone façade and landscaped driveway in Sheikh Zayed" width="1200" height="1500" loading="lazy" decoding="async">
+              <span class="project-tag mono">Residential · New build</span>
               <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
             </a>
-            <figcaption class="project-caption mono">Modern Villa — 720m² Turnkey Build, Sheikh Zayed (2024)</figcaption>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Modern Villa, Sheikh Zayed</h3>
+              <p class="project-meta mono">720m² turnkey build · 2024</p>
+            </figcaption>
           </figure>
 
-          <figure class="project-card reveal">
-            <a class="project-media" href="#contact" aria-label="Request a similar project: kitchen fit-out in Maadi">
-              <img class="ratio-43" src="assets/x-kitchen.jpg" alt="Fitted kitchen with matte cabinets, marble worktop and warm under-cabinet lighting in Maadi" width="1200" height="900" decoding="async">
-              <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
-            </a>
-            <figcaption class="project-caption mono">Executive Residence — Kitchen &amp; Wet Areas, Maadi (2024)</figcaption>
-          </figure>
-
-          <figure class="project-card reveal">
+          <figure class="project-card reveal" data-project-cat="commercial">
             <a class="project-media" href="#contact" aria-label="Request a similar project: office fit-out in Alexandria">
-              <img class="ratio-11" src="assets/x-office.jpg" alt="Open-plan office fit-out with glass partitions, wood flooring and meeting booths in Alexandria" width="1200" height="1200" decoding="async">
+              <img class="ratio-43" src="assets/x-office.jpg" alt="Open-plan office fit-out with glass partitions, wood flooring and meeting booths in Alexandria" width="1200" height="1200" loading="lazy" decoding="async">
+              <span class="project-tag mono">Commercial · Fit-out</span>
               <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
             </a>
-            <figcaption class="project-caption mono">Tech Headquarters — 450m² Office Fit-Out, Alexandria (2023)</figcaption>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Tech Headquarters, Alexandria</h3>
+              <p class="project-meta mono">450m² office fit-out · 2023</p>
+            </figcaption>
           </figure>
 
-          <figure class="project-card reveal">
+          <figure class="project-card reveal" data-project-cat="outdoor">
             <a class="project-media" href="#contact" aria-label="Request a similar project: garden and landscape works in 6th October City">
-              <img class="ratio-43" src="assets/x-garden.jpg" alt="Landscaped family garden with stone pathways, planting beds and a timber pergola in 6th October City" width="1200" height="900" decoding="async">
+              <img class="ratio-43" src="assets/x-garden.jpg" alt="Landscaped family garden with stone pathways, planting beds and a timber pergola in 6th October City" width="1200" height="900" loading="lazy" decoding="async">
+              <span class="project-tag mono">Outdoor · Landscape</span>
               <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
             </a>
-            <figcaption class="project-caption mono">Private Grounds — 1,200m² Landscape, 6th October (2023)</figcaption>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Private Grounds, 6th October</h3>
+              <p class="project-meta mono">1,200m² landscape &amp; pergola · 2023</p>
+            </figcaption>
           </figure>
 
-          <figure class="project-card reveal">
+          <figure class="project-card reveal" data-project-cat="residential">
+            <a class="project-media" href="#contact" aria-label="Request a similar project: kitchen fit-out in Maadi">
+              <img class="ratio-43" src="assets/x-kitchen.jpg" alt="Fitted kitchen with matte cabinets, marble worktop and warm under-cabinet lighting in Maadi" width="1200" height="900" loading="lazy" decoding="async">
+              <span class="project-tag mono">Residential · Renovation</span>
+              <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
+            </a>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Executive Residence, Maadi</h3>
+              <p class="project-meta mono">Kitchen &amp; wet areas fit-out · 2024</p>
+            </figcaption>
+          </figure>
+
+          <figure class="project-card reveal" data-project-cat="outdoor">
             <a class="project-media" href="#contact" aria-label="Request a similar project: community mosque façade restoration">
-              <img class="ratio-45" src="assets/x-mosque.jpg" alt="Restored limestone façade of a community mosque with cleaned stonework and new pointed-arch windows" width="1200" height="1500" decoding="async">
+              <img class="ratio-43" src="assets/x-mosque.jpg" alt="Restored limestone façade of a community mosque with cleaned stonework and new pointed-arch windows" width="1200" height="1500" loading="lazy" decoding="async">
+              <span class="project-tag mono">Outdoor · Heritage</span>
               <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
             </a>
-            <figcaption class="project-caption mono">Heritage Mosque — Limestone Façade Restoration (2023)</figcaption>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Heritage Mosque Façade</h3>
+              <p class="project-meta mono">Limestone restoration · 2023</p>
+            </figcaption>
           </figure>
 
-          <figure class="project-card reveal">
+          <figure class="project-card reveal" data-project-cat="residential">
             <a class="project-media" href="#contact" aria-label="Request a similar project: full home renovation in Zamalek">
-              <img class="ratio-43" src="assets/x-interior.jpg" alt="Renovated Zamalek apartment living room with custom shelving, mouldings and warm floor lighting" width="1200" height="900" decoding="async">
+              <img class="ratio-43" src="assets/x-interior.jpg" alt="Renovated Zamalek apartment living room with custom shelving, mouldings and warm floor lighting" width="1200" height="900" loading="lazy" decoding="async">
+              <span class="project-tag mono">Residential · Renovation</span>
               <span class="project-chip mono" aria-hidden="true">Request similar project →</span>
             </a>
-            <figcaption class="project-caption mono">Diplomatic Residence — Full Apartment Overhaul, Zamalek (2022)</figcaption>
+            <figcaption class="project-caption">
+              <h3 class="project-title">Diplomatic Residence, Zamalek</h3>
+              <p class="project-meta mono">Full apartment overhaul · 2022</p>
+            </figcaption>
           </figure>
+        </div>
+
+        <div class="projects-cta reveal">
+          <div>
+            <p class="projects-cta__kicker mono">Have a plot, a floor or a façade in mind?</p>
+            <p class="projects-cta__text">Send the basics and we will arrange a site visit before any numbers are quoted.</p>
+          </div>
+          <a class="btn btn-amber" href="#contact">Start a project brief</a>
         </div>
       </div>
     </section>
@@ -196,19 +268,43 @@
 
         <ol class="process-steps">
           <li class="process-step reveal">
-            <p class="step-num mono" aria-hidden="true">1</p>
+            <div class="step-head">
+              <p class="step-num mono" aria-hidden="true">1</p>
+              <span class="step-phase mono">Survey &amp; pricing</span>
+            </div>
             <h3>Site Survey &amp; Binding BOQ</h3>
             <p>We conduct on-site dimensional measurements, review structural blueprints, and provide an itemized Bill of Quantities with fixed material specifications.</p>
+            <ul class="step-deliverables" aria-label="Deliverables for stage 1">
+              <li>On-site dimensional survey</li>
+              <li>Itemized BOQ with material specs</li>
+              <li>Signed milestone schedule</li>
+            </ul>
           </li>
           <li class="process-step reveal">
-            <p class="step-num mono" aria-hidden="true">2</p>
+            <div class="step-head">
+              <p class="step-num mono" aria-hidden="true">2</p>
+              <span class="step-phase mono">Build &amp; report</span>
+            </div>
             <h3>Phased Execution &amp; Weekly Logs</h3>
             <p>Civil and MEP teams advance according to agreed milestones. You receive weekly photo logs, slump test reports, and direct site engineer updates.</p>
+            <ul class="step-deliverables" aria-label="Deliverables for stage 2">
+              <li>Weekly photo logs &amp; test reports</li>
+              <li>Named site engineer contact</li>
+              <li>Change orders only in writing</li>
+            </ul>
           </li>
           <li class="process-step reveal">
-            <p class="step-num mono" aria-hidden="true">3</p>
+            <div class="step-head">
+              <p class="step-num mono" aria-hidden="true">3</p>
+              <span class="step-phase mono">Handover</span>
+            </div>
             <h3>Certified Handover &amp; 10-Yr Guarantee</h3>
             <p>Zero-tolerance snag list resolution, MEP operational manuals, and delivery of our stamped 10-year structural warranty prior to final account settlement.</p>
+            <ul class="step-deliverables" aria-label="Deliverables for stage 3">
+              <li>Snag list closed before settlement</li>
+              <li>MEP operation manuals</li>
+              <li>Stamped 10-year structural warranty</li>
+            </ul>
           </li>
         </ol>
 
@@ -227,7 +323,7 @@
         <div class="section-head reveal">
           <p class="kicker mono">04 — Contact</p>
           <h2 id="contactTitle">Get a quote</h2>
-          <p class="section-sub">Tell us what you are building. We call back within one working day — usually much sooner.</p>
+          <p class="section-sub">Tell us what you are building. We reply on WhatsApp within one working day — usually much sooner.</p>
         </div>
 
         <div class="contact-grid">
@@ -236,8 +332,8 @@
             <h3 class="contact-heading">Talk to the team</h3>
             <dl class="contact-rows">
               <div class="contact-row">
-                <dt class="contact-label mono">Phone</dt>
-                <dd class="contact-value"><a href="tel:+201000000000">+20 100 000 0000</a></dd>
+                <dt class="contact-label mono">WhatsApp</dt>
+                <dd class="contact-value"><span class="contact-phone">+20 100 000 0000</span></dd>
               </div>
               <div class="contact-row">
                 <dt class="contact-label mono">Email</dt>
@@ -245,11 +341,15 @@
               </div>
               <div class="contact-row">
                 <dt class="contact-label mono">Area</dt>
-                <dd class="contact-value">Alexandria — Sheikh Zayed · 6th October · Alexandria · Maadi · Zamalek</dd>
+                <dd class="contact-value">Alexandria · Sheikh Zayed · 6th October · Maadi · Zamalek</dd>
               </div>
               <div class="contact-row">
                 <dt class="contact-label mono">Hours</dt>
                 <dd class="contact-value">Sun – Thu · 8:00 AM – 5:00 PM</dd>
+              </div>
+              <div class="contact-row">
+                <dt class="contact-label mono">Reply time</dt>
+                <dd class="contact-value">Within one working day on WhatsApp or email</dd>
               </div>
             </dl>
             <p class="contact-note">All construction estimates are backed by on-site structural surveys and formal written proposals.</p>
@@ -305,8 +405,8 @@
               </div>
 
               <button class="btn btn-amber btn-block" type="submit">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v2.2a1.9 1.9 0 0 1-2.1 1.9 19.4 19.4 0 0 1-8.5-3 19.1 19.1 0 0 1-5.9-5.9 19.4 19.4 0 0 1-3-8.5A1.9 1.9 0 0 1 4.4 1.5h2.2a1.9 1.9 0 0 1 1.9 1.6c.12.9.34 1.79.65 2.64a1.9 1.9 0 0 1-.43 2L7.8 8.7a15.3 15.3 0 0 0 5.9 5.9l.96-.92a1.9 1.9 0 0 1 2-.43c.85.31 1.74.53 2.64.65a1.9 1.9 0 0 1 1.6 2z"/></svg>
-                Request a callback via WhatsApp
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-2.92-.62-2.27-1.03-3.7-3.4-3.81-3.56-.11-.16-.9-1.25-.86-2.36.04-1.11.62-1.64.84-1.87.22-.23.48-.28.64-.28.16 0 .32 0 .46.01.15.01.35-.06.54.42.2.5.68 1.75.74 1.87.06.13.1.28.01.44-.08.17-.17.27-.33.44-.16.17-.34.38-.24.56.1.18.45.76.97 1.24.67.61 1.23.81 1.41.9.18.09.29.08.4-.04.11-.13.46-.53.59-.71.12-.18.25-.15.42-.09.17.06 1.1.55 1.29.65.19.1.31.15.36.23.05.09.05.51-.19 1.2z"/></svg>
+                Send project brief via WhatsApp
               </button>
               <p class="form-hint mono">Demo form — nothing is sent from this page.</p>
             </form>

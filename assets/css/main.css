@@ -453,9 +453,11 @@ html.is-locked body{padding-inline-end:var(--sbw,0px)}
 /* ---------- hero ---------- */
 .hero{padding-block:clamp(40px,6vw,84px) clamp(56px,8vw,112px);overflow-x:clip}
 .hero-grid{display:grid;gap:clamp(36px,5vw,56px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media (min-width:1000px){.hero-grid{grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:clamp(40px,4vw,64px)}}
+@media (min-width:1000px){.hero-grid{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(40px,4vw,56px)}}
 .hero-copy{display:grid;gap:var(--s5);justify-items:start}
-.hero-title{font-family:var(--font-display);font-size:clamp(2.3rem,1.15rem + 4.4vw,4.05rem);font-weight:700;letter-spacing:-.028em;
+/* Sized so the longest English line ("Custom websites,") never wraps inside
+   its grid column at any viewport, down to 320px. */
+.hero-title{font-family:var(--font-display);font-size:clamp(2.1rem,1.05rem + 3.1vw,3.6rem);font-weight:700;letter-spacing:-.028em;
   line-height:1.08;color:var(--ink);text-wrap:balance}
 .hero-title .accent{color:var(--clay-600)}
 .line{display:block}
@@ -513,83 +515,153 @@ html.is-locked body{padding-inline-end:var(--sbw,0px)}
 .svc-link:hover{gap:12px;border-color:var(--clay-600);color:var(--clay-700)}
 .svc-link .ico{width:14px;height:14px}
 
-/* ---------- hero showcase · static illustration of the real demo ---------- */
-.showcase{--d:.28s;display:grid;gap:var(--s5)}
-.showcase-stage{position:relative;min-width:0;padding-bottom:26px}
-/* sand mat with a chamfered corner: the slope echoes the El-Peak mark */
-.showcase-mat{position:absolute;z-index:0;top:-28px;inset-inline-end:-18px;width:78%;height:88%;
-  background:var(--sand);
-  clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}
-/* faint oversize stroke of the brand mark, the only ornament */
-.showcase-mark{position:absolute;z-index:1;bottom:-2px;inset-inline-start:-4px;width:150px;color:var(--line-2)}
-/* The mockups illustrate the (light) demo templates, so they keep the light
-   paper/sand/ink/clay tokens in both appearances, like a real screenshot. */
-.showcase-browser,.showcase-phone{
-  --paper:#F7F4EE;--sand:#EEE8DC;--surface:#FFFEFA;--ink:#141B1E;--ink-2:#242E33;--muted:#5B656E;
-  --line:#E4DED2;--line-2:#CDC5B6;--clay-600:#A84B26;--clay-700:#96431F;
+/* ---------- hero showcase · preview of the real restaurant demo ---------- */
+.showcase{--d:.28s;--show-mat:#ECE4D5;--show-mark:#DBD1C0;--show-overhang:48px;
+  display:grid;gap:var(--s5);min-width:0}
+/* dark appearance: lift the mat and the mark off the charcoal page */
+:root[data-theme="dark"] .showcase{--show-mat:#261E18;--show-mark:#45362B}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .showcase{--show-mat:#261E18;--show-mark:#45362B}
 }
-.showcase-browser{position:relative;z-index:2;width:100%;max-width:540px;margin-inline-start:auto;
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;
-  box-shadow:var(--sh-mock)}
-.mock-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--sand);border-bottom:1px solid var(--line)}
-.mock-brand{font-family:Georgia,'Times New Roman',serif;font-size:.9375rem;font-weight:700;color:var(--ink)}
-.mock-nav{display:flex;gap:14px;margin-inline-start:auto}
-.mock-nav i{font-style:normal;font-size:.5625rem;font-weight:500;color:var(--muted)}
-.mock-pill{flex:none;background:var(--ink);color:#fff;font-size:.5625rem;font-weight:600;padding:6px 12px;border-radius:var(--r-pill);white-space:nowrap}
-.mock-hero{display:grid;grid-template-columns:minmax(0,47%) minmax(0,53%);background:var(--paper)}
-.mock-copy{display:grid;gap:10px;align-content:start;padding:26px 18px 22px 22px}
-[dir="rtl"] .mock-copy{padding:26px 22px 22px 18px}
-.mock-title{font-family:Georgia,'Times New Roman',serif;font-size:1.3rem;font-weight:600;line-height:1.22;color:var(--ink-2)}
-.mock-text{font-size:.625rem;line-height:1.65;color:var(--muted)}
-.mock-btn{justify-self:start;background:var(--clay-600);color:#fff;font-size:.5625rem;font-weight:600;padding:8px 14px;border-radius:var(--r-s)}
-.mock-photo{position:relative;min-height:212px}
-.mock-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mock-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line)}
-.mock-feat{display:grid;justify-items:center;gap:3px;padding:14px 6px 16px;text-align:center;border-inline-start:1px solid var(--line)}
-.mock-feat:first-child{border-inline-start:0}
-.mock-feat-ico{width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--ink-2);display:grid;place-items:center;margin-bottom:4px}
-.mock-feat-ico svg{width:15px;height:15px}
-.mock-feat b{font-size:.625rem;font-weight:600;color:var(--ink-2)}
-.mock-feat small{font-size:.5rem;color:var(--muted)}
+/* --show-overhang reserves room for the phone that hangs below the browser */
+.showcase-stage{position:relative;min-width:0;padding-bottom:var(--show-overhang)}
+.showcase-frame{position:relative}
+/* sand mat with a chamfered corner: the slope echoes the El-Peak mark */
+.showcase-mat{position:absolute;z-index:0;top:-16px;inset-inline-end:-14px;width:72%;height:74%;
+  background:var(--show-mat);
+  clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
+/* faint oversize stroke of the brand mark, the only ornament */
+.showcase-mark{position:absolute;z-index:1;bottom:-14px;inset-inline-start:-6px;width:124px;color:var(--show-mark)}
+/* The preview illustrates the restaurant demo, so it keeps that template's
+   cream/espresso/saffron palette in both appearances, like a real screenshot. */
+.showcase-browser,.showcase-phone{
+  --paper:#FAF3E7;--sand:#F3EAD9;--surface:#FFFDF8;--ink:#2C1D12;--ink-2:#3B2818;--muted:#7A6A58;
+  --line:#E7DAC4;--line-2:#D6C6AC;--clay-600:#C4502B;--clay-700:#A03F20;--saffron:#E0973B;
+  --saffron-ink:#F0B05E;--cream:#FAF3E7;
+}
+.showcase-browser{position:relative;z-index:2;width:100%;max-width:600px;margin-inline-start:auto;
+  background:var(--surface);border:1px solid rgba(44,29,18,.14);border-radius:16px;overflow:hidden;
+  box-shadow:var(--sh-mock),0 2px 6px -2px rgba(44,29,18,.1)}
+.mock-chrome{position:relative;display:flex;align-items:center;gap:10px;height:34px;padding:0 14px;
+  background:var(--sand);border-bottom:1px solid var(--line);direction:ltr}
+.mock-dots{display:flex;gap:6px;flex:none}
+.mock-dots i{width:8px;height:8px;border-radius:50%;background:#B9AB93}
+.mock-dots i:nth-child(1){background:#D97757}
+.mock-dots i:nth-child(2){background:#E4B35A}
+.mock-url{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 128px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:3px 14px;border-radius:var(--r-pill);background:var(--paper);border:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.625rem;line-height:1.4;color:var(--muted);letter-spacing:.01em}
+.mock-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+  min-height:clamp(232px,23vw,286px);padding:clamp(20px,3.4vw,32px) clamp(18px,3.4vw,32px)}
+.mock-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.mock-flavor{position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(26,15,9,.94) 0%,rgba(26,15,9,.86) 34%,rgba(26,15,9,.52) 58%,rgba(26,15,9,.14) 100%),
+    linear-gradient(180deg,rgba(26,15,9,.18) 0%,rgba(26,15,9,.42) 100%)}
+[dir="rtl"] .mock-flavor{
+  background:
+    linear-gradient(270deg,rgba(26,15,9,.94) 0%,rgba(26,15,9,.86) 34%,rgba(26,15,9,.52) 58%,rgba(26,15,9,.14) 100%),
+    linear-gradient(180deg,rgba(26,15,9,.18) 0%,rgba(26,15,9,.42) 100%)}
+/* copy stays in the start-side 64%: the phone overlaps only the end corner */
+.mock-copy{display:grid;gap:9px;justify-items:start;max-width:64%;text-align:start}
+.mock-eyebrow{font-size:.5625rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:var(--saffron-ink)}
+[lang="ar"] .mock-eyebrow{font-size:.625rem;letter-spacing:0;text-transform:none;font-weight:500}
+.mock-title{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(1.55rem,1.1rem + 1.5vw,2.05rem);
+  line-height:1.1;letter-spacing:-.01em;color:var(--cream);text-shadow:0 2px 14px rgba(15,8,4,.45)}
+.mock-title em{font-style:italic;font-weight:700;color:var(--saffron-ink)}
+[lang="ar"] .mock-title{font-family:var(--font-display);letter-spacing:0;line-height:1.3;font-size:clamp(1.4rem,1rem + 1.3vw,1.85rem)}
+[lang="ar"] .mock-title em{font-style:normal}
+.mock-tagline{font-size:.6875rem;line-height:1.6;color:rgba(250,243,231,.9);max-width:36ch}
+[lang="ar"] .mock-tagline{font-size:.75rem;line-height:1.75}
+.mock-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.mock-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--r-pill);
+  background:var(--saffron);color:var(--ink);font-size:.625rem;font-weight:700;line-height:1.2;white-space:nowrap;
+  box-shadow:0 8px 18px -8px rgba(15,8,4,.55)}
+.mock-btn svg{width:11px;height:11px;flex:none}
+[dir="rtl"] .mock-btn svg{transform:scaleX(-1)}
+.mock-btn--ghost{background:rgba(250,243,231,.08);color:var(--cream);border:1px solid rgba(250,243,231,.55);font-weight:600;box-shadow:none}
+[lang="ar"] .mock-btn{font-weight:600}
+.mock-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.mock-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:var(--r-pill);
+  background:rgba(20,12,6,.45);border:1px solid rgba(250,243,231,.26);color:var(--cream);
+  font-size:.5625rem;font-weight:600;line-height:1.3;white-space:nowrap}
+.mock-chip svg{width:9px;height:9px;flex:none;color:var(--saffron-ink)}
+[lang="ar"] .mock-chip{font-size:.625rem;font-weight:500}
+.mock-catbar{display:flex;align-items:center;gap:6px;padding:9px 14px;background:var(--sand);border-top:1px solid var(--line);overflow:hidden}
+.mock-cat{padding:5px 11px;border-radius:var(--r-pill);font-size:.5938rem;font-weight:600;line-height:1.35;color:var(--muted);white-space:nowrap}
+.mock-cat.is-on{background:var(--clay-600);color:#FFF7EA}
+[lang="ar"] .mock-cat{font-size:.6875rem;font-weight:500}
 /* device tier radius: a phone bezel, intentionally not part of the UI tiers */
-.showcase-phone{position:absolute;z-index:3;bottom:-26px;inset-inline-start:0;width:158px;
-  background:var(--ink);border-radius:26px;padding:6px;box-shadow:var(--sh-mock)}
-.phone-screen{background:var(--surface);border-radius:20px;overflow:hidden}
-.mock-bar--phone{padding:10px 12px}
-.mock-burger{display:grid;gap:3px;margin-inline-start:auto}
-.mock-burger i{width:14px;height:2px;border-radius:2px;background:var(--ink-2)}
-.mock-copy--phone{padding:14px 12px 12px;gap:8px}
-.mock-copy--phone .mock-title{font-size:.9375rem}
-.mock-copy--phone .mock-text{font-size:.5rem}
-.mock-copy--phone .mock-btn{font-size:.5rem;padding:6px 10px}
-.mock-photo--phone{min-height:120px}
+.showcase-phone{position:absolute;z-index:3;bottom:5px;inset-inline-end:-12px;width:clamp(128px,13.4vw,148px);
+  background:#1D130C;border-radius:28px;padding:5px;
+  box-shadow:0 0 0 1px rgba(250,243,231,.16),0 28px 46px -20px rgba(0,0,0,.62),0 10px 18px -10px rgba(0,0,0,.45)}
+.phone-screen{background:var(--paper);border-radius:23px;overflow:hidden}
+.mock-pbar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 8px 7px;background:var(--paper)}
+.mock-pbrand{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(.58rem,.48rem + .12vw,.68rem);
+  line-height:1.2;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+[lang="ar"] .mock-pbrand{font-family:var(--font-display);font-size:clamp(.625rem,.54rem + .1vw,.72rem);letter-spacing:0}
+.mock-burger{display:grid;gap:3px;flex:none}
+.mock-burger i{display:block;width:12px;height:1.5px;border-radius:2px;background:var(--ink)}
+.mock-pbody{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
+  padding:36px 11px 12px;min-height:140px}
+.mock-pbody .mock-bg{object-position:56% 55%}
+.mock-pbody .mock-flavor{z-index:-1;
+  background:linear-gradient(180deg,rgba(26,15,9,.34) 0%,rgba(26,15,9,.88) 100%)}
+.mock-pcopy{display:grid;gap:5px;justify-items:start;text-align:start}
+.mock-ptitle{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:.95rem;line-height:1.12;letter-spacing:-.01em;
+  color:var(--cream);text-shadow:0 1px 8px rgba(10,6,3,.5)}
+.mock-ptitle em{font-style:italic;color:var(--saffron-ink)}
+[lang="ar"] .mock-ptitle{font-family:var(--font-display);font-size:.9rem;line-height:1.3;letter-spacing:0}
+[lang="ar"] .mock-ptitle em{font-style:normal}
+.mock-ptag{font-size:.5rem;line-height:1.55;color:rgba(250,243,231,.88)}
+[lang="ar"] .mock-ptag{font-size:.5625rem;line-height:1.7}
+.mock-pbody .mock-btn{padding:5px 10px;font-size:.5313rem;box-shadow:none}
+.showcase-foot{display:grid;gap:var(--s4)}
 .showcase-cap{font-size:.75rem;color:var(--muted)}
 .showcase-cap a{color:var(--clay-700);font-weight:600;text-decoration:none;border-bottom:1px solid var(--clay-100);
   transition:border-color var(--dur-1) var(--ease-out)}
 .showcase-cap a:hover{border-color:var(--clay-600)}
+.showcase-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);
+  padding-top:var(--s4);border-top:1px solid var(--line)}
+.showcase-facts li{display:grid;gap:1px;align-content:start}
+.showcase-facts b{font-size:var(--fs-s);font-weight:600;line-height:1.45;color:var(--ink)}
+.showcase-facts small{font-size:var(--fs-xs);line-height:1.5;color:var(--muted)}
 @media (max-width:999px){
   .showcase{max-width:600px;margin-inline:auto;width:100%}
-  .showcase-browser{margin-inline-start:clamp(28px,12%,84px);margin-inline-end:0}
+  .showcase-browser{margin-inline-start:0}
 }
 @media (max-width:719px){
-  .showcase-stage{padding-bottom:20px}
-  .showcase-mark{width:110px}
-  .showcase-browser{margin-inline-start:22px;margin-inline-end:0}
-  .showcase-phone{width:128px;bottom:-20px;border-radius:22px;padding:5px}
-  .phone-screen{border-radius:18px}
-  .mock-photo--phone{min-height:96px}
+  .showcase{--show-overhang:42px}
+  .showcase-mat{top:-12px;inset-inline-end:-10px;height:66%;
+    clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+  .showcase-mark{width:96px;bottom:-10px;inset-inline-start:-4px}
+  .showcase-phone{inset-inline-end:-8px}
+}
+/* Phones: one clean browser preview, no hanging second device to crowd it. */
+@media (max-width:639px){
+  .showcase{--show-overhang:0px}
+  .showcase-phone{display:none}
+  .showcase-mark{width:84px;bottom:-4px}
+  .mock-copy{max-width:100%}
+  .mock-hero{min-height:0;padding:22px 18px 24px}
+  .mock-btn{padding:6px 11px;font-size:.5938rem}
+  .mock-chip{font-size:.5313rem}
+  .mock-cat{padding:5px 10px;font-size:.5625rem}
 }
 @media (max-width:479px){
-  .mock-hero{grid-template-columns:minmax(0,1fr)}
-  .mock-photo{min-height:170px}
-  .mock-copy{padding:20px 16px}
-  .mock-feat small{display:none}
+  .showcase-foot{gap:var(--s6)}
   .showcase-cap{font-size:.6875rem}
+  .showcase-facts{grid-template-columns:1fr;gap:0;padding-top:0;border-top:0}
+  .showcase-facts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+  .showcase-facts li:first-child{border-top:0;padding-top:2px}
+  .showcase-facts small{font-size:.8125rem}
 }
 @media (max-width:399px){
-  .showcase-browser{margin-inline-start:10px;margin-inline-end:0}
-  .showcase-phone{width:112px;bottom:-14px}
-  .mock-photo--phone{min-height:80px}
+  .mock-catbar .mock-cat:nth-child(n+4){display:none}
+  .mock-chips .mock-chip:nth-child(n+2){display:none}
+  .mock-title{font-size:1.45rem}
+  .mock-tagline{font-size:.6563rem}
+  .mock-hero{padding:20px 16px 22px}
 }
 
 /* ---------- demos: photo-led cards ---------- */

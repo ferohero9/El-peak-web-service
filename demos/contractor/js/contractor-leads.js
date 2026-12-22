@@ -371,7 +371,7 @@
       form.hidden = true;
     }
 
-    showToast("We'll be in touch — demo only");
+    showToast('Request previewed — demo only');
   }
 
   /**
@@ -415,6 +415,53 @@
       var clear = function () { clearFieldError(field); };
       input.addEventListener('input', clear);
       input.addEventListener('change', clear); // selects
+    });
+  }
+
+  /* ============================================================
+     Project gallery filter (All / Residential / Commercial / Outdoor)
+     ============================================================ */
+
+  /**
+   * Wire the sector filter chips above the projects grid. Cards carry a
+   * data-project-cat attribute; hidden cards use the native hidden attribute
+   * so assistive tech skips them too. A polite status line announces counts.
+   * @returns {void}
+   */
+  function initProjectFilter() {
+    var bar = document.getElementById('projectFilters');
+    var grid = document.getElementById('projectsGrid');
+    if (!bar || !grid) { return; }
+
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-project-cat]'));
+    var status = document.getElementById('projectStatus');
+    if (!buttons.length || !cards.length) { return; }
+
+    var applyFilter = function (filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-project-cat') === filter;
+        card.hidden = !match;
+        if (match) { shown += 1; }
+      });
+      if (status) {
+        status.textContent = filter === 'all'
+          ? 'Showing all ' + shown + ' projects'
+          : 'Showing ' + shown + ' of ' + cards.length + ' projects';
+      }
+    };
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.getAttribute('data-filter') || 'all';
+        buttons.forEach(function (other) {
+          var on = other === button;
+          other.classList.toggle('is-active', on);
+          other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter(filter);
+      });
     });
   }
 
@@ -485,6 +532,7 @@
    */
   function init() {
     renderServices();
+    initProjectFilter();
     initHeaderScroll();
     initMobileNav();
     initLeadForm();

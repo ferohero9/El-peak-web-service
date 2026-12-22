@@ -109,7 +109,38 @@
     resultLine.textContent = 'Showing ' + list.length + ' ' + label;
   }
 
-  /** Wire up search, category chips, brand + sort selects. */
+  /**
+   * Apply a category to the catalog and sync chip states.
+   * @param {string} cat category id or 'all'
+   * @param {boolean} jump scroll to the catalog after applying
+   */
+  function setCategory(cat, jump) {
+    $all('.chip').forEach(function (c) {
+      var on = c.getAttribute('data-cat') === cat;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    state.cat = cat;
+    renderGrid();
+    if (jump) {
+      var catalog = document.getElementById('catalog');
+      if (catalog) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        catalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  /** Fill "N products" labels on the category tiles from the catalog data. */
+  function initCategoryCounts() {
+    $all('[data-cat-count]').forEach(function (el) {
+      var cat = el.getAttribute('data-cat-count');
+      var count = PRODUCTS.filter(function (p) { return p.cat === cat; }).length;
+      el.textContent = count + (count === 1 ? ' product' : ' products');
+    });
+  }
+
+  /** Wire up search, category chips/tiles, brand + sort selects. */
   function initFilters() {
     $('#searchInput').addEventListener('input', function (e) {
       state.q = e.target.value; renderGrid();
@@ -122,16 +153,15 @@
     });
     $all('.chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        $all('.chip').forEach(function (c) {
-          c.classList.remove('is-active');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        chip.classList.add('is-active');
-        chip.setAttribute('aria-pressed', 'true');
-        state.cat = chip.getAttribute('data-cat');
-        renderGrid();
+        setCategory(chip.getAttribute('data-cat'), false);
       });
     });
+    $all('[data-cat-jump]').forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        setCategory(tile.getAttribute('data-cat-jump'), true);
+      });
+    });
+    initCategoryCounts();
   }
 
   /* ==============================================================
@@ -300,8 +330,8 @@
     initFilters();
     renderCart();
 
-    // Add-to-cart buttons (delegated — grid re-renders often)
-    grid.addEventListener('click', function (e) {
+    // Add-to-cart buttons (delegated — catalog re-renders, deals live outside it)
+    document.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-add]');
       if (btn) addToCart(btn.getAttribute('data-add'));
     });

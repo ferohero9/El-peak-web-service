@@ -37,7 +37,7 @@ All four demos are fictional sample brands created to demonstrate frontend layou
 
 ## WhatsApp Behavior
 
-- **Main site (`index.html`, `ar/index.html`)**: Uses real WhatsApp links (`https://wa.me/201014034992?text=...`) on CTAs, the pricing estimator, and the brief contact form (`assets/js/main.js`). Nothing typed into the form is stored on the site; submitting encodes the message and opens WhatsApp. The call phone number is shown only on the main page (`index.html`, `ar/index.html`); legal pages, the 404 page and demos show no personal phone number, and demo templates use the placeholder `+20 100 000 0000`.
+- **Main site (`index.html`, `ar/index.html`)**: Uses real WhatsApp links (`https://wa.me/201014034992?text=...`) on CTAs, the pricing estimator, and the brief contact form (`assets/js/main.js`). Nothing typed into the form is stored on the site; submitting encodes the message and opens WhatsApp. Contact happens through WhatsApp and email only; there is no calling feature. The studio's WhatsApp number is shown only on the main page (`index.html`, `ar/index.html`), and legal pages, the 404 page and demos show no personal phone number.
 - **Demos (`demos/*`)**: **Local previews only.** Order, booking, and quote flows validate inputs and show a simulated message preview inside the page. They never open WhatsApp or transmit messages.
 
 ## Folder Structure
@@ -101,7 +101,7 @@ El-peak-web-service-main/
 |------|-------|
 | Prices (JS estimator) | `assets/js/main.js` → `PRICES` |
 | WhatsApp number | `assets/js/main.js` → `WA_NUMBER` (`201014034992`), plus matching `wa.me/201014034992` links in `index.html`, `ar/index.html`, `404.html`, and the legal pages' header CTA buttons |
-| Contact email / phone | Email in every page footer/legal page; phone numbers are displayed only on `index.html` and `ar/index.html` (Call = `+20 101 246 4714`, WhatsApp = `+20 101 403 4992`) |
+| Contact channels | WhatsApp (`+20 101 403 4992`) and email (`el-peak@el-peak.cloud`) only; both are shown on `index.html` and `ar/index.html`, and email appears in every page footer/legal page. There are no `tel:` links or calling buttons |
 | UI copy (JS-generated) | `assets/js/main.js` → `STR` (`en` and `ar`) |
 | Main colors & typography | `assets/css/main.css` → `:root`, `:root[data-theme="dark"]`, and the no-JS `prefers-color-scheme` block |
 | Appearance option labels / announcements | `assets/js/main.js` → `S.theme` (English and Arabic); control markup lives in each page header |

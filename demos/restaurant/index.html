@@ -41,9 +41,16 @@
     <div class="hero__scrim" aria-hidden="true"></div>
 
     <div class="hero__content">
-      <p class="hero__eyebrow">Downtown Alexandria · Charcoal Grill &amp; Mezze Bar</p>
+      <p class="hero__eyebrow">Downtown Alexandria · Charcoal Grill &amp; Mezze Bar · Est. 1987</p>
       <h1 class="hero__brand"><em>Al-Noor</em> Kitchen</h1>
       <p class="hero__tagline">Traditional Aleppo marinades, open-flame charcoal grilling, and hand-whipped mezze made fresh every morning.</p>
+
+      <div class="hero__actions">
+        <a class="btn hero__btn-primary" href="#appetizers">Explore the menu
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn hero__btn-ghost" href="#specials">Chef&rsquo;s seasonal plate</a>
+      </div>
 
       <ul class="hero__chips" aria-label="Restaurant information">
         <li class="hero__chip">
@@ -67,6 +74,40 @@
       </ul>
     </div>
   </header>
+
+  <!-- ============================================================
+       2b. Story / interior — editorial two-column section
+       ============================================================ -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="story__inner">
+      <figure class="story__media">
+        <img src="assets/r-interior.jpg"
+             alt="Warm dining room at Al-Noor Kitchen with terracotta arches, hanging brass lanterns and tables set for dinner"
+             width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption class="story__badge">
+          <strong>Since 1987</strong>
+          <span>Family-run in Alexandria</span>
+        </figcaption>
+      </figure>
+      <div class="story__copy">
+        <p class="story__eyebrow">Our kitchen</p>
+        <h2 class="story__title" id="story-title">Aleppo recipes, cooked over <em>live charcoal.</em></h2>
+        <p class="story__text">Al-Noor began as a six-table grill room on Mahmoud Bassiouny Street, where our grandfather skewered kofta by hand and mixed mezze in the morning light. Nearly four decades later, the same family recipes still anchor the kitchen.</p>
+        <p class="story__text">Every kebab is marinated overnight in Aleppo pepper, garlic and strained yogurt. Flatbread is rolled to order and baked against the saj, and our hummus is whipped fresh each morning — never from a tub.</p>
+        <dl class="story__stats">
+          <div><dt>14 hrs</dt><dd>overnight marinade</dd></div>
+          <div><dt>Daily</dt><dd>hand-rolled saj bread</dd></div>
+          <div><dt>100%</dt><dd>halal, butchered fresh</dd></div>
+        </dl>
+        <div class="story__actions">
+          <a class="btn btn-primary" href="#appetizers">Browse the menu</a>
+          <a class="story__link" href="#visit">Find us in Downtown
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================
        3. Sticky category bar (docks below the demo banner)
@@ -129,17 +170,53 @@
     <!-- ============================================================
          5. Chef's Specials strip (deep olive panel)
          ============================================================ -->
-    <section class="specials" aria-labelledby="specials-title">
+    <section class="specials" id="specials" aria-labelledby="specials-title">
       <div class="specials__inner">
-        <p class="specials__eyebrow">Chef's Seasonal Feature</p>
-        <h2 class="specials__title" id="specials-title">Smoked Lamb Shank with <em>Freekeh</em></h2>
-        <p class="specials__copy">Slow-braised for 6 hours with Damascus dried lime, cardamom, and pomegranate reduction. Served over wood-smoked green wheat with toasted pine nuts and house pickles. <strong>EGP 285</strong></p>
-        <button class="specials__chip" id="specialsChip" type="button" data-add="shank">
-          Add Chef's Special to Order (EGP 285)
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h13"/><path d="M13 6l6 6-6 6"/>
-          </svg>
-        </button>
+        <div class="specials__copy-wrap">
+          <p class="specials__eyebrow">Chef's Seasonal Feature</p>
+          <h2 class="specials__title" id="specials-title">Smoked Lamb Shank with <em>Freekeh</em></h2>
+          <p class="specials__copy">Slow-braised for 6 hours with Damascus dried lime, cardamom, and pomegranate reduction. Served over wood-smoked green wheat with toasted pine nuts and house pickles. <strong>EGP 285</strong></p>
+          <button class="specials__chip" id="specialsChip" type="button" data-add="shank">
+            Add Chef's Special to Order (EGP 285)
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h13"/><path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="specials__seal" aria-hidden="true">
+          <span class="specials__seal-small">Chef's pick</span>
+          <span class="specials__seal-big">6 hrs</span>
+          <span class="specials__seal-small">slow-braised</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5b. Direct ordering — three simple steps
+         ============================================================ -->
+    <section class="order-steps" aria-labelledby="steps-title">
+      <div class="order-steps__inner">
+        <div class="order-steps__head">
+          <p class="order-steps__eyebrow">Direct to the kitchen</p>
+          <h2 class="order-steps__title" id="steps-title">Order in three simple steps</h2>
+        </div>
+        <ol class="steps-list">
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">1</span>
+            <h3 class="step-card__title">Pick your dishes</h3>
+            <p class="step-card__text">Browse the menu and add what you crave. The cart keeps a running subtotal as you go.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">2</span>
+            <h3 class="step-card__title">Add your name</h3>
+            <p class="step-card__text">Your name and phone are optional — just enough for the kitchen to confirm your order.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">3</span>
+            <h3 class="step-card__title">Send on WhatsApp</h3>
+            <p class="step-card__text">One tidy message lists every item, quantity and total. No app, no account, no aggregator fees.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -148,7 +225,7 @@
   <!-- ============================================================
        8. Footer (espresso, sticky-footer pattern via CSS)
        ============================================================ -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="visit">
     <div class="site-footer__inner">
       <div class="site-footer__col site-footer__col--brand">
         <p class="site-footer__brand"><em>Al-Noor</em> Kitchen</p>
@@ -156,13 +233,13 @@
       </div>
       <div class="site-footer__col">
         <h2 class="site-footer__heading">Direct Orders</h2>
-        <p class="site-footer__text">Open daily 12:00 PM – 1:00 AM.<br>Fast direct delivery across Downtown, Zamalek, Garden City &amp; Dokki. Zero aggregator fees.</p>
+        <p class="site-footer__text">Open daily 12:00 PM – 1:00 AM.<br>Fast direct delivery across Downtown, Smouha, Sidi Gaber &amp; Gleem. Zero aggregator fees.</p>
       </div>
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Visit &amp; Contact</h2>
+        <h2 class="site-footer__heading">Visit &amp; WhatsApp</h2>
         <address class="site-footer__text">
           14 Mahmoud Bassiouny St, Downtown Alexandria<br>
-          <a class="site-footer__link" href="tel:+201000000000">+20 100 000 0000</a>
+          WhatsApp orders: <span class="site-footer__link">+20 100 000 0000</span>
         </address>
       </div>
     </div>

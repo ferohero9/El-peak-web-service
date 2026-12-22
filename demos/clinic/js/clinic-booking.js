@@ -183,9 +183,16 @@
      3) SERVICES RENDERING (grid + select)
      ======================================================================== */
 
+  /** Short factual chips shown on icon-tile cards (must match each service's copy). */
+  const TILE_CHIPS = {
+    tooth: ['Mercury-free', 'Shade-matched'],
+    shield: ['Same-day slots', 'Priority triage']
+  };
+
   /**
    * Build one service card. With a photo: photo-topped card. Without: a mint
-   * icon-tile card. Both end with a coral "Book this service" button.
+   * icon-tile card with the service icon and two supporting chips. Both end
+   * with a coral "Book this service" button.
    * @param {{id:string,name:string,desc:string,priceLabel:string,img:?string,imgAlt:?string,icon:?string}} svc service record
    * @returns {HTMLElement} the finished <article class="svc-card">
    */
@@ -193,10 +200,15 @@
     const card = document.createElement('article');
     card.className = 'svc-card';
 
+    const chips = TILE_CHIPS[svc.icon] || TILE_CHIPS.tooth;
     const media = svc.img
       ? '<div class="svc-media"><img src="' + svc.img + '" alt="' + svc.imgAlt + '" ' +
         'width="800" height="500" decoding="async"></div>'
-      : '<div class="svc-tile" aria-hidden="true">' + (ICONS[svc.icon] || ICONS.tooth) + '</div>';
+      : '<div class="svc-tile" aria-hidden="true">' +
+          '<span class="svc-tile__chip svc-tile__chip--a">' + chips[0] + '</span>' +
+          '<span class="svc-tile__mark">' + (ICONS[svc.icon] || ICONS.tooth) + '</span>' +
+          '<span class="svc-tile__chip svc-tile__chip--b">' + chips[1] + '</span>' +
+        '</div>';
 
     card.innerHTML =
       media +

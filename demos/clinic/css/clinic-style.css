@@ -784,7 +784,6 @@ h1, h2, h3 {
 .visit-card__link svg { width: 16px; height: 16px; }
 .visit-card__link:hover { color: var(--teal-deeper); text-decoration: underline; }
 .visit-card__tel { color: inherit; text-decoration: none; }
-.visit-card__tel:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- 9) Footer ---------- */
 .site-footer {
@@ -890,3 +889,270 @@ h1, h2, h3 {
 .doc-card { transition: transform .25s ease, box-shadow .25s ease; }
 .doc-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(12, 89, 79, .14); }
 @media (prefers-reduced-motion: reduce) { .doc-card { transition: none; } .doc-card:hover { transform: none; } }
+
+/* ==========================================================================
+   Portfolio upgrade — illustrated icon tiles, two-column booking + guide
+   ========================================================================== */
+
+/* Icon-tile service cards now carry a badge, supporting chips and a dot grid */
+.svc-tile {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 75% at 82% 16%, rgba(14, 159, 138, .20), transparent 62%),
+    radial-gradient(52% 62% at 10% 98%, rgba(242, 118, 94, .16), transparent 60%),
+    linear-gradient(140deg, #E4F5F1 0%, #F4FBF9 55%, #D3EDE7 100%);
+}
+.svc-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 128, 112, .22) 1.2px, transparent 1.3px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(150deg, rgba(0, 0, 0, .95), transparent 72%);
+  mask-image: linear-gradient(150deg, rgba(0, 0, 0, .95), transparent 72%);
+  pointer-events: none;
+}
+.svc-tile::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  right: -64px;
+  bottom: -78px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(11, 128, 112, .34);
+  pointer-events: none;
+}
+.svc-tile__mark {
+  position: relative;
+  z-index: 1;
+  width: clamp(80px, 14vw, 116px);
+  height: clamp(80px, 14vw, 116px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid rgba(14, 159, 138, .22);
+  color: var(--teal-dark);
+  box-shadow:
+    0 16px 34px rgba(12, 89, 79, .16),
+    0 0 0 10px rgba(255, 255, 255, .5),
+    0 0 0 11px rgba(14, 159, 138, .16);
+}
+.svc-tile__mark svg {
+  width: 52%;
+  height: auto;
+  display: block;
+}
+.svc-tile__chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid rgba(14, 159, 138, .22);
+  border-radius: 999px;
+  padding: .36em .85em;
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(12, 89, 79, .12);
+}
+.svc-tile__chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex: none;
+}
+.svc-tile__chip--a { top: 11%; left: 6%; }
+.svc-tile__chip--b { right: 6%; bottom: 11%; }
+.svc-tile__chip--b::before { background: var(--coral); }
+@media (max-width: 420px) {
+  .svc-tile__chip { font-size: .68rem; padding: .32em .68em; }
+}
+
+/* Booking: form card + side guide on wide screens */
+.book-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+.book-layout .book-card {
+  max-width: none;
+  margin-inline: 0;
+}
+.book-form__note {
+  margin-top: -1.1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+/* Phones (360px+): keep Morning / Afternoon / Evening on one even row */
+@media (min-width: 360px) and (max-width: 759px) {
+  .slot-group { gap: .45rem; }
+  .slot-pill { flex: 1 1 0; min-width: 0; }
+  .slot-pill__face {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: .5rem .3rem;
+    font-size: .88rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.15rem;
+    align-items: start;
+  }
+  .field-grid .field + .field { margin-top: 0; }
+  .field-grid .slot-group { gap: .45rem; }
+  .field-grid .slot-pill { flex: 1 1 0; min-width: 0; }
+  .field-grid .slot-pill__face {
+    width: 100%;
+    min-width: 0;
+    padding: .5rem .35rem;
+    font-size: .86rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .book-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(290px, .82fr);
+    gap: 1.75rem;
+  }
+  .book-layout .book-card { padding: clamp(1.7rem, 3vw, 2.5rem); }
+}
+
+.book-aside {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.book-aside__card {
+  background: var(--card);
+  border: 1px solid rgba(14, 159, 138, .12);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 1.55rem 1.5rem 1.65rem;
+}
+.book-aside__eyebrow {
+  margin-bottom: .3rem;
+  color: var(--coral-deep);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.book-aside__title {
+  margin-bottom: 1.05rem;
+  color: var(--teal-dark);
+  font-size: 1.26rem;
+}
+.next-steps {
+  list-style: none;
+  display: grid;
+  gap: 1.05rem;
+}
+.next-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: .8rem;
+  align-items: start;
+}
+.next-steps__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 16.5px;
+  top: 38px;
+  bottom: -18px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--mint-deep), rgba(211, 237, 231, 0));
+}
+.next-steps__num {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--teal-dark);
+  font-size: .92rem;
+  font-weight: 800;
+}
+.next-steps__item strong {
+  display: block;
+  margin-bottom: .15rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.next-steps__item p {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.book-aside__card--mint {
+  background: linear-gradient(160deg, #E4F5F1 0%, #F4FBF9 100%);
+  border: 1.5px solid var(--mint-deep);
+  box-shadow: var(--shadow-sm);
+}
+.glance-list {
+  list-style: none;
+  display: grid;
+  gap: .85rem;
+}
+.glance-list__item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: .7rem;
+  align-items: start;
+  color: var(--muted);
+  font-size: .91rem;
+  line-height: 1.5;
+}
+.glance-list__item strong {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--ink);
+  font-size: .95rem;
+}
+.glance-list__icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--teal-dark);
+  box-shadow: var(--shadow-sm);
+}
+.glance-list__icon svg { width: 20px; height: 20px; }
+
+/* Visit cards: three-up strip with a calmer non-link number */
+.visit-card {
+  border: 1px solid rgba(14, 159, 138, .10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.visit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.visit-card__tel {
+  display: inline-block;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-card { transition: none; }
+  .visit-card:hover { transform: none; }
+}

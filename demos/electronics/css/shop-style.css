@@ -459,3 +459,128 @@ select option { background-color: #ffffff; color: #12150f; }
 .product:hover .product__media img { transform: scale(1.045); }
 .trust__card { box-shadow: 5px 5px 0 rgba(18, 21, 15, .12); }
 @media (prefers-reduced-motion: reduce) { .product__media img { transition: none; } .product:hover .product__media img { transform: none; } }
+
+/* ==============================================================
+   Portfolio upgrade — weekly deals, category tiles, visit label
+   ============================================================== */
+
+/* ---------- deals band ---------- */
+.deals {
+  background: linear-gradient(180deg, var(--paper) 0%, #e8efd8 100%);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.deals-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px 24px; margin-bottom: 26px;
+}
+.deals-head > div { max-width: 40rem; }
+.deals-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.4rem); margin-bottom: 8px; }
+.deals-head .section-sub { margin: 0; }
+.kicker--deal { background: var(--deal); color: #fff; }
+.deals-clock {
+  margin: 0; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: 999px;
+  box-shadow: var(--shadow-pop-sm); padding: 8px 16px;
+  font-size: 0.84rem; font-weight: 800;
+}
+
+.deal-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 920px) {
+  .deal-grid { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .deal-card--feature { grid-row: span 2; }
+}
+
+.deal-card {
+  display: flex; flex-direction: column;
+  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: var(--shadow-pop); overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.deal-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.deal-card__media {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #f4f7ec, #e4ecd2);
+  border-bottom: 2px solid var(--ink);
+}
+.deal-card__media img {
+  width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  transition: transform 0.28s ease;
+}
+.deal-card:hover .deal-card__media img { transform: scale(1.045); }
+.deal-save {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--lime); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px 9px; font-size: 0.68rem; font-weight: 900;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.deal-card__body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.deal-card__brand {
+  margin: 0 0 4px; font-size: 0.7rem; font-weight: 900;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--deal);
+}
+.deal-card__name { margin: 0 0 6px; font-size: 1.16rem; }
+.deal-card__desc { margin: 0 0 12px; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+.deal-card__price { display: flex; align-items: baseline; gap: 10px; margin: auto 0 12px; }
+.deal-card__price strong { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.02em; }
+.deal-card__price s { font-size: 0.88rem; font-weight: 700; color: var(--ink-fade); }
+.deal-card .btn { min-height: 44px; }
+
+@media (min-width: 480px) {
+  .deal-card--row { flex-direction: row; align-items: stretch; }
+  .deal-card--row .deal-card__media { flex: 0 0 124px; border-bottom: 0; border-right: 2px solid var(--ink); }
+  .deal-card--row .deal-card__media img { aspect-ratio: auto; height: 100%; }
+  .deal-card--row .deal-card__body { padding: 14px 16px 15px; }
+  .deal-card--row .deal-card__price { margin-bottom: 10px; }
+}
+@media (min-width: 920px) {
+  .deal-card--feature .deal-card__media img { aspect-ratio: 4 / 3; }
+  .deal-card--feature .deal-card__body { padding: 22px 24px 24px; }
+  .deal-card--feature .deal-card__name { font-size: 1.65rem; }
+  .deal-card--feature .deal-card__desc { font-size: 0.98rem; }
+  .deal-card--feature .deal-card__price strong { font-size: 1.8rem; }
+  .deal-card--row .deal-card__media { flex-basis: 168px; }
+}
+
+/* ---------- shop by category tiles ---------- */
+.cat-band { padding: 40px 0 6px; }
+.cat-band__grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .cat-band__grid { grid-template-columns: repeat(3, 1fr); } }
+.cat-tile {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: var(--shadow-pop-sm); padding: 16px 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cat-tile:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-pop); }
+.cat-tile--lime { background: var(--lime); }
+.cat-tile--ink { background: var(--ink); color: #f2f4ea; }
+.cat-tile__icon {
+  display: grid; place-items: center; flex: none;
+  width: 50px; height: 50px; border-radius: 12px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--ink);
+}
+.cat-tile--ink .cat-tile__icon { background: var(--lime); }
+.cat-tile__copy { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.cat-tile__copy strong { font-size: 1.06rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.cat-tile__copy small { font-size: 0.8rem; font-weight: 700; opacity: 0.78; }
+.cat-tile--ink .cat-tile__copy small { color: #c4cab8; opacity: 1; }
+.cat-tile__go { font-size: 1.3rem; font-weight: 900; line-height: 1; }
+.cat-tile:focus-visible { outline: 3px solid var(--lime-deep); outline-offset: 2px; }
+
+/* ---------- visit WhatsApp label (non-link demo number) ---------- */
+.visit-phone__label {
+  background: var(--ink); color: var(--lime);
+  font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal-card, .deal-card__media img, .cat-tile { transition: none; }
+  .deal-card:hover, .cat-tile:hover { transform: none; }
+  .deal-card:hover .deal-card__media img { transform: none; }
+}

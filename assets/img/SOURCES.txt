@@ -49,6 +49,12 @@ Licence:         [TODO]
 Download date:   [TODO]
 Checked: same list as File 1 (no signage, no site papers showing addresses).
 
+FILE 5 · assets/img/demo-restaurant-hero.jpg  (1000px wide, used only inside
+         the home-page hero browser preview)
+Derived from: demos/restaurant/assets/r-hero.jpg — same image, resized and
+re-compressed for the smaller preview frame. Provenance is recorded in the
+restaurant demo's own asset notes (AI-generated, royalty-free).
+
 --------------------------------------------------------------------------
 SHOT LIST · production spec
 - Aspect ratio: 4:3 desktop crop. Mobile art-directed crop: 3:4, centered on
