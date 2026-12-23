@@ -390,6 +390,31 @@
     function focusables() {
       return $$('a, button', panel).filter(function (n) { return !n.disabled && n.offsetParent !== null; });
     }
+    const panelBackground = [];
+    function setBackgroundInert(on) {
+      if (on) {
+        if (panelBackground.length) { return; }
+        const header = $('.site-header');
+        const nodes = $$('body > *').filter(function (el) {
+          return el !== header && el !== panel && el !== scrim && el.tagName !== 'SCRIPT';
+        });
+        if (header) {
+          nodes.push.apply(nodes, $$('.brand, .nav, .theme-control, .header-cta, .lang-switch', header));
+        }
+        nodes.forEach(function (el) {
+          const wasInert = el.inert === true || el.hasAttribute('inert');
+          panelBackground.push({ el: el, inert: wasInert });
+          el.inert = true;
+          el.setAttribute('inert', '');
+        });
+      } else {
+        panelBackground.splice(0).forEach(function (item) {
+          item.el.inert = item.inert;
+          if (item.inert) { item.el.setAttribute('inert', ''); }
+          else { item.el.removeAttribute('inert'); }
+        });
+      }
+    }
     function open() {
       panelState.open = true;
       /* compensate the scrollbar so locking does not shift the layout */
@@ -400,6 +425,7 @@
       if (scrim) { scrim.classList.add('is-on'); }
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', S.panel.closeLabel);
+      setBackgroundInert(true);
       const f = focusables();
       if (f.length) { f[0].focus(); }
       updateCtabar();
@@ -411,6 +437,7 @@
       if (scrim) { scrim.classList.remove('is-on'); }
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', S.panel.openLabel);
+      setBackgroundInert(false);
       if (returnFocus !== false) { toggle.focus(); }
       updateCtabar();
     }
@@ -426,7 +453,11 @@
         const f = focusables();
         if (!f.length) { return; }
         const first = f[0], last = f[f.length - 1];
-        if (f.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); return; }
+        if (f.indexOf(document.activeElement) === -1) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+          return;
+        }
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }

@@ -428,6 +428,32 @@
      Drawer open / close (overlay, Escape, light focus trap)
      ============================================================== */
 
+  var drawerBackground = [];
+
+  /**
+   * Isolate the page behind the drawer while open, restoring any prior state.
+   * @param {boolean} on
+   * @returns {void}
+   */
+  function setBackgroundInert(on) {
+    if (on) {
+      if (drawerBackground.length) return;
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === els.overlay || el === els.drawer || el.id === 'cartStatus' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+        var wasInert = el.inert === true || el.hasAttribute('inert');
+        drawerBackground.push({ el: el, inert: wasInert });
+        el.inert = true;
+        el.setAttribute('inert', '');
+      });
+    } else {
+      drawerBackground.splice(0).forEach(function (item) {
+        item.el.inert = item.inert;
+        if (item.inert) item.el.setAttribute('inert', '');
+        else item.el.removeAttribute('inert');
+      });
+    }
+  }
+
   /**
    * Open the cart drawer and move focus into it.
    * @returns {void}
@@ -443,6 +469,7 @@
       els.overlay.setAttribute('aria-hidden', 'false');
     }
     document.body.classList.add('no-scroll');
+    setBackgroundInert(true);
     els.drawer.focus();
   }
 
@@ -459,6 +486,7 @@
       els.overlay.setAttribute('aria-hidden', 'true');
     }
     document.body.classList.remove('no-scroll');
+    setBackgroundInert(false);
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
     }
@@ -482,6 +510,7 @@
     if (els.cartView) els.cartView.hidden = true;
     if (els.confirmView) els.confirmView.hidden = false;
     if (els.drawer) els.drawer.scrollTop = 0;
+    if (els.confirmClose) els.confirmClose.focus();
   }
 
   /**
@@ -500,11 +529,15 @@
     if (visible.length === 0) return;
     var first = visible[0];
     var last = visible[visible.length - 1];
+    var active = document.activeElement;
 
-    if (e.shiftKey && document.activeElement === first) {
+    if (visible.indexOf(active) === -1) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && active === first) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && active === last) {
       e.preventDefault();
       first.focus();
     }

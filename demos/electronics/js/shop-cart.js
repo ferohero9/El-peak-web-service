@@ -226,21 +226,71 @@
     toast(p.name + ' added to cart');
   }
 
+  var sheetBackground = [];
+
+  /** Isolate the page behind the sheet, preserving any prior inert state. */
+  function setBackgroundInert(on) {
+    if (on) {
+      if (sheetBackground.length) return;
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === sheet || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+        var wasInert = el.inert === true || el.hasAttribute('inert');
+        sheetBackground.push({ el: el, inert: wasInert });
+        el.inert = true;
+        el.setAttribute('inert', '');
+      });
+    } else {
+      sheetBackground.splice(0).forEach(function (item) {
+        item.el.inert = item.inert;
+        if (item.inert) item.el.setAttribute('inert', '');
+        else item.el.removeAttribute('inert');
+      });
+    }
+  }
+
+  /** Visible focusable controls inside the open sheet, in DOM order. */
+  function sheetFocusables() {
+    return $all('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])', sheet)
+      .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
+
+  /** Keep Tab and Shift+Tab cycling inside the open sheet. */
+  function trapSheetFocus(e) {
+    if (sheet.hidden) return;
+    var f = sheetFocusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    var active = document.activeElement;
+    if (f.indexOf(active) === -1) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   /** Open the cart sheet and remember focus for restoration. */
   function openSheet() {
     lastFocus = document.activeElement;
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     cartPill.setAttribute('aria-expanded', 'true');
+    setBackgroundInert(true);
     $('.sheet__close', sheet).focus();
   }
 
   /** Close the cart sheet and restore focus + scroll. */
   function closeSheet() {
     sheet.hidden = true;
+    setBackgroundInert(false);
     document.body.style.overflow = '';
     cartPill.setAttribute('aria-expanded', 'false');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
 
   /* ==============================================================
@@ -275,6 +325,12 @@
   /** Handle a valid submit: show the in-sheet order preview. */
   function handleOrderSubmit(e) {
     e.preventDefault();
+    var errBox = $('#formError');
+    if (Object.keys(cart).length === 0) {
+      errBox.textContent = 'Your cart is empty — add a product before sending an order.';
+      errBox.hidden = false;
+      return;
+    }
     var name = $('#ofName').value;
     var phone = $('#ofPhone').value;
     var address = $('#ofAddress').value;
@@ -282,7 +338,6 @@
     var notes = $('#ofNotes').value;
 
     var err = validateForm(name, phone, address);
-    var errBox = $('#formError');
     if (err) {
       errBox.textContent = err + ' (Demo — fill it in to see the preview.)';
       errBox.hidden = false;
@@ -295,6 +350,7 @@
     $('#cartStep').hidden = true;
     $('#previewStep').hidden = false;
     $('.sheet__panel').scrollTop = 0;
+    $('#resetOrderBtn').focus();
   }
 
   /** Reset back to the empty cart + form state. */
@@ -355,7 +411,9 @@
       el.addEventListener('click', closeSheet);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+      if (sheet.hidden) return;
+      if (e.key === 'Escape') closeSheet();
+      else if (e.key === 'Tab') trapSheetFocus(e);
     });
 
     $('#orderForm').addEventListener('submit', handleOrderSubmit);
