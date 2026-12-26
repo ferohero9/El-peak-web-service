@@ -100,7 +100,11 @@
     else if (state.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
 
     if (!list.length) {
-      grid.innerHTML = '<p class="empty-note">Nothing matches "' + esc(state.q) + '" — try another search or clear the filters.</p>';
+      if (state.q.trim()) {
+        grid.innerHTML = '<p class="empty-note">Nothing matches "' + esc(state.q) + '" — try another search or clear the filters.</p>';
+      } else {
+        grid.innerHTML = '<p class="empty-note">No products match these filters — try another brand, category or clear the filters.</p>';
+      }
     } else {
       grid.innerHTML = list.map(productCard).join('');
     }
@@ -275,7 +279,7 @@
 
   /** Open the cart sheet and remember focus for restoration. */
   function openSheet() {
-    lastFocus = document.activeElement;
+    lastFocus = cartPill;  // always restore to cartPill on close
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     cartPill.setAttribute('aria-expanded', 'true');
@@ -285,11 +289,11 @@
 
   /** Close the cart sheet and restore focus + scroll. */
   function closeSheet() {
-    sheet.hidden = true;
     setBackgroundInert(false);
     document.body.style.overflow = '';
     cartPill.setAttribute('aria-expanded', 'false');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    sheet.hidden = true;
     lastFocus = null;
   }
 
@@ -314,21 +318,135 @@
     return lines.join('\n');
   }
 
-  /** Validate the order form; @returns {string|null} first error. */
-  function validateForm(name, phone, address) {
-    if (!name.trim()) return 'Please tell us your name.';
-    if (phone.replace(/\D/g, '').length < 7) return 'Please enter a valid phone number.';
-    if (!address.trim()) return 'Please enter your delivery address (or write "store pickup").';
-    return null;
+  /* --------------------------------------------------------------
+     ORDER FORM VALIDATION (field-level + inline errors)
+     -------------------------------------------------------------- */
+  var ORDER_FIELDS = [
+    {
+      id: 'ofName',
+      errId: 'ofNameErr',
+      message: 'Please tell us your name.',
+      validate: function (value) { return value.trim().length > 0; }
+    },
+    {
+      id: 'ofPhone',
+      errId: 'ofPhoneErr',
+      message: 'Please enter a valid phone number.',
+      validate: function (value) { return value.replace(/\D/g, '').length >= 7; }
+    },
+    {
+      id: 'ofAddress',
+      errId: 'ofAddressErr',
+      message: 'Please enter your delivery address (or write "store pickup").',
+      validate: function (value) { return value.trim().length > 0; }
+    }
+  ];
+  var formErrorSource = '';
+
+  /** Show one field's inline error and flag its control. */
+  function setFieldError(field) {
+    var input = document.getElementById(field.id);
+    var err = document.getElementById(field.errId);
+    if (err) {
+      err.textContent = field.message;
+      err.hidden = false;
+    }
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', field.errId);
+    }
+  }
+
+  /** Clear one field's inline error and aria-invalid flag. */
+  function clearFieldError(field) {
+    var input = document.getElementById(field.id);
+    var err = document.getElementById(field.errId);
+    if (err) {
+      err.textContent = '';
+      err.hidden = true;
+    }
+    if (input) {
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  /** Clear every field error. */
+  function clearFieldErrors() {
+    ORDER_FIELDS.forEach(clearFieldError);
+  }
+
+  /** Show a form-level message while remembering what produced it. */
+  function showFormError(message, source) {
+    var errBox = $('#formError');
+    if (errBox.textContent !== message) errBox.textContent = message;
+    errBox.hidden = false;
+    formErrorSource = source;
+  }
+
+  /** Hide the form-level message. */
+  function hideFormError() {
+    var errBox = $('#formError');
+    errBox.textContent = '';
+    errBox.hidden = true;
+    formErrorSource = '';
+  }
+
+  /** Validate all order fields; mark every invalid one and return the first. */
+  function validateOrderFields() {
+    var firstInvalid = null;
+    var firstMessage = '';
+    ORDER_FIELDS.forEach(function (field) {
+      var input = document.getElementById(field.id);
+      if (!input) return;
+      if (field.validate(input.value)) {
+        clearFieldError(field);
+      } else {
+        setFieldError(field);
+        if (!firstInvalid) {
+          firstInvalid = input;
+          firstMessage = field.message;
+        }
+      }
+    });
+    return { firstInvalid: firstInvalid, message: firstMessage };
+  }
+
+  /** Keep the form-level summary in sync as the user fixes fields. */
+  function refreshValidationSummary() {
+    if (formErrorSource !== 'validation') return;
+    var firstShown = ORDER_FIELDS.filter(function (field) {
+      var err = document.getElementById(field.errId);
+      return err && !err.hidden;
+    })[0];
+    if (!firstShown) {
+      hideFormError();
+      return;
+    }
+    var errBox = $('#formError');
+    var nextText = firstShown.message + ' (Demo — fill it in to see the preview.)';
+    if (errBox.textContent !== nextText) errBox.textContent = nextText;
+  }
+
+  /** Clear a field's error as soon as the user edits it. */
+  function initOrderValidation() {
+    ORDER_FIELDS.forEach(function (field) {
+      var input = document.getElementById(field.id);
+      if (!input) return;
+      var clear = function () {
+        clearFieldError(field);
+        refreshValidationSummary();
+      };
+      input.addEventListener('input', clear);
+      input.addEventListener('change', clear);
+    });
   }
 
   /** Handle a valid submit: show the in-sheet order preview. */
   function handleOrderSubmit(e) {
     e.preventDefault();
-    var errBox = $('#formError');
     if (Object.keys(cart).length === 0) {
-      errBox.textContent = 'Your cart is empty — add a product before sending an order.';
-      errBox.hidden = false;
+      clearFieldErrors();
+      showFormError('Your cart is empty — add a product before sending an order.', 'cart');
       return;
     }
     var name = $('#ofName').value;
@@ -337,13 +455,13 @@
     var pay = $('#ofPay').value;
     var notes = $('#ofNotes').value;
 
-    var err = validateForm(name, phone, address);
-    if (err) {
-      errBox.textContent = err + ' (Demo — fill it in to see the preview.)';
-      errBox.hidden = false;
+    var validation = validateOrderFields();
+    if (validation.firstInvalid) {
+      showFormError(validation.message + ' (Demo — fill it in to see the preview.)', 'validation');
+      validation.firstInvalid.focus();
       return;
     }
-    errBox.hidden = true;
+    hideFormError();
 
     $('#previewName').textContent = name.trim().split(' ')[0] || 'friend';
     $('#previewMsg').textContent = composeMessage(name.trim(), phone.trim(), address.trim(), pay, notes.trim());
@@ -358,6 +476,8 @@
     cart = {};
     renderCart();
     $('#orderForm').reset();
+    clearFieldErrors();
+    hideFormError();
     $('#cartStep').hidden = false;
     $('#previewStep').hidden = true;
     closeSheet();
@@ -416,6 +536,7 @@
       else if (e.key === 'Tab') trapSheetFocus(e);
     });
 
+    initOrderValidation();
     $('#orderForm').addEventListener('submit', handleOrderSubmit);
     $('#resetOrderBtn').addEventListener('click', resetOrder);
 

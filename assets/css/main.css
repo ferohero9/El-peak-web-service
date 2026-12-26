@@ -792,6 +792,14 @@ html:not(.js) .qp-btn{display:none}
   .addon + .addon{border-inline-start:1px solid var(--line);padding-inline-start:var(--s6)}
 }
 .addon .q-item{padding:0;border:0;gap:var(--s2)}
+/* Batch 4 · V-03: below tablet the dotted-leader row becomes a stacked receipt
+   line — title, then price + unit together (badge wraps only if it must).
+   Leaders are hidden so they can never orphan; flex + RTL keep reading order. */
+@media (max-width:767px){
+  .q-item-row{gap:6px 10px}
+  .q-lead{display:none}
+  .q-item-row > .q-name{flex:0 0 100%}
+}
 .fine{padding-top:var(--s5);font-size:var(--fs-s);color:var(--muted);max-width:80ch}
 
 /* estimator */
@@ -890,6 +898,8 @@ html:not(.js) .qp-btn{display:none}
 .contact-txt small{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 [lang="ar"] .contact-txt small{text-transform:none;letter-spacing:0}
 .contact-txt span{font-size:.9375rem;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Batch 4 · V-02: LTR values keep character order but align with the RTL label. */
+[dir="rtl"] .contact-txt span[dir="ltr"]{text-align:right}
 .copy-btn{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r-s);cursor:pointer;
   background:var(--paper);border:1px solid var(--control-border);color:var(--muted);touch-action:manipulation;
   transition:color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out),background-color var(--dur-1) var(--ease-out)}
@@ -1029,6 +1039,7 @@ html:not(.js) .qp-btn{display:none}
        hardened in their own blocks above) */
 @media (pointer:coarse){
   .chip,.qchip,.lang-switch{min-height:44px}
+  .brand,.svc-link{min-height:44px}
 }
 /* (e) no-JS hardening: controls that do nothing without JavaScript are
        hidden; every price and link stays visible without them */

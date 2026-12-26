@@ -19,7 +19,7 @@
        1. Demo banner strip (dark espresso, sticky — the category
           bar docks underneath it)
        ============================================================ -->
-  <div class="demo-banner" id="demoBanner">
+  <section class="demo-banner" id="demoBanner" aria-label="Demo notice">
     <p class="demo-banner__note">
       <span aria-hidden="true" style="display:inline-flex; vertical-align:middle; margin-right:4px;">
         <svg viewBox="0 0 40 40" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32 L16 10 L23 23 L28 13 L35 32"/></svg>
@@ -27,7 +27,7 @@
       Live showcase by <a href="../../index.html"><strong>El-Peak Services</strong></a> — interactive prototype (buttons simulate WhatsApp ordering)
     </p>
     <a class="demo-banner__back" href="../../index.html">← Return to El-Peak Studio</a>
-  </div>
+  </section>
 
   <!-- ============================================================
        2. Full-bleed hero — r-hero.png + espresso gradient overlay
@@ -265,7 +265,7 @@
        ============================================================ -->
   <div class="overlay" id="cartOverlay" aria-hidden="true"></div>
 
-  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
+  <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
 
     <!-- View A: cart & details -->
     <div class="drawer__view" id="cartView">
@@ -352,7 +352,7 @@
       </footer>
     </div>
 
-  </aside>
+  </div>
 
   <!-- Screen-reader live region for cart updates -->
   <p class="sr-only" id="cartStatus" role="status" aria-live="polite"></p>

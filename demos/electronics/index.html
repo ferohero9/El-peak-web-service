@@ -20,7 +20,7 @@
   <a class="skip-link" href="#catalog">Skip to catalog</a>
 
   <!-- Demo banner -->
-  <div class="demo-banner">
+  <section class="demo-banner" aria-label="Demo notice">
     <p>
       <span aria-hidden="true" style="display:inline-flex; vertical-align:middle; margin-right:4px;">
         <svg viewBox="0 0 40 40" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32 L16 10 L23 23 L28 13 L35 32"/></svg>
@@ -28,7 +28,7 @@
       Live showcase by <a href="../../index.html"><strong>El-Peak Services</strong></a> — interactive prototype (buttons simulate WhatsApp ordering)
     </p>
     <a class="demo-banner__back" href="../../index.html">← Return to El-Peak Studio</a>
-  </div>
+  </section>
 
   <!-- ============================================================
        Header — solid ink bar, bolt mark, cart button
@@ -348,15 +348,18 @@
           <h3>Delivery details</h3>
           <div class="field">
             <label for="ofName">Your name <span aria-hidden="true">*</span></label>
-            <input id="ofName" name="name" type="text" autocomplete="name" required placeholder="e.g. Ahmed Hassan">
+            <input id="ofName" name="name" type="text" autocomplete="name" required aria-describedby="ofNameErr" placeholder="e.g. Ahmed Hassan">
+            <p class="field-error" id="ofNameErr" hidden></p>
           </div>
           <div class="field">
             <label for="ofPhone">Phone (WhatsApp) <span aria-hidden="true">*</span></label>
-            <input id="ofPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 010 1234 5678">
+            <input id="ofPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="ofPhoneErr" placeholder="e.g. 010 1234 5678">
+            <p class="field-error" id="ofPhoneErr" hidden></p>
           </div>
           <div class="field">
             <label for="ofAddress">Delivery address <span aria-hidden="true">*</span></label>
-            <input id="ofAddress" name="address" type="text" required placeholder="Street, area, building, floor">
+            <input id="ofAddress" name="address" type="text" required aria-describedby="ofAddressErr" placeholder="Street, area, building, floor">
+            <p class="field-error" id="ofAddressErr" hidden></p>
           </div>
           <div class="field">
             <label for="ofPay">Payment method</label>

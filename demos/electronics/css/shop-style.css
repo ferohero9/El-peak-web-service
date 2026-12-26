@@ -15,7 +15,7 @@
   --lime: #a3e635;           /* electric lime accent */
   --lime-deep: #7fb816;
   --lime-soft: #ecf7d4;
-  --deal: #e5484d;           /* deal / discount red */
+  --deal: #cc353b;           /* deal / discount red (AA on white) */
   --line: #12150f;           /* borders are pure ink */
   --radius: 10px;
   --shadow-pop: 5px 5px 0 var(--ink);
@@ -125,7 +125,7 @@ a { color: inherit; }
   background: var(--lime-soft); border: 2px solid var(--ink);
   padding: 5px 12px; border-radius: 999px;
 }
-.kicker--lime { background: var(--lime); }
+.kicker--lime { background: var(--lime); color: var(--ink); }
 .hero__copy h1 { font-size: clamp(2.3rem, 5.4vw, 3.6rem); margin-bottom: 16px; }
 .hl { background: linear-gradient(transparent 58%, var(--lime) 58%); }
 .hero__sub { font-size: 1.08rem; color: var(--ink-soft); max-width: 34rem; margin-bottom: 22px; }
@@ -235,6 +235,8 @@ a { color: inherit; }
 }
 .product:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-pop); }
 .product.is-out { opacity: 0.62; }
+.product.is-out .product__brand,
+.product.is-out .specs span { color: var(--ink); }
 .product.is-out:hover { transform: none; box-shadow: var(--shadow-pop-sm); }
 .product__media { position: relative; background: #eef0e6; border-bottom: 2px solid var(--ink); }
 .product__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -404,6 +406,10 @@ select option { background-color: #ffffff; color: #12150f; }
   background: #fdf1f1; border: 2px solid var(--deal); color: #8c2b2f;
   border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; font-weight: 700;
 }
+.field-error {
+  margin: 6px 0 0; color: #8c2b2f;
+  font-size: 0.82rem; font-weight: 700; line-height: 1.4;
+}
 .sheet-note { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--ink-fade); margin: 10px 0 0; }
 
 /* ---------- order preview ---------- */
@@ -543,6 +549,18 @@ select option { background-color: #ffffff; color: #12150f; }
   .deal-card--feature .deal-card__desc { font-size: 0.98rem; }
   .deal-card--feature .deal-card__price strong { font-size: 1.8rem; }
   .deal-card--row .deal-card__media { flex-basis: 168px; }
+}
+
+/* ---------- coarse-pointer touch targets ---------- */
+@media (pointer: coarse) {
+  .shop-header .brand,
+  .shop-nav__link,
+  .chip,
+  .search input,
+  .shop-footer__col a,
+  .back-top { min-height: 44px; }
+  .shop-footer__col a { display: flex; align-items: center; }
+  .back-top { display: inline-flex; align-items: center; }
 }
 
 /* ---------- shop by category tiles ---------- */

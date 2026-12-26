@@ -184,6 +184,15 @@
       }
     });
 
+    // Close the mobile drawer when the page outside the nav and toggle is activated.
+    document.addEventListener('click', function (event) {
+      if (!isOpen()) { return; }
+      var target = event.target;
+      if (target && typeof target.nodeType === 'number' &&
+          (nav.contains(target) || toggle.contains(target))) { return; }
+      setOpen(false);
+    });
+
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && isOpen()) {
         setOpen(false);

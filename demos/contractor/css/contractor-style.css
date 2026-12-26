@@ -432,8 +432,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 .hero h1 {
   font-size: clamp(2rem, 8vw, 5.4rem);
-  max-width: 12ch;
-  overflow-wrap: break-word;
+  /* Batch 4 · V-01: use the container measure so the longest word
+     (SPECIFICATION,) stays whole; lines break only at word spaces. */
+  overflow-wrap: normal;
 }
 
 .hero-sub {
@@ -898,7 +899,7 @@ select.field-input option {
   color: var(--muted);
 }
 
-.footer-brand-link { color: var(--amber); text-decoration: none; }
+.footer-brand-link { color: var(--amber); text-decoration: underline; text-underline-offset: 2px; }
 .footer-brand-link:hover { color: var(--amber-hover); text-decoration: underline; }
 
 .footer-nav {

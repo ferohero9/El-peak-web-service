@@ -460,7 +460,7 @@
    */
   function openDrawer() {
     if (!els.drawer) return;
-    lastFocused = document.activeElement;
+    lastFocused = els.fab;  // always restore to fab on close
     showCartView();
     els.drawer.classList.add('is-open');
     els.drawer.setAttribute('aria-hidden', 'false');
@@ -480,16 +480,14 @@
   function closeDrawer() {
     if (!els.drawer) return;
     els.drawer.classList.remove('is-open');
-    els.drawer.setAttribute('aria-hidden', 'true');
-    if (els.overlay) {
-      els.overlay.classList.remove('is-open');
-      els.overlay.setAttribute('aria-hidden', 'true');
-    }
+    if (els.overlay) els.overlay.classList.remove('is-open');
     document.body.classList.remove('no-scroll');
     setBackgroundInert(false);
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
     }
+    els.drawer.setAttribute('aria-hidden', 'true');
+    if (els.overlay) els.overlay.setAttribute('aria-hidden', 'true');
     lastFocused = null;
   }
 
@@ -560,6 +558,8 @@
       if (item) lines.push('- ' + qty + 'x ' + item.name + ' (' + money(item.price) + ')');
     });
     lines.push('Total: ' + money(cartSubtotal()));
+    var name = els.custName ? els.custName.value.trim() : '';
+    if (name) lines.push('Name: ' + name);
     var phone = els.custPhone ? els.custPhone.value.trim() : '';
     if (phone) lines.push('Phone: ' + phone);
     return lines.join('\n');

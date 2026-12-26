@@ -19,11 +19,11 @@
 :root {
   --bg: #F7FBFA;              /* mint white page background */
   --ink: #0E3B38;             /* deep teal ink */
-  --muted: #5C7A76;           /* secondary text (AA on white) */
+  --muted: #526D69;           /* secondary text (AA on light surfaces) */
   --teal: #0E9F8A;            /* brand teal (icons, rings, large text) */
-  --teal-dark: #0B8070;       /* AA-safe teal for buttons/text on white */
+  --teal-dark: #097364;       /* AA-safe teal for buttons/text on light surfaces */
   --teal-deeper: #09665A;     /* hover for solid buttons */
-  --coral: #F2765E;           /* warm coral accent */
+  --coral: #F47B63;           /* warm coral accent (AA with ink) */
   --coral-deep: #C2492E;      /* AA-safe coral for text/solid buttons */
   --coral-darker: #A83D25;    /* coral hover */
   --mint: #E4F5F1;            /* soft mint surface */
