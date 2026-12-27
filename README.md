@@ -90,10 +90,11 @@ El-peak-web-service-main/
 
 | Item | Price (EGP) | Notes |
 |------|-------------|-------|
-| Complete static website | **1,500** one-time | Active tier: single-page responsive build, WhatsApp ordering/enquiry, deployment to standard cPanel hosting, full source handover |
-| Dynamic admin portal and backend | **5,000** | Marked **Coming soon**; disabled and cannot be ordered today |
-| Hosting and domain | **500 / year** | Renewed yearly, billed separately from the build |
-| Content updates | **400 / request** | Photo swaps, price/text updates, banner replacement, or adding/removing up to 5 items |
+| Website development | **1,500** one-time | Active tier: single-page responsive build, WhatsApp ordering/enquiry, deployment to standard cPanel hosting, full source handover |
+| Custom web apps | **from 5,000** | Starting price; the final price depends on requirements (e.g. an admin portal or backend) and is confirmed in a written quote |
+| Hosting | **500 / year** | Keeps the website online; renewed yearly, billed separately from the build; no domain included |
+| Domain | **200 / month** (2,400 / year) | El-Peak's monthly fee for handling domain registration via a third-party seller and connecting/configuring it with the website; billed monthly, separately from the build (does not imply registrars bill monthly) |
+| Updates | **400 / batch** | A batch of requested changes to a website built by El-Peak: photo swaps, price/text updates, banner replacement, or adding/removing items. Significant new functionality may need a separate quote |
 
 ## Customization
 
@@ -122,3 +123,6 @@ El-peak-web-service-main/
 
 - **Language coverage**: The four demos are English-only, and there is only an English `404.html` (with a short Arabic notice). `og-image.png` is the home artwork (English); per-page social images for legal pages are shared with the home page.
 - **Legal review**: Legal pages reflect the current freelance setup without placeholders, and should still be reviewed by a qualified lawyer familiar with Egyptian law before taking paid contracts.
+- **Payment & cancellation legal review**: The homepage, estimator, and Terms (Sections 7, 8, and 14) implement the 50/50 payment policy (`EGP 750` deposit before development + `EGP 750` after preview, before final delivery), full deposit refund if cancelled during development, and retaining 50% of the original deposit (`EGP 375`) / refunding 50% (`EGP 375`) if cancelled after the completed preview is sent (project deleted, no files delivered). The retained amount after completed preview should be reviewed by a qualified Egyptian lawyer.
+- **Privacy retention & PDPC statements**: confirm the retention periods in Section 10 and the PDPC registration wording in the opening notice with a qualified Egyptian data-protection adviser, and keep them in sync with actual practice.
+- **Demo photography credits**: `assets/img/SOURCES.txt` records each Pexels photo ID and URL; photographer names were not retrievable and are marked "not retrieved". Demo brand names, prices and claims (halal, guarantees, etc.) are fictional copy for presentation only.

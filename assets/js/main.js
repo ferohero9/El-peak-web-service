@@ -11,7 +11,8 @@
    - user input is always inserted with textContent, never innerHTML
      (innerHTML is used only for constant, hardcoded SVG markup).
 
-   Every price on the site lives in PRICES.
+   Every price the script outputs lives in PRICES (the static quotation
+   cards in index.html / ar/index.html carry the same figures as text).
    Every string the script generates lives in STR (en + ar), so the Arabic
    page composes Arabic WhatsApp messages, correctly URL-encoded.
 
@@ -29,7 +30,7 @@
   /* ------------------------------------------------------------------
      Config · single source of every price
   ------------------------------------------------------------------ */
-  const PRICES = { build: 1500, hosting: 500, update: 400 };
+  const PRICES = { build: 1500, hosting: 500, domain: 200, update: 400, customApp: 5000 };
   const WA_NUMBER = '201014034992';
   const MSG_MAX = 600;
   const LANG = ((document.documentElement.getAttribute('lang') || 'en').slice(0, 2) === 'ar') ? 'ar' : 'en';
@@ -56,10 +57,12 @@
       },
       est: {
         yearOff: 'Not selected',
-        msg: function (hosting, updates) {
-          let m = "Hi! I'm planning a website for my business:\n- Complete website build · EGP 1,500 (one time)";
-          if (hosting) { m += "\n- Hosting and domain · EGP 500 / year"; }
-          if (updates > 0) { m += "\n- Content update requests · " + updates + " × EGP 400 (only when I ask for them)"; }
+        monthOff: 'Not selected',
+        msg: function (hosting, domain, updates) {
+          let m = "Hi! I'm planning a website for my business:\n- Website development · EGP 1,500 (one time)";
+          if (hosting) { m += "\n- Hosting · EGP 500 / year"; }
+          if (domain) { m += "\n- Domain · EGP 200 / month"; }
+          if (updates > 0) { m += "\n- Updates · " + updates + " × EGP 400 per batch (only when I ask for them)"; }
           return m;
         }
       },
@@ -100,10 +103,12 @@
       },
       est: {
         yearOff: 'غير محددة',
-        msg: function (hosting, updates) {
-          let m = 'مرحبًا! أخطط لموقع إلكتروني لمشروعي:\n- موقع كامل · EGP 1,500 (دفعة واحدة)';
-          if (hosting) { m += '\n- الاستضافة والدومين · EGP 500 سنويًا'; }
-          if (updates > 0) { m += '\n- طلبات تحديث المحتوى · ' + updates + ' × EGP 400 (عند طلبها فقط)'; }
+        monthOff: 'غير محددة',
+        msg: function (hosting, domain, updates) {
+          let m = 'مرحبًا! أخطط لموقع إلكتروني لمشروعي:\n- تطوير الموقع · EGP 1,500 (دفعة واحدة)';
+          if (hosting) { m += '\n- الاستضافة · EGP 500 سنويًا'; }
+          if (domain) { m += '\n- الدومين · EGP 200 شهريًا'; }
+          if (updates > 0) { m += '\n- التحديثات · ' + updates + ' × EGP 400 لكل دفعة (عند طلبها فقط)'; }
           return m;
         }
       },
@@ -627,21 +632,25 @@
   }
 
   /* ------------------------------------------------------------------
-     Estimator · due now is always the build only. Hosting is yearly,
-     updates are charged only when requested. Never any other figure.
+     Estimator · development fee is always build only (EGP 750 deposit
+     before development + EGP 750 after preview, before final delivery).
+     Hosting is yearly, the domain is monthly, updates are charged only
+     when requested. Never any other figure.
   ------------------------------------------------------------------ */
   function initEstimator() {
     const box = $('#estimator');
     if (!box) { return; }
     const hosting = $('#estHosting');
+    const domain = $('#estDomain');
     const minus = $('#estMinus');
     const plus = $('#estPlus');
     const countEl = $('#estCount');
     const nowEl = $('#estNow');
     const yearEl = $('#estYear');
+    const monthEl = $('#estMonth');
     const updEl = $('#estUpd');
     const send = $('#estSend');
-    if (!hosting || !minus || !plus || !countEl || !send) { return; }
+    if (!hosting || !domain || !minus || !plus || !countEl || !send) { return; }
     let updates = 0;
 
     function render() {
@@ -650,12 +659,14 @@
       plus.disabled = updates >= 6;
       if (nowEl) { nowEl.textContent = fmt(PRICES.build); }
       if (yearEl) { yearEl.textContent = hosting.checked ? fmt(PRICES.hosting) : S.est.yearOff; }
+      if (monthEl) { monthEl.textContent = domain.checked ? fmt(PRICES.domain) : S.est.monthOff; }
       if (updEl) { updEl.textContent = fmt(PRICES.update); }
-      send.setAttribute('href', waLink(S.est.msg(hosting.checked, updates)));
+      send.setAttribute('href', waLink(S.est.msg(hosting.checked, domain.checked, updates)));
     }
     minus.addEventListener('click', function () { updates = Math.max(0, updates - 1); render(); });
     plus.addEventListener('click', function () { updates = Math.min(6, updates + 1); render(); });
     hosting.addEventListener('change', render);
+    domain.addEventListener('change', render);
     render();
   }
 

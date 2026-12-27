@@ -33,7 +33,7 @@
       desc: 'Gentle ultrasonic scaling to remove calculus and stubborn stain deposits, followed by fluoridated polishing and periodontal gum assessment.',
       priceLabel: 'EGP 350',
       img: 'assets/c-cleaning.jpg',
-      imgAlt: 'Dental hygiene instruments — scaler and polishing brush — arranged on a calm teal background',
+      imgAlt: 'Dental instruments and mirrors arranged in stainless steel trays, ready for a hygiene appointment',
       icon: null
     },
     {
@@ -42,7 +42,7 @@
       desc: 'Precision ceramic brackets and invisible aligner treatments planned via digital cephalometric scans with Dr. Tarek Selim.',
       priceLabel: 'Consultation EGP 300',
       img: 'assets/c-braces.jpg',
-      imgAlt: 'Dental model showing metal orthodontic brackets fitted on teeth',
+      imgAlt: 'Close-up of a dental model showing orthodontic braces fitted to the teeth',
       icon: null
     },
     {
@@ -51,7 +51,7 @@
       desc: '45-minute cold-light LED brightening or custom-fitted take-home trays with medical-grade desensitizing mineral glaze.',
       priceLabel: 'from EGP 1,200',
       img: 'assets/c-whitening.jpg',
-      imgAlt: 'Teeth whitening kit with LED whitening tray and whitening strips',
+      imgAlt: 'Blue-gloved hands holding a tooth shade guide to compare whitening shades',
       icon: null
     },
     {
@@ -60,7 +60,7 @@
       desc: 'Gentle preventative care for little smiles: topical fluoride varnishes, molar fissure sealants, and calm, child-centered visits.',
       priceLabel: 'from EGP 280',
       img: 'assets/c-kids.jpg',
-      imgAlt: "Colourful children's toothbrushes and a dental care set on a mint background",
+      imgAlt: "Pink dental model of upper and lower teeth and gums on a light background",
       icon: null
     },
     {

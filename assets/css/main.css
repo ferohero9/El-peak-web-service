@@ -780,7 +780,6 @@ html:not(.js) .qp-btn{display:none}
 .q-feats li{display:flex;gap:10px;font-size:.9375rem;color:var(--body-c);line-height:1.5}
 .q-feats .ico{width:15px;height:15px;flex:none;margin-top:4px;color:var(--clay-600)}
 .q-desc{font-size:.9375rem;color:var(--muted);max-width:60ch}
-.q-item--soon .q-name,.q-item--soon .q-fig{color:var(--muted)}
 .badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--r-s);
   font-size:10px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
   background:var(--sand);border:1px solid var(--line-2);color:var(--muted)}
@@ -789,7 +788,12 @@ html:not(.js) .qp-btn{display:none}
 .addons{display:grid;gap:var(--s6);padding-block:clamp(20px,3vw,28px)}
 @media (min-width:860px){
   .addons{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .addon + .addon{border-inline-start:1px solid var(--line);padding-inline-start:var(--s6)}
+  .addon:nth-child(even){border-inline-start:1px solid var(--line);padding-inline-start:var(--s6)}
+  .addon:nth-child(3){grid-column:1 / -1;border-top:1px solid var(--line);padding-top:var(--s6)}
+}
+@media (min-width:1180px){
+  .addons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .addon:nth-child(3){grid-column:auto;border-top:0;padding-top:0;border-inline-start:1px solid var(--line);padding-inline-start:var(--s6)}
 }
 .addon .q-item{padding:0;border:0;gap:var(--s2)}
 /* Batch 4 · V-03: below tablet the dotted-leader row becomes a stacked receipt
@@ -842,8 +846,11 @@ html:not(.js) .qp-btn{display:none}
 .est-sum > div{display:flex;justify-content:space-between;align-items:baseline;padding-block:6px;border-bottom:1px solid var(--line)}
 .est-sum > div:last-child{border-bottom:0}
 @media (min-width:680px){
-  .est-sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+  .est-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
   .est-sum > div{display:grid;border-bottom:0;padding-block:0;gap:4px}
+}
+@media (min-width:900px){
+  .est-sum{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 .est-sum dt{font-size:var(--fs-xs);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 [lang="ar"] .est-sum dt{text-transform:none;letter-spacing:0}

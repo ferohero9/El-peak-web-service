@@ -1,85 +1,522 @@
 El-Peak Studio · record of image sources
 ========================================
-Every photograph shipped with this site is listed here with its source URL,
-photographer, licence and download date, even where the licence does not
-require attribution. Fill in one block per file WHEN it is downloaded.
-Never hotlink: always download, optimize, and self-host.
+All content photographs shipped with this site are listed below with their
+source URL, photographer (where derivable), licence and download date.
+Brand icons, favicons and the Open Graph image (assets/img/og-image.jpg,
+favicon.svg etc.) are original El-Peak Studio artwork, not stock photos.
 
-STATUS: no photographs ship with this delivery. Until the four demo photos
-are sourced, each <picture> falls back to a tinted block in the brand
-palette and the layout stays intact (width/height are declared, so there
-is no layout shift either way).
+Provider:        Pexels (https://www.pexels.com)
+Licence:         Pexels License — free to use for commercial and personal
+                 projects, no attribution required; modification (crop,
+                 resize, recompression) permitted.
+Download date:   2026-12-26 (initial set); 2026-12-27 (round-2 replacements,
+                 listed with that date in their entries and in Section 6)
+Source URL form: https://www.pexels.com/photo/{id}/
+Original fetch:  https://images.pexels.com/photos/{id}/pexels-photo-{id}.jpeg
+                 ?auto=compress&cs=tinysrgb&w=2400
+Processing:      downloaded from the Pexels CDN (2400 px wide rendition),
+                 cropped to the target aspect ratio, resized with Lanczos
+                 and re-encoded as progressive JPEG (quality 86). No other
+                 retouching; no hotlinking — every file is self-hosted.
+Photographer:    not retrievable via the CDN or public API without an API
+                 key, so recorded as "not retrieved" with the source URL
+                 where the Pexels credit is shown. No photographer names
+                 are invented.
+Checks:          every file was inspected visually at 1600–2400 px source
+                 resolution and rejected if it carried a visible brand logo,
+                 watermark, readable sign, patient data, or any person
+                 contrary to the studio's imagery policy. Notes on incidental
+                 details are recorded in the per-file entries below.
 
---------------------------------------------------------------------------
-FILE 1 · assets/img/demo-restaurant-480/800/1200 .avif/.webp/.jpg
-          + demo-restaurant-m-480 .avif/.webp/.jpg (mobile crop)
-Subject: working restaurant kitchen or grill, or a laid mezze table
-Source URL:      [TODO]
-Photographer:    [TODO]
-Licence:         [TODO — must permit commercial use (Unsplash / Pexels / Pixabay)]
-Download date:   [TODO]
-Checked on download: no recognizable faces · no logos or shop signs · no
-product trademarks · no license plates · no street names or house numbers ·
-no text baked into the image.
-
-FILE 2 · assets/img/demo-electronics-*  (same 9-file pattern)
-Subject: phone and accessories shop counter or shelving, or a repair bench
-Source URL:      [TODO]
-Photographer:    [TODO]
-Licence:         [TODO]
-Download date:   [TODO]
-Checked: same list as File 1 (watch for phone brand logos on devices).
-
-FILE 3 · assets/img/demo-clinic-*  (same 9-file pattern)
-Subject: clean, bright dental treatment room (chair, lamp, instruments)
-Source URL:      [TODO]
-Photographer:    [TODO]
-Licence:         [TODO]
-Download date:   [TODO]
-Checked: same list as File 1 (no patients, no before/after imagery, no
-readable patient data on any screen or printout).
-
-FILE 4 · assets/img/demo-contractor-800.jpg
-Subject: interior fit-out in progress
-Source: demos/contractor/assets/x-interior.jpg
-Licence: Commercial open / project asset
-Download date: October 2026
-Photographer:    [TODO]
-Licence:         [TODO]
-Download date:   [TODO]
-Checked: same list as File 1 (no signage, no site papers showing addresses).
-
-FILE 5 · assets/img/demo-restaurant-hero.jpg  (1000px wide, used only inside
-         the home-page hero browser preview)
-Derived from: demos/restaurant/assets/r-hero.jpg — same image, resized and
-re-compressed for the smaller preview frame. Provenance is recorded in the
-restaurant demo's own asset notes (AI-generated, royalty-free).
+Target dimensions are unchanged from the previous delivery so layout and
+regression tests keep passing.
 
 --------------------------------------------------------------------------
-SHOT LIST · production spec
-- Aspect ratio: 4:3 desktop crop. Mobile art-directed crop: 3:4, centered on
-  the subject, saved as the -m-480 variants.
-- Widths: 480w, 800w, 1200w. Formats: AVIF + WebP + JPEG fallback.
-- Budget: 800w WebP under 120 KB each; 1200w WebP under 200 KB; JPEG
-  fallback roughly 1.5x the WebP size.
-- Alt text for each photo is already written in both index pages; adjust it
-  if the final photo differs from the described scene.
+1. RESTAURANT DEMO · demos/restaurant/assets/
+--------------------------------------------------------------------------
+FILE  r-hummus.jpg · 1024x1024
+  Subject:      Creamy hummus bowl with chickpeas, paprika, parsley and olive
+                oil, served with roasted chickpeas, tahini and flatbread on a
+                light table. (Incidental printed paper under the knife; no
+                brand or headline is legible at rendered size.)
+  Pexels ID:    30312743
+  Source URL:   https://www.pexels.com/photo/30312743/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
 
-1. demo-restaurant — warm light, food-focused: a working grill with flames,
-   skewers over coals, or a top-down mezze table. Depth and texture over
-   people. Search: "restaurant kitchen grill", "kebab grill close",
-   "mezze table top view". Avoid: chefs' faces, readable menus, branded
-   packaging, alcohol in frame.
-2. demo-electronics — tidy commerce: shop counter with boxed accessories,
-   glass shelving, or a repair bench with tools laid out. Search: "phone
-   repair bench tools", "mobile shop shelves", "electronics counter
-   display". Avoid: visible phone brands/logos, screens showing branded
-   UIs, price tags with readable text.
-3. demo-clinic — bright, empty, calm: treatment chair, overhead lamp,
-   instrument tray, clean surfaces. Search: "dental clinic room empty",
-   "dentist chair lamp", "dental treatment room bright". Avoid: patients,
-   close-up instruments in mouths, x-rays, equipment brand names.
-4. demo-contractor — honest work in progress: metal stud framing, scaffolding
-   inside a shell, or fresh plasterwork with trowel marks. Search: "interior
-   fit out framing", "drywall construction interior", "plastering wall
-   progress". Avoid: faces, signage, address plates, exposed wiring drama.
+FILE  r-falafel.jpg · 1024x1024
+  Subject:      Bowl of golden falafel balls with a sesame tahini dip on a
+                checkered cloth against a dark background.
+  Pexels ID:    6275189
+  Source URL:   https://www.pexels.com/photo/6275189/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-fattoush.jpg · 1024x1024
+  Subject:      Fattoush salad with crisp pita chips, pomegranate seeds,
+                sumac and fresh herbs.
+  Pexels ID:    38399725
+  Source URL:   https://www.pexels.com/photo/38399725/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-vineleaves.jpg · 1024x1024
+  Subject:      Stuffed vine leaves on a white plate with pomegranate seeds
+                and fresh herbs.
+  Pexels ID:    34759478
+  Source URL:   https://www.pexels.com/photo/34759478/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-shawarma.jpg · 1024x1024
+  Subject:      Sliced grilled chicken wraps filled with lettuce and tomato,
+                stacked on a wooden board.
+  Pexels ID:    6416559
+  Source URL:   https://www.pexels.com/photo/6416559/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-kebab.jpg · 1024x1024
+  Subject:      Close-up of charcoal-grilled lamb kebabs and chicken pieces
+                with a red onion and herb salad.
+  Pexels ID:    18330993
+  Source URL:   https://www.pexels.com/photo/18330993/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-mixedgrill.jpg · 1024x1024
+  Subject:      Overhead mixed grill platter with grilled chicken, kofta,
+                beef cubes, charred peppers, onions and lemon on a flat tray.
+  Pexels ID:    9181653
+  Source URL:   https://www.pexels.com/photo/9181653/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-mandi.jpg · 1024x1024
+  Subject:      Roasted lamb shank over spiced rice with fresh herbs on a
+                copper platter. (Lamb Mandi menu item.)
+  Pexels ID:    36984981
+  Source URL:   https://www.pexels.com/photo/36984981/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-shank.jpg · 1024x1024
+  Subject:      Slow-braised lamb shank with toasted almonds served over
+                spiced rice on a white plate. (Smoked Lamb Shank menu item;
+                added 2026-12-27 so the dish no longer reuses r-mandi.jpg.)
+  Pexels ID:    38845187
+  Source URL:   https://www.pexels.com/photo/38845187/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+
+FILE  r-baklava.jpg · 1024x1024
+  Subject:      Golden pistachio baklava pieces on a white plate, topped with
+                ground pistachios.
+  Pexels ID:    32479111
+  Source URL:   https://www.pexels.com/photo/32479111/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-kunafa.jpg · 1024x1024
+  Subject:      Round golden kunafa topped with crushed pistachios on a
+                silver tray.
+  Pexels ID:    37740840
+  Source URL:   https://www.pexels.com/photo/37740840/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-minttea.jpg · 1024x1024
+  Subject:      Silver teapot and two patterned ceramic cups of fresh mint
+                tea with mint leaves on a stone ledge.
+  Pexels ID:    30921221
+  Source URL:   https://www.pexels.com/photo/30921221/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-lemonade.jpg · 1024x1024
+  Subject:      Tall glass of mint lemonade with lemon slices and fresh mint
+                on a dark background.
+  Pexels ID:    15153394
+  Source URL:   https://www.pexels.com/photo/15153394/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-interior.jpg · 1152x864
+  Subject:      Dining room with a warm orange wall, woven pendant lamps,
+                cushioned bench seating, white tables and chairs, patterned
+                floor tiles and a palm plant. No people.
+  Pexels ID:    41042548
+  Source URL:   https://www.pexels.com/photo/41042548/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  r-hero.jpg · 1344x768
+  Subject:      Overhead spread of Middle Eastern salads, falafel, dips,
+                grilled chicken, rice and flatbread on a light wooden table.
+  Pexels ID:    29177219
+  Source URL:   https://www.pexels.com/photo/29177219/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         tabletop spread only; no people, hands or jewellery in frame.
+
+--------------------------------------------------------------------------
+2. ELECTRONICS DEMO · demos/electronics/assets/
+--------------------------------------------------------------------------
+FILE  e-hero.jpg · 1344x768
+  Subject:      Warm sunlit desk with a tablet, white desk lamp, globe,
+                water glass and green plants beside a radiator.
+  Pexels ID:    5152832
+  Source URL:   https://www.pexels.com/photo/5152832/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         the tablet shows a generic mail-client interface; no brand
+                logo or readable text at rendered size.
+
+FILE  e-phone-onyx.jpg · 1024x1024
+  Subject:      Graphite smartphone back with triple cameras held in a
+                white-gloved hand on a dark studio backdrop.
+  Pexels ID:    41806771
+  Source URL:   https://www.pexels.com/photo/41806771/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         generic unbranded body, no manufacturer logo visible.
+
+FILE  e-phone-pearl.jpg · 1024x1024
+  Subject:      Pearl-white smartphone lying face up on a grey surface with
+                a blank bright screen.
+  Pexels ID:    8947768
+  Source URL:   https://www.pexels.com/photo/8947768/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         blank screen, no logo or UI visible.
+
+FILE  e-phone-fold.jpg · 1024x1024
+  Subject:      Lilac foldable flip smartphone standing half open on a round
+                table outdoors.
+  Pexels ID:    19673593
+  Source URL:   https://www.pexels.com/photo/19673593/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         no readable brand name or logo on the body or cover screen;
+                no people in frame.
+
+FILE  e-phone-aurora.jpg · 1024x1024
+  Subject:      Smartphone with a pink-to-blue gradient screen on a matching
+                gradient backdrop.
+  Pexels ID:    27574955
+  Source URL:   https://www.pexels.com/photo/27574955/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no logo or readable text on screen.
+
+FILE  e-tablet.jpg · 1024x1024
+  Subject:      Tablet with a blank white screen and a stylus on a wooden
+                desk beside the edge of a laptop, seen from above.
+  Pexels ID:    28176919
+  Source URL:   https://www.pexels.com/photo/28176919/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         product-only desk scene, no hands or people; blank screen,
+                no logo or UI visible.
+
+FILE  e-pad-mini.jpg · 1024x1024
+  Subject:      Tablet with a blank white screen on a wooden table beside a
+                stylus, small potted plants and a cup of coffee, seen from
+                above.
+  Pexels ID:    26844301
+  Source URL:   https://www.pexels.com/photo/26844301/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         blank screen, no logo, app icons or UI text.
+
+FILE  e-earbuds.jpg · 1024x1024
+  Subject:      Black wireless earbuds in an open black charging case on a
+                warm brown textured surface.
+  Pexels ID:    7247777
+  Source URL:   https://www.pexels.com/photo/7247777/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         no brand logo, serial number or readable text visible.
+
+FILE  e-watch.jpg · 1024x1024
+  Subject:      Black smartwatch with a dark sport band and a blank dark
+                screen on a white background.
+  Pexels ID:    14691504
+  Source URL:   https://www.pexels.com/photo/14691504/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no logo, no dashboard text.
+
+FILE  e-powerbank.jpg · 1024x1024
+  Subject:      Slim black power bank with a USB-C cable on a marble surface,
+                black-and-white photograph.
+  Pexels ID:    3921704
+  Source URL:   https://www.pexels.com/photo/3921704/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         logo-free product body.
+
+FILE  e-speaker.jpg · 1024x1024
+  Subject:      White rounded portable speaker on a rustic wooden table, seen
+                from above.
+  Pexels ID:    6039721
+  Source URL:   https://www.pexels.com/photo/6039721/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no logo, badge or button text visible.
+
+--------------------------------------------------------------------------
+3. CLINIC DEMO · demos/clinic/assets/
+--------------------------------------------------------------------------
+FILE  c-hero.jpg · 1344x768
+  Subject:      Bright modern dental treatment room with a grey dental chair,
+                delivery unit, overhead lamp, wall clock and a desk with a
+                monitor.
+  Pexels ID:    6812453
+  Source URL:   https://www.pexels.com/photo/6812453/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no people, no equipment brand names readable.
+
+FILE  c-doctor-t.jpg · 864x1152
+  Subject:      Studio portrait of a smiling man in navy scrubs with arms
+                folded, wearing white gloves. Used with the fictional demo
+                name "Dr. Tarek Selim" (orthodontist).
+  Pexels ID:    5888184
+  Source URL:   https://www.pexels.com/photo/5888184/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         plain studio backdrop, no badge or logo.
+
+FILE  c-doctor-m.jpg · 768x1344
+  Subject:      Studio portrait of a smiling man in a white coat and striped
+                tie with arms folded, dark grey backdrop. Used with the
+                fictional demo name "Dr. Karim Fouad" (general & cosmetic).
+  Pexels ID:    37272298
+  Source URL:   https://www.pexels.com/photo/37272298/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         two different people from c-doctor-t; no badge or logo.
+
+FILE  c-reception.jpg · 1152x864
+  Subject:      Bright dental treatment room with blue dental chairs, an
+                overhead dental lamp and a supply trolley. (Serves as the
+                clinic banner photo; replaced the previous people photo on
+                2026-12-27.)
+  Pexels ID:    5355921
+  Source URL:   https://www.pexels.com/photo/5355921/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         no people in frame; no readable signage, screens or patient
+                data.
+
+FILE  c-cleaning.jpg · 1024x1024
+  Subject:      Stainless steel trays of dental instruments, probes, mirrors
+                and scalers. (Hygiene & Scaling service card.)
+  Pexels ID:    6627726
+  Source URL:   https://www.pexels.com/photo/6627726/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  c-braces.jpg · 1024x1024
+  Subject:      Close-up of a dental model with orthodontic braces fitted to
+                the teeth, against a soft blurred background. (Braces & Clear
+                Aligners service card.)
+  Pexels ID:    19328507
+  Source URL:   https://www.pexels.com/photo/19328507/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no text or brand markings.
+
+FILE  c-whitening.jpg · 1024x1024
+  Subject:      Blue-gloved hands holding a tooth shade guide to compare
+                whitening shades. (Whitening service card.)
+  Pexels ID:    5355899
+  Source URL:   https://www.pexels.com/photo/5355899/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  c-kids.jpg · 1024x1024
+  Subject:      Pink dental model of upper and lower teeth and gums, jaws
+                slightly open, on a light background. (Pediatric Dental Care
+                service card; child-free equipment/model image replacing the
+                previous child photo on 2026-12-27.)
+  Pexels ID:    5794073
+  Source URL:   https://www.pexels.com/photo/5794073/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         no people, no text or brand markings.
+
+--------------------------------------------------------------------------
+4. CONTRACTOR DEMO · demos/contractor/assets/
+--------------------------------------------------------------------------
+FILE  x-hero.jpg · 1344x768
+  Subject:      Multi-storey building under construction with a tower crane
+                and concrete frame at dusk. Cropped (zoom 1.5, left-aligned)
+                so the rooftop signage visible at the far right of the
+                original frame is excluded.
+  Pexels ID:    12874977
+  Source URL:   https://www.pexels.com/photo/12874977/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  x-villa.jpg · 1344x768
+  Subject:      Modern white two-storey villa with a palm tree and paved
+                driveway under a clear sky. (Residential · New build card.)
+  Pexels ID:    34188579
+  Source URL:   https://www.pexels.com/photo/34188579/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no signs, house numbers or licence plates readable.
+
+FILE  x-team.jpg · 1344x768
+  Subject:      White hard hat, spirit level and a tape measure resting on
+                architectural floor plans. (Team / About card; replaced the
+                previous two-engineers photo on 2026-12-27.)
+  Pexels ID:    8470842
+  Source URL:   https://www.pexels.com/photo/8470842/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-27
+  Note:         no people; text on the floor plans is not readable; no
+                brand logos visible.
+
+FILE  x-office.jpg · 1152x864
+  Subject:      Open-plan office interior with glass partition walls, desks
+                and office chairs. (Commercial · Fit-out card.)
+  Pexels ID:    34823912
+  Source URL:   https://www.pexels.com/photo/34823912/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no signage or screen text readable.
+
+FILE  x-garden.jpg · 1152x864
+  Subject:      Landscaped garden with a stone pathway, lamp posts and palm
+                trees beside a white villa. (Outdoor · Landscape card.)
+  Pexels ID:    14036439
+  Source URL:   https://www.pexels.com/photo/14036439/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  x-kitchen.jpg · 1152x864
+  Subject:      Fitted kitchen with dark wood cabinetry, a white island and
+                exposed ceiling beams. (Residential · Renovation card.)
+  Pexels ID:    36777538
+  Source URL:   https://www.pexels.com/photo/36777538/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+FILE  x-mosque.jpg · 1152x864
+  Subject:      White mosque dome and two tall minarets framed by palm fronds
+                against a blue sky. (Outdoor · Heritage card.)
+  Pexels ID:    40161226
+  Source URL:   https://www.pexels.com/photo/40161226/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+  Note:         no signage or inscriptions readable.
+
+FILE  x-interior.jpg · 1152x864
+  Subject:      Renovated open-plan living room with a beige sofa,
+                wood-panelled wall and large garden windows. (Residential ·
+                Renovation card.)
+  Pexels ID:    34277666
+  Source URL:   https://www.pexels.com/photo/34277666/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26
+
+--------------------------------------------------------------------------
+5. HOME-PAGE DEMO PREVIEWS · assets/img/demo-*.jpg
+   (derived from the demo photos above — no separate stock downloads)
+--------------------------------------------------------------------------
+FILE  demo-restaurant-hero.jpg · 1000x571
+  Derived from: demos/restaurant/assets/r-hero.jpg (Pexels 29177219)
+  Source URL:   https://www.pexels.com/photo/29177219/
+  Licence:      Pexels License · Download date: 2026-12-27
+  Use:          home-page hero browser mock (decorative background, alt="").
+
+FILE  demo-restaurant-800.jpg · 800x600
+  Derived from: demos/restaurant/assets/r-hero.jpg (Pexels 29177219),
+                4:3 crop of the overhead Middle Eastern spread.
+  Source URL:   https://www.pexels.com/photo/29177219/
+  Licence:      Pexels License · Download date: 2026-12-27
+
+FILE  demo-electronics-800.jpg · 800x600
+  Derived from: demos/electronics/assets/e-hero.jpg (Pexels 5152832),
+                4:3 crop of the sunlit desk with tablet, lamp and plants.
+  Source URL:   https://www.pexels.com/photo/5152832/
+  Licence:      Pexels License · Download date: 2026-12-26
+
+FILE  demo-clinic-800.jpg · 800x600
+  Derived from: demos/clinic/assets/c-hero.jpg (Pexels 6812453),
+                4:3 crop of the bright dental treatment room.
+  Source URL:   https://www.pexels.com/photo/6812453/
+  Licence:      Pexels License · Download date: 2026-12-26
+
+FILE  demo-contractor-800.jpg · 800x600
+  Derived from: demos/contractor/assets/x-hero.jpg (Pexels 12874977),
+                4:3 crop of the building under construction at dusk.
+  Source URL:   https://www.pexels.com/photo/12874977/
+  Licence:      Pexels License · Download date: 2026-12-26
+
+--------------------------------------------------------------------------
+6. CONTINUOUS VERIFICATION LOG
+--------------------------------------------------------------------------
+- 47 self-hosted Pexels photographs in total (46 overwritten in place plus
+  the new demos/restaurant/assets/r-shank.jpg); filenames and pixel
+  dimensions match the previous build exactly (1024x1024 dishes/products/
+  services; 1344x768 restaurant hero, electronics hero, clinic hero,
+  contractor hero, villa and team; 1152x864 restaurant interior, clinic
+  treatment room banner and contractor cards; 864x1152 and 768x1344 doctor
+  portraits; 800x600 previews; 1000x571 restaurant hero preview).
+- 2026-12-27 round 2: eleven files replaced or added (restaurant hero and
+  its two home-page previews, new r-shank, electronics foldable/tablet/
+  pad-mini/earbuds, clinic banner and pediatric card, contractor team
+  card) and every related alt text, figcaption and menu/shop/clinic data
+  entry was updated to describe the new scenes.
+- Alt text in index.html, ar/index.html, every demo page and the menu /
+  shop / clinic JS data files was rewritten to describe the new scenes.
+- Fictional demo names (Al-Noor Kitchen, Nile Mobiles, Noor Dental Clinic,
+  Bunyan Contracting, doctor and product names, project locations) remain
+  demo copy only and are not claims about the photographed people, places
+  or devices.
