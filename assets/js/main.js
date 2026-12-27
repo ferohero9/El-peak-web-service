@@ -632,6 +632,65 @@
   }
 
   /* ------------------------------------------------------------------
+     Image skeletons · palette-matched tonal placeholder until load +
+     decode completes, zero CLS, instant fast path for cached images,
+     and clean error fallback without broken-image icons.
+  ------------------------------------------------------------------ */
+  function initImageSkeletons() {
+    const imgs = $$('.demo-media img, .mock-hero .mock-bg, .mock-pbody .mock-bg');
+    if (!imgs.length) { return; }
+
+    imgs.forEach(function (img) {
+      const host = img.closest('.demo-media, .mock-hero, .mock-pbody');
+      if (!host) { return; }
+      host.classList.add('skel-host');
+
+      let done = false;
+      function cleanup() {
+        img.removeEventListener('load', settle);
+        img.removeEventListener('error', markError);
+      }
+      function markLoaded() {
+        if (done) { return; }
+        done = true;
+        cleanup();
+        host.classList.remove('is-loading', 'is-error');
+        host.classList.add('is-loaded');
+        host.removeAttribute('aria-busy');
+      }
+      function markError() {
+        if (done) { return; }
+        done = true;
+        cleanup();
+        host.classList.remove('is-loading', 'is-loaded');
+        host.classList.add('is-error');
+        host.removeAttribute('aria-busy');
+      }
+      function settle() {
+        if (done) { return; }
+        if (typeof img.decode === 'function') {
+          img.decode().then(markLoaded, function () {
+            if (img.naturalWidth > 0) { markLoaded(); } else { markError(); }
+          });
+        } else {
+          markLoaded();
+        }
+      }
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) { markLoaded(); }
+        else { markError(); }
+        return;
+      }
+
+      host.classList.add('is-loading');
+      host.setAttribute('aria-busy', 'true');
+      img.addEventListener('load', settle, { once: true });
+      img.addEventListener('error', markError, { once: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Estimator · development fee is always build only (EGP 750 deposit
      before development + EGP 750 after preview, before final delivery).
      Hosting is yearly, the domain is monthly, updates are charged only
@@ -653,7 +712,18 @@
     if (!hosting || !domain || !minus || !plus || !countEl || !send) { return; }
     let updates = 0;
 
-    function render() {
+    function clearBump(e) {
+      e.currentTarget.classList.remove('is-bump');
+    }
+    function bump(node) {
+      if (!node || REDUCED.matches) { return; }
+      node.removeEventListener('animationend', clearBump);
+      node.classList.remove('is-bump');
+      void node.offsetWidth;
+      node.classList.add('is-bump');
+      node.addEventListener('animationend', clearBump, { once: true });
+    }
+    function render(changed) {
       countEl.textContent = String(updates);
       minus.disabled = updates <= 0;
       plus.disabled = updates >= 6;
@@ -662,12 +732,13 @@
       if (monthEl) { monthEl.textContent = domain.checked ? fmt(PRICES.domain) : S.est.monthOff; }
       if (updEl) { updEl.textContent = fmt(PRICES.update); }
       send.setAttribute('href', waLink(S.est.msg(hosting.checked, domain.checked, updates)));
+      if (changed) { bump(changed); }
     }
-    minus.addEventListener('click', function () { updates = Math.max(0, updates - 1); render(); });
-    plus.addEventListener('click', function () { updates = Math.min(6, updates + 1); render(); });
-    hosting.addEventListener('change', render);
-    domain.addEventListener('change', render);
-    render();
+    minus.addEventListener('click', function () { updates = Math.max(0, updates - 1); render(countEl); });
+    plus.addEventListener('click', function () { updates = Math.min(6, updates + 1); render(countEl); });
+    hosting.addEventListener('change', function () { render(yearEl); });
+    domain.addEventListener('change', function () { render(monthEl); });
+    render(null);
   }
 
   /* ------------------------------------------------------------------
@@ -1125,6 +1196,7 @@
   initPanel();
   initReveal();
   initDemos();
+  initImageSkeletons();
   initSteps();
   initEstimator();
   initForm();
