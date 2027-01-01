@@ -29,12 +29,16 @@ El-Peak Studio · third-party licences for everything this site ships
 
    All are licensed under the SIL Open Font License 1.1. The OFL requires
    the licence text to accompany the font files: the seven demo licence
-   texts ship beside their fonts, and the four studio-level families are
+   texts ship beside their fonts; the four studio-level families are
    covered by assets/licenses/OFL-1.1.txt (the OFL 1.1 text plus the
    copyright notices listed above; the licence text is identical for all
-   four families). The fonts may be embedded and used commercially; they
-   may not be sold by themselves. Reserved font names apply to modified
-   versions (we ship the originals unmodified).
+   four families). The fonts may be embedded and used
+   commercially; they may not be sold by themselves. Reserved font names
+   apply to modified versions. The four studio-level families declare no
+   Reserved Font Name in their embedded name tables; their shipped .woff2
+   files are Unicode-subset copies of the upstream originals (produced with
+   fontTools; see README "Self-Hosted Fonts") and keep the same names and
+   SIL OFL 1.1 licence. The demo fonts are shipped unmodified.
 
 2. ICONS
    All icons on the page are original inline SVG drawings made for this
@@ -46,7 +50,17 @@ El-Peak Studio · third-party licences for everything this site ships
 
 3. CODE
    All HTML, CSS and JavaScript in this delivery is original work written
-   for El-Peak Studio. No framework, library or copied snippet is included.
+   for El-Peak Studio, except for one vendored library:
+   - Lenis 1.3.32 (smooth scrolling) — MIT License,
+     Copyright (c) 2024 darkroom.engineering
+     https://github.com/darkroomengineering/lenis
+     File: assets/js/vendor/lenis.min.js (upstream minified build, with a
+     licence banner added and the sourceMappingURL comment removed).
+     Licence text: assets/licenses/MIT-lenis.txt.
+     Loaded only by the seven studio pages (index.html, ar/index.html,
+     privacy.html, terms.html, ar/privacy.html, ar/terms.html, 404.html);
+     never inside the demos. No framework, npm package, build step or
+     other copied snippet is included.
 
 4. IMAGES
    Photographs are sourced from Pexels (https://www.pexels.com) under the
@@ -63,8 +77,9 @@ El-Peak Studio · third-party licences for everything this site ships
      JPEG to WebP (and the square card photos resized to 800x800) on
      2027-01-01; the exact per-file records live in SOURCES.txt
      Sections 1–5 and Section 7.
-   - assets/img/demo-*.webp are 800x600 (and 1000x571 hero) crops derived
-     from those demo photos; SOURCES.txt Section 6 lists them.
+   - The six assets/img/demo-*.webp preview crops (800x600, one 1000x571
+     hero) were retired on 2027-01-01 with the homepage redesign and their
+     files deleted; SOURCES.txt Section 6 keeps their provenance records.
    - assets/img/og-restaurant.jpg, og-portfolio.jpg, og-clinic.jpg,
      og-real-estate.jpg and og-electronics.jpg are 1200x630 social-preview
      crops (JPEG) derived from each demo's own hero photograph; they reuse
@@ -77,6 +92,13 @@ El-Peak Studio · third-party licences for everything this site ships
      was refreshed for the content-compliance pass — see SOURCES.txt
      Section 7 for the removed and added files and their Pexels IDs. All
      photographs remain under the same Pexels License recorded there.
+   - assets/img/shots/*.webp (ten files, added 2027-01-01: five 1080x675
+     captures plus five 640x400 responsive variants) are browser
+     screenshots of this project's own demo pages, produced for the
+     homepage cover and demo tabs. They introduce no new stock
+     photography; the photos visible inside them are the same Pexels
+     photos recorded in SOURCES.txt Sections 1–5, and SOURCES.txt
+     Section 8 lists the files.
    - The favicon, the header brand mark and the OG image are SVG
      recreations of the owner's own logo artwork, provided by the owner.
      The owner holds all rights to the mark and to this recreation; no

@@ -4,7 +4,9 @@
    loaded (harmlessly, every init guards its markup) by the legal and 404
    pages for the footer year.
 
-   Vanilla JavaScript, no dependencies. CSP-safe by construction:
+   Vanilla JavaScript plus one vendored library: Lenis 1.3.32 (MIT,
+   assets/js/vendor/lenis.min.js) for wheel/programmatic smooth scrolling.
+   CSP-safe by construction:
    - no eval, no inline event handlers;
    - dynamic styling only via classes and CSSOM writes
      (element.style.x = value), never style="" attributes;
@@ -16,11 +18,12 @@
    Every string the script generates lives in STR (en + ar), so the Arabic
    page composes Arabic WhatsApp messages, correctly URL-encoded.
 
-   Modules: appearance (Light / Dark / System) · header state · scrollspy + sliding indicator · mobile sheet
-   (focus trap, scroll lock, Escape) · reveal on scroll · demo filtering
-   (FLIP / View Transitions) + quick previews · process line draw
-   (IntersectionObserver fallback for scroll-driven CSS) · estimator ·
-   brief form (custom business-type dropdown, chips, adaptive placeholder,
+   Modules: appearance (Light / Dark / System + colour cross-fade) · header
+   state + reading-progress hairline · smooth scroll (Lenis, with anchor
+   handling and teardown for reduced motion) · scrollspy + sliding
+   indicator · mobile sheet (focus trap, scroll lock, Escape) · showcase
+   tabs (selection + short entry animation, no timers) · estimator · brief
+   form (custom business-type dropdown, chips, adaptive placeholder,
    auto-grow, live preview, popup-blocked fallback) · copy-to-clipboard
    with legacy fallback · sticky mobile CTA bar · footer year.
    ========================================================================== */
@@ -209,6 +212,97 @@
   }
 
   /* ------------------------------------------------------------------
+     Smooth scroll · Lenis (vendored, MIT) for wheel + programmatic scroll.
+     Touch scrolling stays native (syncTouch is off) and keyboard scrolling
+     is untouched. With prefers-reduced-motion the library never starts and
+     the browser's own scroll is used; toggling the preference live starts
+     or destroys the instance.
+  ------------------------------------------------------------------ */
+  let lenis = null;
+  let releaseLenis = null;
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function smoothStop() { if (lenis) { lenis.stop(); } }
+  function smoothStart() { if (lenis) { lenis.start(); } }
+  function smoothCenter(node) {
+    if (!node) { return; }
+    if (lenis) {
+      /* Lenis already subtracts html's scroll-padding-top; add it back so the
+         field ends up at the visual centre of the viewport. */
+      const r = node.getBoundingClientRect();
+      const pad = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      lenis.scrollTo(node, { offset: pad - (window.innerHeight - r.height) / 2, duration: 0.85, easing: easeOutCubic });
+    } else {
+      node.scrollIntoView({ block: 'center', behavior: REDUCED.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function initSmoothScroll() {
+    function start() {
+      if (lenis || REDUCED.matches || typeof window.Lenis !== 'function') { return; }
+      lenis = new window.Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1,
+        overscroll: true,
+        allowNestedScroll: true,
+        anchors: false,
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: true
+      });
+
+      /* Same-page hash links (#demos, #pricing, skip link...) glide to their
+         target with the header offset. Cross-page links (index.html#demos,
+         ../index.html#contact) keep normal navigation. */
+      function onClick(e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) { return; }
+        const href = a.getAttribute('href');
+        if (!href || href.charAt(0) !== '#' || href.length < 2) { return; }
+        const id = href.slice(1);
+        let target = null;
+        try { target = document.getElementById(decodeURIComponent(id)); } catch (err) { target = document.getElementById(id); }
+        if (!target) { return; }
+        e.preventDefault();
+        if (a.classList.contains('skip')) {
+          if (!target.hasAttribute('tabindex')) {
+            target.setAttribute('tabindex', '-1');
+            target.addEventListener('blur', function () { target.removeAttribute('tabindex'); }, { once: true });
+          }
+          target.focus({ preventScroll: true });
+        }
+        try { window.history.pushState(null, '', '#' + id); } catch (err) { /* file:// or sandboxed */ }
+        /* Lenis reads the CSS scroll-padding-top on <html> (header + gap);
+           "home" is the <body> id, so go straight to the top instead. */
+        if (target === document.body) {
+          lenis.scrollTo(0, { duration: 0.9, easing: easeOutCubic });
+        } else {
+          lenis.scrollTo(target, { duration: 0.9, easing: easeOutCubic });
+        }
+      }
+      document.addEventListener('click', onClick);
+      releaseLenis = function () { document.removeEventListener('click', onClick); };
+    }
+
+    function stop() {
+      if (releaseLenis) { releaseLenis(); releaseLenis = null; }
+      if (lenis) {
+        try { lenis.destroy(); } catch (err) { /* already gone */ }
+        lenis = null;
+      }
+    }
+
+    function sync() { if (REDUCED.matches) { stop(); } else { start(); } }
+    sync();
+    if (REDUCED.addEventListener) { REDUCED.addEventListener('change', sync); }
+    else if (REDUCED.addListener) { REDUCED.addListener(sync); }
+  }
+
+  /* ------------------------------------------------------------------
      Appearance · Light / Dark / System disclosure.
      boot.js already applied the saved choice before first paint; this
      wires the menu, persists to localStorage (shared across / and /ar/),
@@ -228,6 +322,7 @@
     let mq = null;
     try { mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null; } catch (err) { mq = null; }
     let mode = 'system';
+    let fadeTimer = null;
 
     function storedMode() {
       try {
@@ -252,7 +347,15 @@
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('title', label);
       if (meta) { meta.setAttribute('content', COLORS[resolved]); }
-      if (announceChange) { announce(S.theme.changed(name)); }
+      if (announceChange) {
+        /* short cross-fade of every colour token (skipped for reduced motion) */
+        if (!REDUCED.matches) {
+          root.classList.add('theme-fade');
+          window.clearTimeout(fadeTimer);
+          fadeTimer = window.setTimeout(function () { root.classList.remove('theme-fade'); }, 340);
+        }
+        announce(S.theme.changed(name));
+      }
     }
 
     mode = storedMode();
@@ -329,11 +432,25 @@
   function initHeader() {
     const header = $('#siteHeader');
     if (!header) { return; }
+    /* reading-progress hairline along the bottom rule (decorative, hidden from AT) */
+    const bar = el('span', 'scroll-progress');
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
     let ticking = false;
-    function update() { header.classList.toggle('is-stuck', (window.scrollY || 0) > 4); ticking = false; }
-    window.addEventListener('scroll', function () {
+    function update() {
+      ticking = false;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      header.classList.toggle('is-stuck', y > 4);
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      bar.classList.toggle('is-on', y > 4 && max > 40);
+    }
+    function onScroll() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     update();
   }
 
@@ -393,6 +510,8 @@
     const panel = $('#navPanel');
     const scrim = $('#navScrim');
     if (!toggle || !panel) { return; }
+    /* wheel/touch inside the sheet scrolls the sheet natively, never the page */
+    panel.setAttribute('data-lenis-prevent', '');
 
     function focusables() {
       return $$('a, button', panel).filter(function (n) { return !n.disabled && n.offsetParent !== null; });
@@ -424,6 +543,7 @@
     }
     function open() {
       panelState.open = true;
+      smoothStop();
       /* compensate the scrollbar so locking does not shift the layout */
       document.documentElement.style.setProperty('--sbw',
         (window.innerWidth - document.documentElement.clientWidth) + 'px');
@@ -440,6 +560,7 @@
     function close(returnFocus) {
       panelState.open = false;
       document.documentElement.classList.remove('is-locked');
+      smoothStart();
       panel.classList.remove('is-open');
       if (scrim) { scrim.classList.remove('is-on'); }
       toggle.setAttribute('aria-expanded', 'false');
@@ -475,222 +596,75 @@
   }
 
   /* ------------------------------------------------------------------
-     Reveal on scroll · one pass per element, four flavors (up, wipe,
-     draw, settle). Without JS the CSS never hides anything.
+     Showcase - the five-demo tabbed preview on the homepage.
+     Tabs follow the APG pattern: click or Arrow keys / Home / End,
+     roving tabindex, aria-selected, panels toggled with [hidden].
+     No timers and no automatic movement: the panel changes only when
+     the visitor chooses one. A switch plays one short 300-420 ms entry
+     (panel + screenshot + staggered facts) through the Web Animations API;
+     it is skipped for reduced motion and cancels cleanly on rapid clicks.
   ------------------------------------------------------------------ */
-  function initReveal() {
-    const els = $$('[data-reveal]');
-    if (!els.length) { return; }
-    if (REDUCED.matches || !('IntersectionObserver' in window)) {
-      els.forEach(function (n) { n.classList.add('is-in'); });
-      return;
-    }
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          const el = e.target.__revealEl || e.target;
-          el.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+  function initShowcase() {
+    const wrap = $('#showcase');
+    if (!wrap) { return; }
+    const tabs = $$('[role="tab"]', wrap);
+    if (!tabs.length) { return; }
+    const panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    let current = 0;
+    let running = [];
+    const ENTER = 'cubic-bezier(.16,1,.3,1)';
 
-    els.forEach(function (n) {
-      const obsTarget = (n.getAttribute('data-reveal') === 'wipe' && n.closest('.demo-card'))
-        ? n.closest('.demo-card')
-        : n;
-      obsTarget.__revealEl = n;
-      io.observe(obsTarget);
-    });
-  }
-
-  /* ------------------------------------------------------------------
-     Demos · counts, filtering with View Transition or FLIP, aria-live
-     status, empty state, quick-preview expanders with staggered specs
-  ------------------------------------------------------------------ */
-  function initDemos() {
-    const track = $('#demosTrack');
-    if (!track) { return; }
-    const cards = $$('.demo-card', track);
-    const chips = $$('.filter-set .chip');
-    const status = $('#filterStatus');
-    const emptyBox = $('#demoEmpty');
-    const total = cards.length;
-
-    const counts = { all: total };
-    cards.forEach(function (c) {
-      const s = c.getAttribute('data-sector');
-      counts[s] = (counts[s] || 0) + 1;
-    });
-    $$('.filter-set .count').forEach(function (n) {
-      const k = n.getAttribute('data-count');
-      if (counts[k] != null) { n.textContent = String(counts[k]); }
-    });
-
-    function applyFilter(key) {
-      let visible = 0;
-      cards.forEach(function (c) {
-        const show = key === 'all' || c.getAttribute('data-sector') === key;
-        c.hidden = !show;
-        if (show) {
-          visible++;
-          const media = $('.demo-media', c);
-          if (media) { media.classList.add('is-in'); }
-        }
-      });
-      track.classList.toggle('is-filtered', key !== 'all');
-      if (emptyBox) { emptyBox.hidden = visible !== 0; }
-      if (status) { status.textContent = S.filter.status(visible, total); }
-    }
-    /* FLIP: record positions, mutate, invert with transform, play. */
-    function flip(mutate) {
-      const firstRects = cards.map(function (c) { return c.getBoundingClientRect(); });
-      mutate();
-      cards.forEach(function (c, i) {
-        if (c.hidden) { return; }
-        const f = firstRects[i];
-        const l = c.getBoundingClientRect();
-        const dx = f.left - l.left, dy = f.top - l.top;
-        if (!dx && !dy) { return; }
-        c.style.transition = 'none';
-        c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-        window.requestAnimationFrame(function () {
-          c.style.transition = 'transform 320ms cubic-bezier(.2,.7,.2,1)';
-          c.style.transform = '';
-        });
-        c.addEventListener('transitionend', function clear() {
-          c.removeEventListener('transitionend', clear);
-          c.style.transition = '';
-          c.style.transform = '';
-        });
+    function playEnter(panel) {
+      if (!panel || REDUCED.matches || typeof panel.animate !== 'function') { return; }
+      running.forEach(function (a) { try { a.cancel(); } catch (err) { /* already finished */ } });
+      running = [];
+      running.push(panel.animate(
+        [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 260, easing: ENTER }
+      ));
+      const shot = panel.querySelector('.hp-shot');
+      if (shot && shot.animate) {
+        running.push(shot.animate(
+          [{ opacity: 0, transform: 'translateY(12px) scale(.992)' }, { opacity: 1, transform: 'none' }],
+          { duration: 360, easing: ENTER }
+        ));
+      }
+      $$('.hp-feats li, .hp-panel-cta', panel).forEach(function (item, idx) {
+        if (typeof item.animate !== 'function') { return; }
+        running.push(item.animate(
+          [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 240, delay: 60 + idx * 30, easing: ENTER, fill: 'backwards' }
+        ));
       });
     }
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        const key = chip.getAttribute('data-filter');
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        const mutate = function () { applyFilter(key); };
-        if (document.startViewTransition && !REDUCED.matches) { document.startViewTransition(mutate); }
-        else if (!REDUCED.matches) { flip(mutate); }
-        else { mutate(); }
+
+    function select(i, focus, animate) {
+      const next = (i + tabs.length) % tabs.length;
+      const changed = next !== current;
+      current = next;
+      tabs.forEach(function (t, n) {
+        const on = n === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) { t.focus(); }
+        if (panels[n]) { panels[n].hidden = !on; }
+      });
+      if (changed && animate) { playEnter(panels[current]); }
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(i, false, true); });
+      tab.addEventListener('keydown', function (e) {
+        let next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { next = current + 1; }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { next = current - 1; }
+        else if (e.key === 'Home') { next = 0; }
+        else if (e.key === 'End') { next = tabs.length - 1; }
+        if (next === null) { return; }
+        e.preventDefault();
+        select(next, true, true);
       });
     });
-
-    /* quick previews: build spec rows once from data-specs, stagger in */
-    $$('.qp-btn').forEach(function (btn) {
-      const card = btn.closest('.demo-card');
-      const box = document.getElementById(btn.getAttribute('aria-controls'));
-      if (!card || !box) { return; }
-      const list = $('.demo-specs', box);
-      let built = false;
-      btn.addEventListener('click', function () {
-        const open = card.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', String(open));
-        if (open && !built && list) {
-          const specs = (card.getAttribute('data-specs') || '').split('|');
-          specs.forEach(function (s, i) {
-            const li = el('li', null, s.trim());
-            li.style.setProperty('--i', String(i));
-            list.appendChild(li);
-          });
-          built = true;
-          window.requestAnimationFrame(function () {
-            window.requestAnimationFrame(function () { list.classList.add('is-ready'); });
-          });
-        }
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------
-     Process line · CSS scroll-driven animation where supported; this
-     IntersectionObserver + scroll fallback covers the rest, and simply
-     draws the line fully under reduced motion.
-  ------------------------------------------------------------------ */
-  function initSteps() {
-    const steps = $('#processSteps');
-    const draw = steps ? $('.steps-draw', steps) : null;
-    if (!steps || !draw) { return; }
-    const cssOwns = window.CSS && window.CSS.supports && window.CSS.supports('animation-timeline', 'view()');
-    if (cssOwns) { return; }
-    if (REDUCED.matches || !('IntersectionObserver' in window)) {
-      draw.style.setProperty('--p', '1');
-      return;
-    }
-    let ticking = false;
-    function update() {
-      ticking = false;
-      const r = steps.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const start = vh * 0.85;
-      const end = vh * 0.35 - r.height;
-      const p = (start - r.top) / (start - end);
-      draw.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  /* ------------------------------------------------------------------
-     Image skeletons · palette-matched tonal placeholder until load +
-     decode completes, zero CLS, instant fast path for cached images,
-     and clean error fallback without broken-image icons.
-  ------------------------------------------------------------------ */
-  function initImageSkeletons() {
-    const imgs = $$('.demo-media img, .mock-hero .mock-bg, .mock-pbody .mock-bg');
-    if (!imgs.length) { return; }
-
-    imgs.forEach(function (img) {
-      const host = img.closest('.demo-media, .mock-hero, .mock-pbody');
-      if (!host) { return; }
-      host.classList.add('skel-host');
-
-      let done = false;
-      function cleanup() {
-        img.removeEventListener('load', settle);
-        img.removeEventListener('error', markError);
-      }
-      function markLoaded() {
-        if (done) { return; }
-        done = true;
-        cleanup();
-        host.classList.remove('is-loading', 'is-error');
-        host.classList.add('is-loaded');
-        host.removeAttribute('aria-busy');
-      }
-      function markError() {
-        if (done) { return; }
-        done = true;
-        cleanup();
-        host.classList.remove('is-loading', 'is-loaded');
-        host.classList.add('is-error');
-        host.removeAttribute('aria-busy');
-      }
-      function settle() {
-        if (done) { return; }
-        if (typeof img.decode === 'function') {
-          img.decode().then(markLoaded, function () {
-            if (img.naturalWidth > 0) { markLoaded(); } else { markError(); }
-          });
-        } else {
-          markLoaded();
-        }
-      }
-
-      if (img.complete) {
-        if (img.naturalWidth > 0) { markLoaded(); }
-        else { markError(); }
-        return;
-      }
-
-      host.classList.add('is-loading');
-      host.setAttribute('aria-busy', 'true');
-      img.addEventListener('load', settle, { once: true });
-      img.addEventListener('error', markError, { once: true });
-    });
+    select(0, false, false);
   }
 
   /* ------------------------------------------------------------------
@@ -1056,9 +1030,7 @@
     /* keep the focused field visible when the on-screen keyboard opens */
     [nameF, typeControl, msgF].forEach(function (input) {
       input.addEventListener('focus', function () {
-        window.setTimeout(function () {
-          input.scrollIntoView({ block: 'center', behavior: REDUCED.matches ? 'auto' : 'smooth' });
-        }, 250);
+        window.setTimeout(function () { smoothCenter(input); }, 250);
       });
     });
 
@@ -1196,12 +1168,10 @@
   ------------------------------------------------------------------ */
   initTheme();
   initHeader();
+  initSmoothScroll();
   initScrollspy();
   initPanel();
-  initReveal();
-  initDemos();
-  initImageSkeletons();
-  initSteps();
+  initShowcase();
   initEstimator();
   initForm();
   initCopyButtons();

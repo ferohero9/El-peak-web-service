@@ -652,10 +652,13 @@ FILE  tidal-vase.webp · 1200x1800
   Download date: 2026-12-31
 
 --------------------------------------------------------------------------
-6. HOME-PAGE DEMO PREVIEWS · assets/img/demo-*.webp
+6. HOME-PAGE DEMO PREVIEWS · assets/img/demo-*.webp  [RETIRED 2027-01-01]
    (4:3 crops derived from the demo photos above — no separate stock
    downloads. The old demo-contractor-800.jpg was removed together with
-   the retired contractor demo on 2026-12-31.)
+   the retired contractor demo on 2026-12-31. All six demo-*.webp files
+   were deleted on 2027-01-01 when the homepage redesign replaced these
+   crops with real screenshots of the demo pages — see Section 8; the
+   entries below are kept only as provenance for the deleted files.)
 --------------------------------------------------------------------------
 FILE  demo-restaurant-hero.webp · 1000x571
   Derived from: demos/restaurant/assets/r-hero.webp (Pexels 29177219)
@@ -766,3 +769,35 @@ FILE  demo-electronics-800.webp · 800x600
   og-real-estate.jpg (from Pexels 323780) and og-electronics.jpg (from
   Pexels 5152832). They are used only by the Open Graph / Twitter tags of
   the demo pages and the portfolio case pages.
+
+--------------------------------------------------------------------------
+8. HOMEPAGE SHOWCASE SCREENSHOTS · assets/img/shots/
+   (artwork produced for this site, not stock photos)
+--------------------------------------------------------------------------
+Ten WebP files (five captures, each in two sizes), captured on 2027-01-01
+with a headless browser from this project's own five demo pages
+(demos/<name>/index.html, viewport 1440x900), resized to 1080x675 and used
+on index.html and ar/index.html only. On the same day a 640x400 variant of
+each was downscaled from the 1080 capture (Lanczos) for the hero `srcset`
+on phones. They contain no new photography: each is a screenshot of a
+demo page whose photos are already recorded in Sections 1-5 under the same
+Pexels License.
+FILE  restaurant-1080.webp  ·  1080x675  (60 KB)  hero cover and demo tab 01
+FILE  portfolio-1080.webp   ·  1080x675  (29 KB)  demo tab 02
+FILE  clinic-1080.webp      ·  1080x675  (39 KB)  demo tab 03
+FILE  real-estate-1080.webp ·  1080x675  (39 KB)  demo tab 04
+FILE  electronics-1080.webp ·  1080x675  (44 KB)  demo tab 05
+FILE  restaurant-640.webp   ·  640x400   (30 KB)  responsive variant
+FILE  portfolio-640.webp    ·  640x400   (14 KB)  responsive variant
+FILE  clinic-640.webp       ·  640x400   (20 KB)  responsive variant
+FILE  real-estate-640.webp  ·  640x400   (19 KB)  responsive variant
+FILE  electronics-640.webp  ·  640x400   (20 KB)  responsive variant
+Encoded as WebP (quality 76), 313 KB in total (10 files). Both home pages
+wire each image with `srcset` (`-640.webp 640w`, `-1080.webp 1080w`) and
+`sizes`, and the hero preload uses `imagesrcset` / `imagesizes`; the
+restaurant pair is shared by the hero cover and the first demo panel, and
+the other four panels are loading="lazy" and load when their tab opens.
+The earlier 720x450 hero variants and the 390x844 clinic phone shot were
+removed on 2027-01-01 when the hero was simplified to one framed
+screenshot. Re-capture both sizes if a demo's first screen changes: the
+homepage should always show the real demo pages, not mockups.
