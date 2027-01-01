@@ -2,18 +2,39 @@ El-Peak Studio · third-party licences for everything this site ships
 ====================================================================
 
 1. FONTS — SIL Open Font License 1.1
-   Shipped under assets/fonts/:
-   - Archivo (variable, latin) — Copyright [TODO: confirm year] Omnibus-Type
-   - IBM Plex Sans (latin, 400/500/600) — Copyright IBM Corp.
-   - IBM Plex Sans Arabic (400/500/700) — Copyright IBM Corp.
-   - JetBrains Mono (latin, 400/500) — Copyright JetBrains s.r.o.
+   Shipped under assets/fonts/ (used by the El-Peak Studio pages).
+   Copyright notices copied from each font file's embedded name table:
+   - Archivo (variable, latin) — Copyright 2020 The Archivo Project Authors
+     (https://github.com/Omnibus-Type/Archivo)
+   - IBM Plex Sans (latin, 400/500/600) — Copyright 2019 IBM Corp. All rights reserved.
+   - IBM Plex Sans Arabic (400/500/700) — Copyright 2019 IBM Corp. All rights reserved.
+   - JetBrains Mono (latin, 400/500) — Copyright 2020 The JetBrains Mono
+     Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+   Shipped under demos/<name>/assets/fonts/ (used only by that demo,
+   each with its own OFL licence text next to the .woff2 files):
+   - demos/restaurant/   Fraunces (variable, normal + italic)
+                         OFL-fraunces.txt
+   - demos/portfolio/    Syne (variable), Instrument Serif (normal + italic)
+                         OFL-syne.txt, OFL-instrumentserif.txt
+   - demos/clinic/       Newsreader (variable, normal + italic), Manrope
+                         (variable)
+                         OFL-newsreader.txt, OFL-manrope.txt
+   - demos/real-estate/  Bodoni Moda (variable, normal + italic)
+                         OFL-bodonimoda.txt
+   - demos/electronics/  Sora (variable)
+                         OFL-sora.txt
+   Every demo also reuses IBM Plex Sans and JetBrains Mono from
+   assets/fonts/ via relative paths.
+
    All are licensed under the SIL Open Font License 1.1. The OFL requires
-   the licence text to accompany the font files: keep a copy at
-   assets/licenses/OFL-1.1.txt [TODO: owner copies the licence text from
-   each font's official repository — they are identical for all four].
-   The fonts may be embedded and used commercially; they may not be sold
-   by themselves. Reserved font names apply to modified versions (we ship
-   the originals unmodified).
+   the licence text to accompany the font files: the seven demo licence
+   texts ship beside their fonts, and the four studio-level families are
+   covered by assets/licenses/OFL-1.1.txt (the OFL 1.1 text plus the
+   copyright notices listed above; the licence text is identical for all
+   four families). The fonts may be embedded and used commercially; they
+   may not be sold by themselves. Reserved font names apply to modified
+   versions (we ship the originals unmodified).
 
 2. ICONS
    All icons on the page are original inline SVG drawings made for this
@@ -28,19 +49,46 @@ El-Peak Studio · third-party licences for everything this site ships
    for El-Peak Studio. No framework, library or copied snippet is included.
 
 4. IMAGES
-   No photographs ship yet. Each photograph's source, photographer, licence
-   and download date will be recorded in assets/img/SOURCES.txt at download
-   time. The favicon, the header brand mark and the OG image are SVG
-   recreations of the owner's own logo artwork, provided by the owner. The
-   owner holds all rights to the mark and to this recreation; no
-   third-party licence applies to it.
+   Photographs are sourced from Pexels (https://www.pexels.com) under the
+   Pexels License (free for commercial and personal use, no attribution
+   required; modification permitted). Every photograph's source URL,
+   Pexels ID, licence, download date and processing notes are recorded in
+   assets/img/SOURCES.txt. No photographer names are invented; they are
+   marked "not retrieved" where unavailable.
+
+   - The five demos own 59 self-hosted photo files, all WebP as of
+     2027-01-01: restaurant 15, portfolio 9, clinic 8, real-estate 16 (5 of
+     them carried over from the retired contractor demo), electronics 11.
+     The restaurant, electronics and clinic photos were converted from
+     JPEG to WebP (and the square card photos resized to 800x800) on
+     2027-01-01; the exact per-file records live in SOURCES.txt
+     Sections 1–5 and Section 7.
+   - assets/img/demo-*.webp are 800x600 (and 1000x571 hero) crops derived
+     from those demo photos; SOURCES.txt Section 6 lists them.
+   - assets/img/og-restaurant.jpg, og-portfolio.jpg, og-clinic.jpg,
+     og-real-estate.jpg and og-electronics.jpg are 1200x630 social-preview
+     crops (JPEG) derived from each demo's own hero photograph; they reuse
+     the same Pexels sources and licence and are listed in SOURCES.txt
+     Section 7.
+   - The retired contractor demo and its preview were removed on
+     2026-12-31; five of its eight photographs survive only as re-encoded
+     WebP files inside demos/real-estate/assets/ (three unreferenced ones
+     were deleted on 2027-01-01). On the same date the portfolio photo set
+     was refreshed for the content-compliance pass — see SOURCES.txt
+     Section 7 for the removed and added files and their Pexels IDs. All
+     photographs remain under the same Pexels License recorded there.
+   - The favicon, the header brand mark and the OG image are SVG
+     recreations of the owner's own logo artwork, provided by the owner.
+     The owner holds all rights to the mark and to this recreation; no
+     third-party licence applies to it.
 
 5. WHATSAPP TRADEMARK
    "WhatsApp" appears on this site only to name the contact channel, with
    a generic chat icon rather than the WhatsApp logo. WhatsApp is a
    trademark of its respective owner; this site claims no affiliation or
-   endorsement. [TODO: owner to verify current Meta brand guidelines and
-   the footer credit wording.]
+   endorsement. Owner checklist item (not a blocker in code): review the
+   current Meta brand guidelines before launch and confirm the "chat on
+   WhatsApp" wording used next to the CTAs stays acceptable.
 
 6. NOT LEGAL ADVICE
    This file records licences as shipped; it is not legal advice. The

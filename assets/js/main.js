@@ -79,10 +79,11 @@
           restaurant: 'Tell me about your menu, your prices and your opening hours.',
           store: 'Which products should the catalog show?',
           clinic: 'Which services and opening hours should the page list?',
-          contractor: 'What kinds of projects should the page showcase?',
+          portfolio: 'What kind of work do you want the portfolio to win?',
+          'real-estate': 'Which areas and property types should the listings cover?',
           other: 'What does your business need from a website?'
         },
-        typeLabels: { restaurant: 'Restaurant', store: 'Shop or store', clinic: 'Clinic', contractor: 'Contractor', other: 'Something else' },
+        typeLabels: { restaurant: 'Restaurant', store: 'Shop or store', clinic: 'Clinic', portfolio: 'Portfolio or creative work', 'real-estate': 'Real estate', other: 'Something else' },
         msg: function (name, type, text) {
           return "Hi, I'm " + name + ".\nBusiness: " + type + "\n\n" + text;
         }
@@ -125,10 +126,11 @@
           restaurant: 'حدّثني عن قائمة الطعام والأسعار ومواعيد العمل.',
           store: 'ما المنتجات التي سيعرضها الكتالوج؟',
           clinic: 'ما الخدمات ومواعيد العمل التي ستعرضها الصفحة؟',
-          contractor: 'ما أنواع المشروعات التي ستعرضها الصفحة؟',
+          portfolio: 'ما نوع الأعمال التي تريد أن يجذبها معرض أعمالك؟',
+          'real-estate': 'ما المناطق وأنواع العقارات التي ستغطيها القائمة؟',
           other: 'ما الذي يحتاجه نشاطك من موقع إلكتروني؟'
         },
-        typeLabels: { restaurant: 'مطعم', store: 'متجر', clinic: 'عيادة', contractor: 'مقاولات وتشطيبات', other: 'نشاط آخر' },
+        typeLabels: { restaurant: 'مطعم', store: 'متجر', clinic: 'عيادة', portfolio: 'معرض أعمال أو عمل إبداعي', 'real-estate': 'عقارات', other: 'نشاط آخر' },
         msg: function (name, type, text) {
           return 'مرحبًا، أنا ' + name + '.\nنوع النشاط: ' + type + '\n\n' + text;
         }
@@ -536,6 +538,7 @@
           if (media) { media.classList.add('is-in'); }
         }
       });
+      track.classList.toggle('is-filtered', key !== 'all');
       if (emptyBox) { emptyBox.hidden = visible !== 0; }
       if (status) { status.textContent = S.filter.status(visible, total); }
     }
@@ -753,7 +756,8 @@
     restaurant: '<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M6 19h12M9 7c0-.9.8-1.4.8-2.4M13 7c0-.9.8-1.4.8-2.4"/>',
     store: '<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/>',
     clinic: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
-    contractor: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>',
+    portfolio: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>',
+    'real-estate': '<path d="M4 20h16M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/>',
     other: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>'
   };
   function enhanceSelect(select) {

@@ -9,15 +9,29 @@ Provider:        Pexels (https://www.pexels.com)
 Licence:         Pexels License — free to use for commercial and personal
                  projects, no attribution required; modification (crop,
                  resize, recompression) permitted.
-Download date:   2026-12-26 (initial set); 2026-12-27 (round-2 replacements,
-                 listed with that date in their entries and in Section 6)
+Download date:   2026-12-26 (initial set); 2026-12-27 (round-2 replacements);
+                 2026-12-31 (portfolio and real-estate sets); 2027-01-01
+                 (replacement portfolio set; plus a re-fetch of Pexels
+                 2119713 and 14036439 to regenerate two real-estate files)
+                 — listed with those dates in the entries below and in
+                 Section 7
 Source URL form: https://www.pexels.com/photo/{id}/
 Original fetch:  https://images.pexels.com/photos/{id}/pexels-photo-{id}.jpeg
                  ?auto=compress&cs=tinysrgb&w=2400
 Processing:      downloaded from the Pexels CDN (2400 px wide rendition),
                  cropped to the target aspect ratio, resized with Lanczos
-                 and re-encoded as progressive JPEG (quality 86). No other
-                 retouching; no hotlinking — every file is self-hosted.
+                 and re-encoded as progressive JPEG (quality 86). Portfolio
+                 and real-estate assets (2026-12-31) were converted to WebP
+                 (quality 80-82) from the downloaded JPEGs (and from the
+                 eight retired contractor JPGs). On 2027-01-01 every demo
+                 photo became WebP: the restaurant, electronics and clinic
+                 JPEGs were converted to WebP (quality 70-80) and the
+                 square 1024x1024 dish, product and treatment photos were
+                 resized to 800x800; the real-estate WebP files were
+                 re-encoded at quality 70-78 (re-townhouses.webp and
+                 re-garden-villa.webp from a fresh fetch of their Pexels
+                 sources). No other retouching; no hotlinking - every file
+                 is self-hosted.
 Photographer:    not retrievable via the CDN or public API without an API
                  key, so recorded as "not retrieved" with the source URL
                  where the Pexels credit is shown. No photographer names
@@ -28,13 +42,15 @@ Checks:          every file was inspected visually at 1600–2400 px source
                  contrary to the studio's imagery policy. Notes on incidental
                  details are recorded in the per-file entries below.
 
-Target dimensions are unchanged from the previous delivery so layout and
-regression tests keep passing.
+Section 7 records dimension changes. Since the 2027-01-01 optimisation
+round, square cards are 800x800, r-hero.webp / demo-restaurant-hero.webp
+is 1200x686 / 1000x571, r-interior.webp is 1024x768, doctors stay
+864x1152 and 768x1344, and re-townhouses.webp is 1000x1334.
 
 --------------------------------------------------------------------------
 1. RESTAURANT DEMO · demos/restaurant/assets/
 --------------------------------------------------------------------------
-FILE  r-hummus.jpg · 1024x1024
+FILE  r-hummus.webp · 800x800
   Subject:      Creamy hummus bowl with chickpeas, paprika, parsley and olive
                 oil, served with roasted chickpeas, tahini and flatbread on a
                 light table. (Incidental printed paper under the knife; no
@@ -45,7 +61,7 @@ FILE  r-hummus.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-falafel.jpg · 1024x1024
+FILE  r-falafel.webp · 800x800
   Subject:      Bowl of golden falafel balls with a sesame tahini dip on a
                 checkered cloth against a dark background.
   Pexels ID:    6275189
@@ -54,7 +70,7 @@ FILE  r-falafel.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-fattoush.jpg · 1024x1024
+FILE  r-fattoush.webp · 800x800
   Subject:      Fattoush salad with crisp pita chips, pomegranate seeds,
                 sumac and fresh herbs.
   Pexels ID:    38399725
@@ -63,7 +79,7 @@ FILE  r-fattoush.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-vineleaves.jpg · 1024x1024
+FILE  r-vineleaves.webp · 800x800
   Subject:      Stuffed vine leaves on a white plate with pomegranate seeds
                 and fresh herbs.
   Pexels ID:    34759478
@@ -72,7 +88,7 @@ FILE  r-vineleaves.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-shawarma.jpg · 1024x1024
+FILE  r-shawarma.webp · 800x800
   Subject:      Sliced grilled chicken wraps filled with lettuce and tomato,
                 stacked on a wooden board.
   Pexels ID:    6416559
@@ -81,7 +97,7 @@ FILE  r-shawarma.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-kebab.jpg · 1024x1024
+FILE  r-kebab.webp · 800x800
   Subject:      Close-up of charcoal-grilled lamb kebabs and chicken pieces
                 with a red onion and herb salad.
   Pexels ID:    18330993
@@ -90,7 +106,7 @@ FILE  r-kebab.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-mixedgrill.jpg · 1024x1024
+FILE  r-mixedgrill.webp · 800x800
   Subject:      Overhead mixed grill platter with grilled chicken, kofta,
                 beef cubes, charred peppers, onions and lemon on a flat tray.
   Pexels ID:    9181653
@@ -99,7 +115,7 @@ FILE  r-mixedgrill.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-mandi.jpg · 1024x1024
+FILE  r-mandi.webp · 800x800
   Subject:      Roasted lamb shank over spiced rice with fresh herbs on a
                 copper platter. (Lamb Mandi menu item.)
   Pexels ID:    36984981
@@ -108,17 +124,17 @@ FILE  r-mandi.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-shank.jpg · 1024x1024
+FILE  r-shank.webp · 800x800
   Subject:      Slow-braised lamb shank with toasted almonds served over
                 spiced rice on a white plate. (Smoked Lamb Shank menu item;
-                added 2026-12-27 so the dish no longer reuses r-mandi.jpg.)
+                added 2026-12-27 so the dish no longer reuses r-mandi.webp.)
   Pexels ID:    38845187
   Source URL:   https://www.pexels.com/photo/38845187/
   Photographer: not retrieved
   Licence:      Pexels License
   Download date: 2026-12-27
 
-FILE  r-baklava.jpg · 1024x1024
+FILE  r-baklava.webp · 800x800
   Subject:      Golden pistachio baklava pieces on a white plate, topped with
                 ground pistachios.
   Pexels ID:    32479111
@@ -127,7 +143,7 @@ FILE  r-baklava.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-kunafa.jpg · 1024x1024
+FILE  r-kunafa.webp · 800x800
   Subject:      Round golden kunafa topped with crushed pistachios on a
                 silver tray.
   Pexels ID:    37740840
@@ -136,7 +152,7 @@ FILE  r-kunafa.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-minttea.jpg · 1024x1024
+FILE  r-minttea.webp · 800x800
   Subject:      Silver teapot and two patterned ceramic cups of fresh mint
                 tea with mint leaves on a stone ledge.
   Pexels ID:    30921221
@@ -145,7 +161,7 @@ FILE  r-minttea.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-lemonade.jpg · 1024x1024
+FILE  r-lemonade.webp · 800x800
   Subject:      Tall glass of mint lemonade with lemon slices and fresh mint
                 on a dark background.
   Pexels ID:    15153394
@@ -154,7 +170,7 @@ FILE  r-lemonade.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-interior.jpg · 1152x864
+FILE  r-interior.webp · 1024x768
   Subject:      Dining room with a warm orange wall, woven pendant lamps,
                 cushioned bench seating, white tables and chairs, patterned
                 floor tiles and a palm plant. No people.
@@ -164,7 +180,7 @@ FILE  r-interior.jpg · 1152x864
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  r-hero.jpg · 1344x768
+FILE  r-hero.webp · 1200x686
   Subject:      Overhead spread of Middle Eastern salads, falafel, dips,
                 grilled chicken, rice and flatbread on a light wooden table.
   Pexels ID:    29177219
@@ -177,7 +193,7 @@ FILE  r-hero.jpg · 1344x768
 --------------------------------------------------------------------------
 2. ELECTRONICS DEMO · demos/electronics/assets/
 --------------------------------------------------------------------------
-FILE  e-hero.jpg · 1344x768
+FILE  e-hero.webp · 1344x768
   Subject:      Warm sunlit desk with a tablet, white desk lamp, globe,
                 water glass and green plants beside a radiator.
   Pexels ID:    5152832
@@ -188,7 +204,7 @@ FILE  e-hero.jpg · 1344x768
   Note:         the tablet shows a generic mail-client interface; no brand
                 logo or readable text at rendered size.
 
-FILE  e-phone-onyx.jpg · 1024x1024
+FILE  e-phone-onyx.webp · 800x800
   Subject:      Graphite smartphone back with triple cameras held in a
                 white-gloved hand on a dark studio backdrop.
   Pexels ID:    41806771
@@ -198,7 +214,7 @@ FILE  e-phone-onyx.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         generic unbranded body, no manufacturer logo visible.
 
-FILE  e-phone-pearl.jpg · 1024x1024
+FILE  e-phone-pearl.webp · 800x800
   Subject:      Pearl-white smartphone lying face up on a grey surface with
                 a blank bright screen.
   Pexels ID:    8947768
@@ -208,7 +224,7 @@ FILE  e-phone-pearl.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         blank screen, no logo or UI visible.
 
-FILE  e-phone-fold.jpg · 1024x1024
+FILE  e-phone-fold.webp · 800x800
   Subject:      Lilac foldable flip smartphone standing half open on a round
                 table outdoors.
   Pexels ID:    19673593
@@ -219,7 +235,7 @@ FILE  e-phone-fold.jpg · 1024x1024
   Note:         no readable brand name or logo on the body or cover screen;
                 no people in frame.
 
-FILE  e-phone-aurora.jpg · 1024x1024
+FILE  e-phone-aurora.webp · 800x800
   Subject:      Smartphone with a pink-to-blue gradient screen on a matching
                 gradient backdrop.
   Pexels ID:    27574955
@@ -229,7 +245,7 @@ FILE  e-phone-aurora.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         no logo or readable text on screen.
 
-FILE  e-tablet.jpg · 1024x1024
+FILE  e-tablet.webp · 800x800
   Subject:      Tablet with a blank white screen and a stylus on a wooden
                 desk beside the edge of a laptop, seen from above.
   Pexels ID:    28176919
@@ -240,7 +256,7 @@ FILE  e-tablet.jpg · 1024x1024
   Note:         product-only desk scene, no hands or people; blank screen,
                 no logo or UI visible.
 
-FILE  e-pad-mini.jpg · 1024x1024
+FILE  e-pad-mini.webp · 800x800
   Subject:      Tablet with a blank white screen on a wooden table beside a
                 stylus, small potted plants and a cup of coffee, seen from
                 above.
@@ -251,7 +267,7 @@ FILE  e-pad-mini.jpg · 1024x1024
   Download date: 2026-12-27
   Note:         blank screen, no logo, app icons or UI text.
 
-FILE  e-earbuds.jpg · 1024x1024
+FILE  e-earbuds.webp · 800x800
   Subject:      Black wireless earbuds in an open black charging case on a
                 warm brown textured surface.
   Pexels ID:    7247777
@@ -261,7 +277,7 @@ FILE  e-earbuds.jpg · 1024x1024
   Download date: 2026-12-27
   Note:         no brand logo, serial number or readable text visible.
 
-FILE  e-watch.jpg · 1024x1024
+FILE  e-watch.webp · 800x800
   Subject:      Black smartwatch with a dark sport band and a blank dark
                 screen on a white background.
   Pexels ID:    14691504
@@ -271,7 +287,7 @@ FILE  e-watch.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         no logo, no dashboard text.
 
-FILE  e-powerbank.jpg · 1024x1024
+FILE  e-powerbank.webp · 800x800
   Subject:      Slim black power bank with a USB-C cable on a marble surface,
                 black-and-white photograph.
   Pexels ID:    3921704
@@ -281,7 +297,7 @@ FILE  e-powerbank.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         logo-free product body.
 
-FILE  e-speaker.jpg · 1024x1024
+FILE  e-speaker.webp · 800x800
   Subject:      White rounded portable speaker on a rustic wooden table, seen
                 from above.
   Pexels ID:    6039721
@@ -294,7 +310,7 @@ FILE  e-speaker.jpg · 1024x1024
 --------------------------------------------------------------------------
 3. CLINIC DEMO · demos/clinic/assets/
 --------------------------------------------------------------------------
-FILE  c-hero.jpg · 1344x768
+FILE  c-hero.webp · 1344x768
   Subject:      Bright modern dental treatment room with a grey dental chair,
                 delivery unit, overhead lamp, wall clock and a desk with a
                 monitor.
@@ -305,7 +321,7 @@ FILE  c-hero.jpg · 1344x768
   Download date: 2026-12-26
   Note:         no people, no equipment brand names readable.
 
-FILE  c-doctor-t.jpg · 864x1152
+FILE  c-doctor-t.webp · 864x1152
   Subject:      Studio portrait of a smiling man in navy scrubs with arms
                 folded, wearing white gloves. Used with the fictional demo
                 name "Dr. Tarek Selim" (orthodontist).
@@ -316,7 +332,7 @@ FILE  c-doctor-t.jpg · 864x1152
   Download date: 2026-12-26
   Note:         plain studio backdrop, no badge or logo.
 
-FILE  c-doctor-m.jpg · 768x1344
+FILE  c-doctor-m.webp · 768x1344
   Subject:      Studio portrait of a smiling man in a white coat and striped
                 tie with arms folded, dark grey backdrop. Used with the
                 fictional demo name "Dr. Karim Fouad" (general & cosmetic).
@@ -327,7 +343,7 @@ FILE  c-doctor-m.jpg · 768x1344
   Download date: 2026-12-26
   Note:         two different people from c-doctor-t; no badge or logo.
 
-FILE  c-reception.jpg · 1152x864
+FILE  c-reception.webp · 1152x864
   Subject:      Bright dental treatment room with blue dental chairs, an
                 overhead dental lamp and a supply trolley. (Serves as the
                 clinic banner photo; replaced the previous people photo on
@@ -340,7 +356,7 @@ FILE  c-reception.jpg · 1152x864
   Note:         no people in frame; no readable signage, screens or patient
                 data.
 
-FILE  c-cleaning.jpg · 1024x1024
+FILE  c-cleaning.webp · 800x800
   Subject:      Stainless steel trays of dental instruments, probes, mirrors
                 and scalers. (Hygiene & Scaling service card.)
   Pexels ID:    6627726
@@ -349,7 +365,7 @@ FILE  c-cleaning.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  c-braces.jpg · 1024x1024
+FILE  c-braces.webp · 800x800
   Subject:      Close-up of a dental model with orthodontic braces fitted to
                 the teeth, against a soft blurred background. (Braces & Clear
                 Aligners service card.)
@@ -360,7 +376,7 @@ FILE  c-braces.jpg · 1024x1024
   Download date: 2026-12-26
   Note:         no text or brand markings.
 
-FILE  c-whitening.jpg · 1024x1024
+FILE  c-whitening.webp · 800x800
   Subject:      Blue-gloved hands holding a tooth shade guide to compare
                 whitening shades. (Whitening service card.)
   Pexels ID:    5355899
@@ -369,7 +385,7 @@ FILE  c-whitening.jpg · 1024x1024
   Licence:      Pexels License
   Download date: 2026-12-26
 
-FILE  c-kids.jpg · 1024x1024
+FILE  c-kids.webp · 800x800
   Subject:      Pink dental model of upper and lower teeth and gums, jaws
                 slightly open, on a light background. (Pediatric Dental Care
                 service card; child-free equipment/model image replacing the
@@ -381,129 +397,309 @@ FILE  c-kids.jpg · 1024x1024
   Download date: 2026-12-27
   Note:         no people, no text or brand markings.
 
+
 --------------------------------------------------------------------------
-4. CONTRACTOR DEMO · demos/contractor/assets/
+4. REAL-ESTATE DEMO · demos/real-estate/assets/
+   (fictional MADAAR Properties; 11 new WebP files plus 5 photographs
+   carried over from the retired contractor demo, re-encoded as WebP
+   under new names — no image content was changed beyond recompression.
+   Three further carried-over files — re-mosque-sky.webp,
+   re-plans-desk.webp and re-skyline-cranes.webp — were never referenced
+   by the real-estate pages and were removed on 2027-01-01.)
 --------------------------------------------------------------------------
-FILE  x-hero.jpg · 1344x768
-  Subject:      Multi-storey building under construction with a tower crane
-                and concrete frame at dusk. Cropped (zoom 1.5, left-aligned)
-                so the rooftop signage visible at the far right of the
-                original frame is excluded.
-  Pexels ID:    12874977
-  Source URL:   https://www.pexels.com/photo/12874977/
+FILE  re-villa-modern.webp · 1600x1031
+  Subject:      Modern white villa with curved balconies, dark-framed
+                windows and palm trees against a clear blue sky.
+  Pexels ID:    323780
+  Source URL:   https://www.pexels.com/photo/323780/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
+  Download date: 2026-12-31
 
-FILE  x-villa.jpg · 1344x768
-  Subject:      Modern white two-storey villa with a palm tree and paved
-                driveway under a clear sky. (Residential · New build card.)
-  Pexels ID:    34188579
-  Source URL:   https://www.pexels.com/photo/34188579/
+FILE  re-townhouses.webp · 1000x1334 (was 1400x1867 until 2027-01-01)
+  Subject:      Row of contemporary townhouses with brick and render
+                facades under a clear blue sky.
+  Pexels ID:    2119713
+  Source URL:   https://www.pexels.com/photo/2119713/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
-  Note:         no signs, house numbers or licence plates readable.
+  Download date: 2026-12-31
 
-FILE  x-team.jpg · 1344x768
-  Subject:      White hard hat, spirit level and a tape measure resting on
-                architectural floor plans. (Team / About card; replaced the
-                previous two-engineers photo on 2026-12-27.)
-  Pexels ID:    8470842
-  Source URL:   https://www.pexels.com/photo/8470842/
+FILE  re-pool-dusk.webp · 1600x1068
+  Subject:      Rooftop swimming pool at dusk with loungers and lit
+                city towers behind.
+  Pexels ID:    261102
+  Source URL:   https://www.pexels.com/photo/261102/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-27
-  Note:         no people; text on the floor plans is not readable; no
-                brand logos visible.
+  Download date: 2026-12-31
 
-FILE  x-office.jpg · 1152x864
-  Subject:      Open-plan office interior with glass partition walls, desks
-                and office chairs. (Commercial · Fit-out card.)
-  Pexels ID:    34823912
-  Source URL:   https://www.pexels.com/photo/34823912/
+FILE  re-loft.webp · 1600x900
+  Subject:      Loft living room with a black sofa, exposed brick wall
+                and tall windows.
+  Pexels ID:    1918291
+  Source URL:   https://www.pexels.com/photo/1918291/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
-  Note:         no signage or screen text readable.
+  Download date: 2026-12-31
 
-FILE  x-garden.jpg · 1152x864
-  Subject:      Landscaped garden with a stone pathway, lamp posts and palm
-                trees beside a white villa. (Outdoor · Landscape card.)
+FILE  re-living-navy.webp · 1600x971
+  Subject:      Living room with a navy sofa, wall-mounted television
+                and a sea view through the window.
+  Pexels ID:    1457842
+  Source URL:   https://www.pexels.com/photo/1457842/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-living-sofa.webp · 1600x1053
+  Subject:      Open living and dining room with a cream sofa, round
+                pendant lamp and warm wood flooring.
+  Pexels ID:    1643383
+  Source URL:   https://www.pexels.com/photo/1643383/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-living-stair.webp · 1600x1029
+  Subject:      Bright living room with a curved staircase, cream sofa
+                and glass balustrade.
+  Pexels ID:    1571460
+  Source URL:   https://www.pexels.com/photo/1571460/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-bedroom-teal.webp · 1600x1067
+  Subject:      Twin bedroom with teal upholstered headboards and red
+                cushions.
+  Pexels ID:    2029722
+  Source URL:   https://www.pexels.com/photo/2029722/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-bedroom.webp · 1600x1068
+  Subject:      Neutral bedroom with a pendant lamp, armchair and soft
+                daylight.
+  Pexels ID:    271624
+  Source URL:   https://www.pexels.com/photo/271624/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-kitchen-light.webp · 1600x1067
+  Subject:      White kitchen with a large island, bar stools and
+                integrated appliances.
+  Pexels ID:    2724749
+  Source URL:   https://www.pexels.com/photo/2724749/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-kitchen-white.webp · 1600x1067
+  Subject:      Bright white kitchen with an island, bar stools and a
+                dining nook beside tall windows.
+  Pexels ID:    1080721
+  Source URL:   https://www.pexels.com/photo/1080721/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  re-garden-villa.webp · 1024x768 (was 1152x864 until 2027-01-01)
+  Subject:      White villa behind a landscaped tropical garden with a
+                stone path and lamp posts. Carried over from the retired
+                contractor demo (formerly x-garden.jpg).
   Pexels ID:    14036439
   Source URL:   https://www.pexels.com/photo/14036439/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
+  Download date: 2026-12-26 (re-encoded as WebP 2026-12-31)
 
-FILE  x-kitchen.jpg · 1152x864
-  Subject:      Fitted kitchen with dark wood cabinetry, a white island and
-                exposed ceiling beams. (Residential · Renovation card.)
+FILE  re-kitchen-walnut.webp · 1152x864
+  Subject:      Fitted kitchen with walnut cabinetry, a white island
+                and pendant lights. Carried over from the retired
+                contractor demo (formerly x-kitchen.jpg).
   Pexels ID:    36777538
   Source URL:   https://www.pexels.com/photo/36777538/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
+  Download date: 2026-12-26 (re-encoded as WebP 2026-12-31)
 
-FILE  x-mosque.jpg · 1152x864
-  Subject:      White mosque dome and two tall minarets framed by palm fronds
-                against a blue sky. (Outdoor · Heritage card.)
-  Pexels ID:    40161226
-  Source URL:   https://www.pexels.com/photo/40161226/
+
+FILE  re-office.webp · 1152x864
+  Subject:      Open-plan office interior with glass partition walls,
+                desks and office chairs. Carried over from the retired
+                contractor demo (formerly x-office.jpg).
+  Pexels ID:    34823912
+  Source URL:   https://www.pexels.com/photo/34823912/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
-  Note:         no signage or inscriptions readable.
+  Download date: 2026-12-26 (re-encoded as WebP 2026-12-31)
 
-FILE  x-interior.jpg · 1152x864
-  Subject:      Renovated open-plan living room with a beige sofa,
-                wood-panelled wall and large garden windows. (Residential ·
-                Renovation card.)
+FILE  re-penthouse-living.webp · 1152x864
+  Subject:      Double-height living room with a white sofa, wood-panel
+                wall and mezzanine gallery. Carried over from the retired
+                contractor demo (formerly x-interior.jpg).
   Pexels ID:    34277666
   Source URL:   https://www.pexels.com/photo/34277666/
   Photographer: not retrieved
   Licence:      Pexels License
-  Download date: 2026-12-26
+  Download date: 2026-12-26 (re-encoded as WebP 2026-12-31)
+
+
+
+FILE  re-villa-courtyard.webp · 1344x768
+  Subject:      Modern white two-storey villa with a paved courtyard and
+                a palm tree under a clear sky. Carried over from the
+                retired contractor demo (formerly x-villa.jpg).
+  Pexels ID:    34188579
+  Source URL:   https://www.pexels.com/photo/34188579/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-26 (re-encoded as WebP 2026-12-31)
 
 --------------------------------------------------------------------------
-5. HOME-PAGE DEMO PREVIEWS · assets/img/demo-*.jpg
-   (derived from the demo photos above — no separate stock downloads)
+5. PORTFOLIO DEMO · demos/portfolio/assets/
+   (fictional Omar Haddad, independent designer; 9 WebP files)
 --------------------------------------------------------------------------
-FILE  demo-restaurant-hero.jpg · 1000x571
-  Derived from: demos/restaurant/assets/r-hero.jpg (Pexels 29177219)
-  Source URL:   https://www.pexels.com/photo/29177219/
-  Licence:      Pexels License · Download date: 2026-12-27
-  Use:          home-page hero browser mock (decorative background, alt="").
+FILE  oh-portrait.webp · 1200x1800
+  Subject:      Portrait of a dark-haired, bearded man in a tan overshirt
+                sketching on a laptop with a stylus against a dark
+                background. Presented with a duotone treatment on the
+                site; he is a stock model, not a real designer, and the
+                name Omar Haddad is fictional.
+  Pexels ID:    5195558
+  Source URL:   https://www.pexels.com/photo/5195558/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
 
-FILE  demo-restaurant-800.jpg · 800x600
-  Derived from: demos/restaurant/assets/r-hero.jpg (Pexels 29177219),
-                4:3 crop of the overhead Middle Eastern spread.
-  Source URL:   https://www.pexels.com/photo/29177219/
-  Licence:      Pexels License · Download date: 2026-12-27
+FILE  oh-studio-desk.webp · 1400x933
+  Subject:      Laptop, phone, an open notebook and a ring-bound planner
+                with a pen and glasses laid out on a glass-topped desk.
+  Pexels ID:    5710681
+  Source URL:   https://www.pexels.com/photo/5710681/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
 
-FILE  demo-electronics-800.jpg · 800x600
-  Derived from: demos/electronics/assets/e-hero.jpg (Pexels 5152832),
-                4:3 crop of the sunlit desk with tablet, lamp and plants.
+FILE  oh-workshop-table.webp · 1400x937
+  Subject:      Open sketchbook with pen drawings of plants on a wooden
+                desk beside the corner of a laptop, markers and a loose
+                pen (the Pexels original was cropped to rows 860–1931
+                before resizing).
+  Pexels ID:    30812810
+  Source URL:   https://www.pexels.com/photo/30812810/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
+
+FILE  qamar-book.webp · 1400x931
+  Subject:      Close-up of the fanned pages of an open book in warm
+                light (used for the fictional Qamar publishing case).
+  Pexels ID:    46274
+  Source URL:   https://www.pexels.com/photo/46274/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  riwaq-cover.webp · 1400x933
+  Subject:      White sculptural layered model with sweeping curved
+                shells (used for the fictional Riwaq Atelier architecture
+                and interiors case).
+  Pexels ID:    35630640
+  Source URL:   https://www.pexels.com/photo/35630640/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
+
+FILE  riwaq-facade.webp · 1400x933
+  Subject:      Black-and-white close-up of a curved building facade
+                wrapped in horizontal sun-break fins that converge toward
+                a corner.
+  Pexels ID:    36884246
+  Source URL:   https://www.pexels.com/photo/36884246/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
+
+FILE  riwaq-model.webp · 1400x933
+  Subject:      White card massing models and fine pencil lines laid out
+                on a site-plan board in soft daylight.
+  Pexels ID:    41762943
+  Source URL:   https://www.pexels.com/photo/41762943/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2027-01-01
+
+FILE  tidal-pots.webp · 1400x933
+  Subject:      Rows of unglazed clay pots (used for the fictional Tidal
+                ceramics case).
+  Pexels ID:    2162938
+  Source URL:   https://www.pexels.com/photo/2162938/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+FILE  tidal-vase.webp · 1200x1800
+  Subject:      White ceramic ring vase holding dried grasses on a plinth
+                against a pale wall.
+  Pexels ID:    4207892
+  Source URL:   https://www.pexels.com/photo/4207892/
+  Photographer: not retrieved
+  Licence:      Pexels License
+  Download date: 2026-12-31
+
+--------------------------------------------------------------------------
+6. HOME-PAGE DEMO PREVIEWS · assets/img/demo-*.webp
+   (4:3 crops derived from the demo photos above — no separate stock
+   downloads. The old demo-contractor-800.jpg was removed together with
+   the retired contractor demo on 2026-12-31.)
+--------------------------------------------------------------------------
+FILE  demo-restaurant-hero.webp · 1000x571
+  Derived from: demos/restaurant/assets/r-hero.webp (Pexels 29177219)
+  Source URL:   https://www.pexels.com/photo/29177219/
+  Licence:      Pexels License · Download date: 2026-12-27 (re-cut 2026-12-31)
+  Use:          home-page hero browser/phone mock (decorative background, alt="").
+
+FILE  demo-restaurant-800.webp · 800x600
+  Derived from: demos/restaurant/assets/r-mixedgrill.webp (Pexels 9181653),
+                4:3 crop of the charcoal-grilled mixed meats tray.
+  Source URL:   https://www.pexels.com/photo/9181653/
+  Licence:      Pexels License · Re-cut 2026-12-31
+
+FILE  demo-portfolio-800.webp · 800x600
+  Derived from: Pexels 196644, 4:3 crop of the wireframe notebook,
+                phone and pens on a desk (the full-size WebP master was
+                retired from the demo folder on 2027-01-01; this preview
+                is now its only use).
+  Source URL:   https://www.pexels.com/photo/196644/
+  Licence:      Pexels License · Re-cut 2026-12-31
+
+FILE  demo-clinic-800.webp · 800x600
+  Derived from: demos/clinic/assets/c-reception.webp (Pexels 5355921),
+                4:3 crop of the bright clinic treatment room.
+  Source URL:   https://www.pexels.com/photo/5355921/
+  Licence:      Pexels License · Re-cut 2026-12-31
+
+FILE  demo-real-estate-800.webp · 800x600
+  Derived from: demos/real-estate/assets/re-villa-modern.webp (Pexels 323780),
+                4:3 crop of the modern white villa against a blue sky.
+  Source URL:   https://www.pexels.com/photo/323780/
+  Licence:      Pexels License · Re-cut 2026-12-31
+
+FILE  demo-electronics-800.webp · 800x600
+  Derived from: demos/electronics/assets/e-hero.webp (Pexels 5152832),
+                4:3 crop of the desk with a tablet, globe, lamp and plants.
   Source URL:   https://www.pexels.com/photo/5152832/
-  Licence:      Pexels License · Download date: 2026-12-26
-
-FILE  demo-clinic-800.jpg · 800x600
-  Derived from: demos/clinic/assets/c-hero.jpg (Pexels 6812453),
-                4:3 crop of the bright dental treatment room.
-  Source URL:   https://www.pexels.com/photo/6812453/
-  Licence:      Pexels License · Download date: 2026-12-26
-
-FILE  demo-contractor-800.jpg · 800x600
-  Derived from: demos/contractor/assets/x-hero.jpg (Pexels 12874977),
-                4:3 crop of the building under construction at dusk.
-  Source URL:   https://www.pexels.com/photo/12874977/
-  Licence:      Pexels License · Download date: 2026-12-26
+  Licence:      Pexels License · Re-cut 2026-12-31
 
 --------------------------------------------------------------------------
-6. CONTINUOUS VERIFICATION LOG
+7. CONTINUOUS VERIFICATION LOG
 --------------------------------------------------------------------------
 - 47 self-hosted Pexels photographs in total (46 overwritten in place plus
-  the new demos/restaurant/assets/r-shank.jpg); filenames and pixel
+  the new demos/restaurant/assets/r-shank.webp); filenames and pixel
   dimensions match the previous build exactly (1024x1024 dishes/products/
   services; 1344x768 restaurant hero, electronics hero, clinic hero,
   contractor hero, villa and team; 1152x864 restaurant interior, clinic
@@ -514,9 +710,59 @@ FILE  demo-contractor-800.jpg · 800x600
   pad-mini/earbuds, clinic banner and pediatric card, contractor team
   card) and every related alt text, figcaption and menu/shop/clinic data
   entry was updated to describe the new scenes.
-- Alt text in index.html, ar/index.html, every demo page and the menu /
-  shop / clinic JS data files was rewritten to describe the new scenes.
-- Fictional demo names (Al-Noor Kitchen, Nile Mobiles, Noor Dental Clinic,
-  Bunyan Contracting, doctor and product names, project locations) remain
-  demo copy only and are not claims about the photographed people, places
-  or devices.
+- 2026-12-31 redesign round: the contractor demo and its eight JPG assets
+  (x-*.jpg) were retired; eight of those photographs were re-encoded as
+  WebP and carried over into the new real-estate demo under re-*.webp
+  names (see Section 4), together with 11 new real-estate photos and 9 new
+  portfolio photos (see Section 5). Each new WebP was checked against its
+  downloaded source file by pixel comparison (or, for the eight carried-
+  over contractor photos, against the old contractor contact sheet) to
+  confirm the recorded Pexels ID; the portfolio's sawt-crowd.webp was
+  sourced fresh from Pexels 11481894 on 2026-12-31 so its provenance is
+  fully recorded. The photo records in this file now cover the five
+  shipped demos: restaurant, portfolio, clinic, real estate, electronics.
+- Home-page preview photos were re-cut for all five demos on 2026-12-31
+  (Section 6) and demo-contractor-800.jpg was deleted.
+- Alt text in index.html, ar/index.html, every demo page and the demo JS
+  data files describes the actual scene in each photograph.
+- 2027-01-01 clean-up: three carried-over real-estate files that no page
+  referenced (re-mosque-sky.webp, re-plans-desk.webp and
+  re-skyline-cranes.webp) were deleted, leaving 16 photo files in
+  demos/real-estate/assets/ (11 new + 5 carried over). The five demos now
+  ship 59 self-hosted photo files (restaurant 15, portfolio 9, clinic 8,
+  real-estate 16, electronics 11).
+- 2027-01-01 compliance round (portfolio demo): the fictional persona was
+  renamed to Omar Haddad and the music-label case study "Sawt Records" was
+  retired, replaced by "Riwaq Atelier", an invented architecture and
+  interiors practice. Six portfolio photo files were removed
+  (mh-portrait.webp, mh-studio-screens.webp, mh-workshop-table.webp,
+  sawt-vinyl.webp, sawt-crowd.webp and the renamed, unused master
+  oh-desk-sketch.webp) and six were added: oh-portrait.webp (Pexels
+  5195558), oh-studio-desk.webp (Pexels 5710681), oh-workshop-table.webp
+  (Pexels 30812810), riwaq-cover.webp (Pexels 35630640), riwaq-model.webp
+  (Pexels 41762943) and riwaq-facade.webp (Pexels 36884246), all
+  downloaded and encoded as WebP on 2027-01-01. The portfolio folder holds
+  9 photo files again and the demo total stays at 59.
+- Fictional demo names (Al-Noor Kitchen, Omar Haddad, Noor Dental Clinic,
+  Madaar Properties, Nile Mobiles, doctor and product names, project
+  locations) remain demo copy only and are not claims about the
+  photographed people, places or devices.
+- 2027-01-01 image-weight round: all restaurant, electronics and clinic
+  JPEGs were converted to WebP (r-*.webp 15, e-*.webp 11, c-*.webp 8) and
+  their 1024x1024 square photos resized to 800x800; r-hero.webp was resized
+  to 1200x686 and r-interior.webp to 1024x768. The 16 real-estate WebP
+  files were re-encoded in place (quality 70-78); re-townhouses.webp was
+  regenerated from Pexels 2119713 at 1000x1334 (was 1400x1867) and
+  re-garden-villa.webp from Pexels 14036439 at 1024x768 (was 1152x864).
+  The six home-page preview files (Section 6) were converted to WebP with
+  the same pixel dimensions. All 59 demo photos are now WebP, total
+  4.30 MB (4,513,364 bytes; previously 8.48 MB). Every HTML, JS and CSS reference,
+  width/height attribute and alt text was updated to match the new files
+  and dimensions.
+- 2027-01-01 social-preview crops: five new 1200x630 JPEG files were
+  derived from existing demo hero photos (no new stock downloads):
+  assets/img/og-restaurant.jpg (from Pexels 29177219), og-portfolio.jpg
+  (from Pexels 35630640), og-clinic.jpg (from Pexels 6812453),
+  og-real-estate.jpg (from Pexels 323780) and og-electronics.jpg (from
+  Pexels 5152832). They are used only by the Open Graph / Twitter tags of
+  the demo pages and the portfolio case pages.

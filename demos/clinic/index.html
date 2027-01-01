@@ -1,425 +1,539 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <!-- ============================================================
-       Noor Dental Clinic — demo template (El-Peak portfolio)
-       Airy teal medical design · light theme only · no frameworks,
-       no CDNs, no external fonts. Static + cPanel-ready.
-       This page is a DEMO: nothing here sends real WhatsApp messages.
-       ============================================================ -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noor Dental Clinic — Gentle, Honest Dental Care · Demo by El-Peak</title>
-  <meta name="description" content="Family dental clinic demo template: gentle care and transparent EGP pricing. Book an appointment request in under a minute. Live demo by El-Peak.">
-  <meta name="theme-color" content="#0E9F8A">
-  <meta name="color-scheme" content="light">
-
-  <!-- Inline SVG favicon (teal tooth, no external file needed) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E9F8A'/%3E%3Cpath d='M23 14c-6.5 0-9.6 5.3-8.5 12.6 1 8.4 4 21.4 8.2 23.4 3.2 1.4 3.2-6.3 5.3-11.5 1-3 5.1-3 6.1 0 2.1 5.2 2.1 12.9 5.3 11.5 4.2-2 7.2-15 8.2-23.4C48.7 19.3 45.6 14 39 14c-3.2 0-4.3 2.1-8 2.1S26.2 14 23 14z' fill='%23ffffff'/%3E%3C/svg%3E">
-
-  <link rel="stylesheet" href="css/clinic-style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Dental Clinic — Calm, Clear Dentistry · Fictional Clinic Demo</title>
+<meta name="description" content="Noor Dental Clinic: a fictional dental practice in Nasr City, Cairo. Explore illustrative treatments, meet two fictional dentists and try a two-step appointment preview. Demo by El-Peak Studio; nothing is sent or booked.">
+<meta name="theme-color" content="#F3F6F1">
+<link rel="canonical" href="https://el-peak.cloud/demos/clinic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="El-Peak Studio">
+<meta property="og:locale" content="en_EG">
+<meta property="og:title" content="Noor Dental Clinic — Calm, Clear Dentistry · Fictional Clinic Demo">
+<meta property="og:description" content="Noor Dental Clinic: a fictional dental practice in Nasr City, Cairo. Explore illustrative treatments, meet two fictional dentists and try a two-step appointment preview. Demo by El-Peak Studio; nothing is sent or booked.">
+<meta property="og:url" content="https://el-peak.cloud/demos/clinic/">
+<meta property="og:image" content="https://el-peak.cloud/assets/img/og-clinic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustrative dental treatment room with a chair and overhead lamp — Noor Dental Clinic demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Noor Dental Clinic — Calm, Clear Dentistry · Fictional Clinic Demo">
+<meta name="twitter:description" content="Noor Dental Clinic: a fictional dental practice in Nasr City, Cairo. Explore illustrative treatments, meet two fictional dentists and try a two-step appointment preview. Demo by El-Peak Studio; nothing is sent or booked.">
+<meta name="twitter:image" content="https://el-peak.cloud/assets/img/og-clinic.jpg">
+<meta name="twitter:image:alt" content="Illustrative dental treatment room with a chair and overhead lamp — Noor Dental Clinic demo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23123D36'/%3E%3Cpath d='M13 22c0-4.4 3-7.6 7-7.6s7 3.2 7 7.6c0 2.8-1.8 4.3-2.9 6.9-.5 1.3-1.5 1.5-2 .2L20 25l-2.1 4.1c-.5 1.3-1.5 1.1-2-.2C14.8 26.3 13 24.8 13 22Z' fill='%23E7A27A'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/clinic.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/clinic.js" defer></script>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============================================================
-       1. DEMO BANNER STRIP (deep teal bar)
-       ============================================================ -->
-  <header class="demo-bar">
-    <div class="wrap demo-bar__inner">
-      <p class="demo-bar__msg">
-        <span class="demo-bar__spark" aria-hidden="true" style="display:inline-flex; vertical-align:middle; margin-right:4px;">
-          <svg viewBox="0 0 40 40" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32 L16 10 L23 23 L28 13 L35 32"/></svg>
-        </span>
-        Live showcase by <a href="../../index.html" style="color:inherit; text-decoration:underline;"><strong>El-Peak Studio</strong></a> — fictional clinic, staff, prices and service details for illustration only (buttons preview WhatsApp booking and send nothing)
-      </p>
-      <a class="demo-bar__back" href="../../index.html">← Return to El-Peak Studio</a>
-    </div>
-  </header>
+<!-- El-Peak demo notice -->
+<div class="demo-strip">
+  <div class="wrap">
+    <p><strong>Demo</strong> — Noor Dental Clinic is a fictional practice created by <a href="../../index.html">El-Peak Studio</a>. Dentists, treatments, hours and address are illustrative; not medical advice, and nothing is booked or sent.</p>
+    <a href="../../index.html">← Return to El-Peak Studio</a>
+  </div>
+</div>
 
-  <main id="main">
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="Noor Dental Clinic — back to top">
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 3c9.4 0 16 6.6 16 16v12a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V19C4 9.6 10.6 3 20 3Z" fill="#123D36"/>
+        <path d="M13.4 21.6c0-4.1 2.8-7.1 6.6-7.1s6.6 3 6.6 7.1c0 2.6-1.7 4-2.7 6.4-.5 1.2-1.4 1.4-1.9.2L20 24.4l-2 3.8c-.5 1.2-1.4 1-1.9-.2-1-2.4-2.7-3.8-2.7-6.4Z" fill="#E7A27A"/>
+      </svg>
+      <b>Noor</b><span>Dental Clinic</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <a href="#treatments">Treatments</a>
+      <a href="#team">Team</a>
+      <a href="#faq">Questions</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="hdr__cta" href="#book">Request a visit
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
 
-    <!-- ============================================================
-         2. HERO — rounded mint-gradient band
-         ============================================================ -->
-    <section class="hero-zone" aria-labelledby="heroTitle">
-      <div class="wrap">
-        <div class="hero">
-          <div class="hero__copy">
-            <p class="pill pill--coral">Gentle Family Dentistry · Nasr City, Cairo</p>
-            <h1 id="heroTitle">Calm dentistry without anxiety or hidden costs.</h1>
-            <p class="hero__sub">
-              A modern clinic environment focused on pain-free treatments, transparent EGP estimates, and personal continuity with the same senior doctors.
-            </p>
-            <div class="hero__cta">
-              <a class="btn btn--solid" href="#booking">Book an appointment</a>
-              <a class="btn btn--ghost" href="#services">See services</a>
-            </div>
-            <ul class="trust-chips" aria-label="Clinic highlights">
-              <li class="chip">Class-B Autoclaved Sterilization</li>
-              <li class="chip">Low-Dose Digital X-Rays</li>
-              <li class="chip">Dedicated Family Suites</li>
-            </ul>
-          </div>
+<main id="main">
 
-          <div class="hero__media">
-            <figure class="hero__photo">
-              <img
-                src="assets/c-hero.jpg"
-                alt="Bright modern treatment room at Noor Dental Clinic with a grey dental chair, overhead lamp and wood-toned cabinetry"
-                width="960" height="1080"
-                loading="eager" fetchpriority="high" decoding="async">
-            </figure>
-            <p class="hero__float">
-              <span class="hero__float-dot" aria-hidden="true"></span>
-              <span class="hero__float-text">
-                <strong>Today's Clinic Hours</strong>
-                1:00 PM – 9:00 PM (Emergency slots open)
-              </span>
-            </p>
-          </div>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Noor Dental Clinic · Nasr City, Cairo (fictional)</p>
+        <h1 class="hero__title" id="hero-title">Dentistry that feels <em>calm, clear</em> and unhurried.</h1>
+        <p class="hero__lede">A fictional neighbourhood clinic imagined around the things people actually worry about: pain, surprise costs and being rushed. Everything on this page is an interactive demo — no real clinic, dentists or appointments exist here.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--pine" href="#book">Request an appointment
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#treatments">Explore treatments</a>
         </div>
+        <dl class="hero__facts">
+          <div><dt>Where</dt><dd>Nasr City, Cairo — fictional address</dd></div>
+          <div><dt>Hours</dt><dd>Sun–Thu 10:00–19:00 · Sat 10:00–14:00</dd></div>
+          <div><dt>This site</dt><dd>A demo preview — nothing is sent or booked</dd></div>
+        </dl>
       </div>
-    </section>
 
-    <!-- ============================================================
-         3. SERVICES — rendered by JS from SERVICES (see clinic-booking.js)
-         ============================================================ -->
-    <section id="services" class="section" aria-labelledby="servicesTitle">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="pill pill--mint">Our services</p>
-          <h2 id="servicesTitle">Clear services, easy requests</h2>
-          <p class="section-sub">Six sample treatments with example pricing. Confirm clinical copy and fees before going live.</p>
-        </div>
-        <noscript>
-          <p class="noscript-note">
-            Our interactive service list and booking form need JavaScript.
-            Please enable it, or message us on WhatsApp at <strong>+20&nbsp;100&nbsp;000&nbsp;0000</strong> to book your visit.
-          </p>
-        </noscript>
-        <div class="svc-grid" id="svcGrid">
-          <!-- Service cards are rendered here by js/clinic-booking.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         4. MEET THE DENTISTS
-         ============================================================ -->
-    <section id="dentists" class="section section--mint" aria-labelledby="dentistsTitle">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="pill pill--mint">Our team</p>
-          <h2 id="dentistsTitle">Meet the dentists</h2>
-          <p class="section-sub">The same dentists at every visit.</p>
-        </div>
-
-        <div class="doc-grid">
-          <article class="doc-card">
-            <figure class="doc-card__photo">
-              <img
-                src="assets/c-doctor-t.jpg"
-                alt="Portrait of Dr. Tarek Selim smiling in navy scrubs with his arms folded"
-                width="640" height="800" loading="lazy" decoding="async">
-            </figure>
-            <h3 class="doc-card__name">Dr. Tarek Selim</h3>
-            <p class="doc-card__role">Orthodontist · DDS</p>
-            <blockquote class="doc-card__quote">“Braces should feel like a journey, not a chore — we make it fun.”</blockquote>
-          </article>
-
-          <article class="doc-card">
-            <figure class="doc-card__photo">
-              <img
-                src="assets/c-doctor-m.jpg"
-                alt="Portrait of Dr. Karim Fouad smiling in a white coat and tie with his arms folded"
-                width="640" height="800" loading="lazy" decoding="async">
-            </figure>
-            <h3 class="doc-card__name">Dr. Karim Fouad</h3>
-            <p class="doc-card__role">General &amp; Cosmetic Dentistry</p>
-            <blockquote class="doc-card__quote">“Restorative care should blend seamlessly with your natural smile — durable, comfortable, and pain-free.”</blockquote>
-          </article>
-        </div>
-
-        <figure class="clinic-banner">
-          <img
-            src="assets/c-reception.jpg"
-            alt="Bright dental treatment room with blue dental chairs, an overhead lamp and a supply trolley"
-            width="1600" height="640" loading="lazy" decoding="async">
-          <figcaption>A calm space for nervous patients</figcaption>
+      <div class="hero__art">
+        <figure class="hero__arch">
+          <img src="assets/c-hero.webp" width="1344" height="768" alt="A bright, modern dental treatment room with a grey chair, overhead lamp and wood-toned cabinetry." fetchpriority="high" decoding="async">
         </figure>
+        <p class="hero__badge">
+          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.2v5.4c0 4.5 3.1 7.8 7.5 9.4 4.4-1.6 7.5-4.9 7.5-9.4V6.2L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></i>
+          <span>Demo clinic — no real dentists, bookings or medical advice.</span>
+        </p>
       </div>
-    </section>
-
-    <!-- ============================================================
-         5. BOOKING — balanced two-column layout: form card + visit guide
-         ============================================================ -->
-    <section id="booking" class="section" aria-labelledby="bookingTitle">
-      <div class="wrap">
-        <div class="book-layout">
-          <div class="book-card">
-            <div class="book-card__head">
-              <p class="pill pill--mint">Booking</p>
-              <h2 id="bookingTitle">Request an appointment</h2>
-              <p class="section-sub">Tell us what you need and when suits you — reception replies on WhatsApp with the next available slot.</p>
-            </div>
-
-            <form id="bookingForm" class="book-form" novalidate>
-
-              <fieldset class="step">
-                <legend class="step__legend"><span class="step__num" aria-hidden="true">1</span>Your details</legend>
-                <div class="field-grid">
-                  <div class="field">
-                    <label class="field__label" for="bkName">Full name <span class="req" aria-hidden="true">*</span></label>
-                    <input class="field__input" type="text" id="bkName" name="name"
-                           autocomplete="name" placeholder="e.g. Ahmed Hassan" required>
-                    <p class="field__error" id="bkNameErr" role="alert" hidden></p>
-                  </div>
-                  <div class="field">
-                    <label class="field__label" for="bkPhone">Phone number <span class="req" aria-hidden="true">*</span></label>
-                    <input class="field__input" type="tel" id="bkPhone" name="phone"
-                           inputmode="tel" autocomplete="tel" placeholder="e.g. +20 100 123 4567" required>
-                    <p class="field__hint">At least 7 digits — we only use it to confirm your visit on WhatsApp.</p>
-                    <p class="field__error" id="bkPhoneErr" role="alert" hidden></p>
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset class="step">
-                <legend class="step__legend"><span class="step__num" aria-hidden="true">2</span>Choose care</legend>
-                <div class="field">
-                  <label class="field__label" for="bkService">Service <span class="req" aria-hidden="true">*</span></label>
-                  <select class="field__input field__select" id="bkService" name="service" required>
-                    <option value="">Choose the care you need…</option>
-                    <!-- Options are populated from SERVICES by js/clinic-booking.js -->
-                  </select>
-                  <p class="field__error" id="bkServiceErr" role="alert" hidden></p>
-                </div>
-              </fieldset>
-
-              <fieldset class="step">
-                <legend class="step__legend"><span class="step__num" aria-hidden="true">3</span>Pick a time</legend>
-                <div class="field-grid">
-                  <div class="field">
-                    <label class="field__label" for="bkDate">Preferred date <span class="req" aria-hidden="true">*</span></label>
-                    <input class="field__input field__date" type="date" id="bkDate" name="date" required>
-                    <p class="field__hint">We&rsquo;ll confirm availability on WhatsApp.</p>
-                    <p class="field__error" id="bkDateErr" role="alert" hidden></p>
-                  </div>
-                  <div class="field">
-                    <span class="field__label" id="slotGroupLabel">Time of day <span class="req" aria-hidden="true">*</span></span>
-                    <div class="slot-group" role="radiogroup" aria-labelledby="slotGroupLabel">
-                      <label class="slot-pill">
-                        <input class="sr-only" type="radio" name="slot" value="morning">
-                        <span class="slot-pill__face">Morning</span>
-                      </label>
-                      <label class="slot-pill">
-                        <input class="sr-only" type="radio" name="slot" value="afternoon">
-                        <span class="slot-pill__face">Afternoon</span>
-                      </label>
-                      <label class="slot-pill">
-                        <input class="sr-only" type="radio" name="slot" value="evening">
-                        <span class="slot-pill__face">Evening</span>
-                      </label>
-                    </div>
-                    <p class="field__error" id="bkSlotErr" role="alert" hidden></p>
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset class="step">
-                <legend class="step__legend"><span class="step__num" aria-hidden="true">4</span>Notes <span class="step__opt">(optional)</span></legend>
-                <div class="field">
-                  <label class="field__label" for="bkNotes">Anything we should know?</label>
-                  <textarea class="field__input field__textarea" id="bkNotes" name="notes" rows="3"
-                            placeholder="e.g. I'm a nervous patient — please go slow."></textarea>
-                </div>
-              </fieldset>
-
-              <button type="submit" class="btn btn--solid btn--lg book-form__submit">
-                Request appointment via WhatsApp
-              </button>
-              <p class="book-form__note">Demo form — your request is previewed here, never sent.</p>
-            </form>
-
-            <!-- Success panel (shown after a valid demo submit) -->
-            <div class="success" id="bkSuccess" hidden>
-              <div class="success__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                     stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M4.5 12.8l4.6 4.6L19.5 6.9"/>
-                </svg>
-              </div>
-              <h3 class="success__title" id="bkSuccessTitle" tabindex="-1">
-                Shukran, <span id="bkSuccessName">friend</span>! Your request is ready.
-              </h3>
-              <p class="success__sub">
-                Our reception team replies on WhatsApp to confirm your slot.
-                Here is what we received:
-              </p>
-
-              <dl class="sum-card" id="bkSummary">
-                <!-- Summary rows are filled in by js/clinic-booking.js -->
-              </dl>
-
-              <div class="msg-block">
-                <p class="msg-block__label">Message preview</p>
-                <pre class="msg-block__pre" id="bkMessage" tabindex="0"></pre>
-              </div>
-
-              <p class="demo-note">
-                <strong>Demo preview:</strong> this template doesn't send real messages — on your
-                live site this opens WhatsApp pre-filled. Get yours at
-                <a href="../../index.html">El-Peak →</a>
-              </p>
-
-              <button type="button" class="btn btn--coral" id="bkAgain">Make another booking</button>
-            </div>
-          </div>
-
-          <!-- Side guide: what first-time patients should expect -->
-          <section class="book-aside" aria-labelledby="bookAsideTitle">
-            <div class="book-aside__card">
-              <p class="book-aside__eyebrow">First visit?</p>
-              <h3 class="book-aside__title" id="bookAsideTitle">What happens next</h3>
-              <ol class="next-steps">
-                <li class="next-steps__item">
-                  <span class="next-steps__num" aria-hidden="true">1</span>
-                  <div>
-                    <strong>Send your request</strong>
-                    <p>Pick a service, a day and a time of day. No payment is taken online.</p>
-                  </div>
-                </li>
-                <li class="next-steps__item">
-                  <span class="next-steps__num" aria-hidden="true">2</span>
-                  <div>
-                    <strong>Reception replies on WhatsApp</strong>
-                    <p>We confirm your slot and answer any questions before you come in.</p>
-                  </div>
-                </li>
-                <li class="next-steps__item">
-                  <span class="next-steps__num" aria-hidden="true">3</span>
-                  <div>
-                    <strong>Arrive 10 minutes early</strong>
-                    <p>Bring any previous X-rays or treatment notes. Your first visit starts with a short exam and a clear plan with EGP costs before treatment begins.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-
-            <div class="book-aside__card book-aside__card--mint">
-              <h3 class="book-aside__title">Clinic at a glance</h3>
-              <ul class="glance-list">
-                <li class="glance-list__item">
-                  <span class="glance-list__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-                  </span>
-                  <span><strong>Open daily</strong>1:00 PM – 9:00 PM</span>
-                </li>
-                <li class="glance-list__item">
-                  <span class="glance-list__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                  </span>
-                  <span><strong>Find us</strong>14 Abbas El Akkad St, Nasr City<br>2nd floor — elevator available</span>
-                </li>
-                <li class="glance-list__item">
-                  <span class="glance-list__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg>
-                  </span>
-                  <span><strong>In pain today?</strong>Say so in the notes — emergency slots are kept open daily.</span>
-                </li>
-              </ul>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         6. VISIT US STRIP
-         ============================================================ -->
-    <section id="visit" class="section section--tight" aria-labelledby="visitTitle">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="pill pill--mint">Visit us</p>
-          <h2 id="visitTitle">Find the clinic in Nasr City</h2>
-        </div>
-        <div class="visit-grid">
-          <article class="visit-card">
-            <span class="visit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>
-              </svg>
-            </span>
-            <h3 class="visit-card__label">Address</h3>
-            <p class="visit-card__value">14 Abbas El Akkad St, Nasr City, Cairo<br>Building 14, 2nd Floor (Elevator available)</p>
-            <!-- The one allowed external link: free map directions -->
-            <a class="visit-card__link" href="https://www.google.com/maps/search/?api=1&amp;query=14+Abbas+El+Akkad+Nasr+City+Cairo"
-               target="_blank" rel="noopener">Get Directions
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M7 17L17 7M9 7h8v8"/>
-              </svg>
-            </a>
-          </article>
-
-          <article class="visit-card">
-            <span class="visit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/>
-              </svg>
-            </span>
-            <h3 class="visit-card__label">WhatsApp &amp; reception</h3>
-            <p class="visit-card__value"><span class="visit-card__tel">+20 100 000 0000</span></p>
-            <p class="visit-card__meta">Message reception for appointments and questions — we reply during clinic hours.</p>
-          </article>
-
-          <article class="visit-card">
-            <span class="visit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
-              </svg>
-            </span>
-            <h3 class="visit-card__label">Opening hours</h3>
-            <p class="visit-card__value">Daily · 1:00 PM – 9:00 PM</p>
-            <p class="visit-card__meta">Emergency slots are kept open every day for urgent dental pain.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================================================
-       7. FOOTER (deep teal)
-       ============================================================ -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="site-footer__top">
-        <div class="site-footer__brand">
-          <p class="site-footer__name">Noor Dental Clinic</p>
-          <p class="site-footer__commit">A calm clinic template designed for clear information and appointment requests.</p>
-        </div>
-        <nav class="site-footer__nav" aria-label="Footer">
-          <a href="#services">Services</a>
-          <a href="#dentists">Dentists</a>
-          <a href="#booking">Book a visit</a>
-          <a href="#visit">Visit us</a>
-        </nav>
-      </div>
-      <p class="site-footer__line">
-        © <span id="fYear">2025</span> Noor Dental Clinic · Fictional demo template by
-        <a href="../../index.html">El-Peak</a> — staff, prices and service details are illustrative only.
-      </p>
     </div>
-  </footer>
+  </section>
 
-  <!-- Toast (aria-live polite) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ============ PROMISE BAND ============ -->
+  <section class="promise" aria-label="How this fictional clinic would work">
+    <div class="wrap promise__grid">
+      <div class="promise__item">
+        <span class="n">01</span>
+        <h2>Gentle <em>first.</em></h2>
+        <p>Appointments would start with a conversation. Numbing would come before anything uncomfortable, and you could pause at any point.</p>
+      </div>
+      <div class="promise__item">
+        <span class="n">02</span>
+        <h2>Clear <em>plans.</em></h2>
+        <p>Options and costs would be written down in plain language before treatment — so nothing arrives as a surprise at the desk.</p>
+      </div>
+      <div class="promise__item">
+        <span class="n">03</span>
+        <h2>No <em>pressure.</em></h2>
+        <p>Time to think things over would always be part of the plan. A second opinion would be welcome, and “not yet” is a fine answer.</p>
+      </div>
+    </div>
+  </section>
 
-  <script src="js/clinic-booking.js"></script>
+  <!-- ============ TREATMENTS ============ -->
+  <section class="sec treatments" id="treatments" aria-labelledby="treatments-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label eyebrow"><b>01</b> Treatments</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title" id="treatments-title">Care, explained in <em>plain language.</em></h2>
+          <p class="sec-lede">Four illustrative treatments. Descriptions are general demo copy for a fictional clinic — not medical advice, and no outcomes are promised.</p>
+        </div>
+      </div>
+
+      <div class="svc__bar">
+        <div class="chips" role="group" aria-label="Filter treatments by type">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All treatments</button>
+          <button class="chip" type="button" data-filter="preventive" aria-pressed="false">Preventive</button>
+          <button class="chip" type="button" data-filter="orthodontics" aria-pressed="false">Orthodontics</button>
+          <button class="chip" type="button" data-filter="cosmetic" aria-pressed="false">Cosmetic</button>
+        </div>
+        <p class="svc__status" id="svcStatus" role="status" aria-live="polite">Showing 4 of 4 treatments</p>
+      </div>
+
+      <div class="svc-grid" id="svcGrid">
+        <article class="svc" data-cat="preventive">
+          <figure class="svc__media">
+            <img src="assets/c-cleaning.webp" width="800" height="800" alt="A tray of stainless-steel dental instruments laid out ready for a check-up." loading="lazy" decoding="async">
+          </figure>
+          <div class="svc__body">
+            <p class="svc__meta"><span>Preventive</span><span>Illustrative · 30–45 min</span></p>
+            <h3>Check-up, clean &amp; polish</h3>
+            <p class="svc__desc">A routine examination, gentle scaling and a polish for everyday staining. In this fictional clinic, the dentist would talk you through what they see and what, if anything, needs a closer look.</p>
+            <button class="svc__cta" type="button" data-book-treatment="Check-up, clean &amp; polish">Request this visit
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="svc" data-cat="orthodontics">
+          <figure class="svc__media">
+            <img src="assets/c-braces.webp" width="800" height="800" alt="A dental model of a smiling mouth fitted with braces, resting on a pale surface." loading="lazy" decoding="async">
+          </figure>
+          <div class="svc__body">
+            <p class="svc__meta"><span>Orthodontics</span><span>Illustrative · consultation first</span></p>
+            <h3>Braces &amp; clear aligners</h3>
+            <p class="svc__desc">For crowded or spaced teeth: a fictional walkthrough of how braces or removable aligners could guide teeth into better alignment over time, with a written plan and regular reviews along the way.</p>
+            <button class="svc__cta" type="button" data-book-treatment="Clear aligners &amp; braces consult">Request this visit
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="svc" data-cat="cosmetic">
+          <figure class="svc__media">
+            <img src="assets/c-whitening.webp" width="800" height="800" alt="Gloved hands holding a tooth shade guide against a soft white background." loading="lazy" decoding="async">
+          </figure>
+          <div class="svc__body">
+            <p class="svc__meta"><span>Cosmetic</span><span>Illustrative · 60 min</span></p>
+            <h3>Professional whitening</h3>
+            <p class="svc__desc">In-office or take-home whitening could brighten natural enamel by a few shades. The dentist would explain what is realistic for your teeth, how to manage sensitivity and how to make the result last.</p>
+            <button class="svc__cta" type="button" data-book-treatment="Professional whitening consult">Request this visit
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="svc" data-cat="preventive">
+          <figure class="svc__media">
+            <img src="assets/c-kids.webp" width="800" height="800" alt="A child-friendly model of a full set of teeth with clean white enamel." loading="lazy" decoding="async">
+          </figure>
+          <div class="svc__body">
+            <p class="svc__meta"><span>Preventive</span><span>Illustrative · 20 min</span></p>
+            <h3>Children’s first visits</h3>
+            <p class="svc__desc">A short, playful visit that makes the chair feel less strange: counting teeth, meeting the light and practising a good brush. In this fictional version, there is no treatment unless it is really needed.</p>
+            <button class="svc__cta" type="button" data-book-treatment="Children's first visit">Request this visit
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="also">
+        <h3>Also offered at the fictional clinic <small>illustrative list</small></h3>
+        <ul>
+          <li>Tooth-coloured fillings</li>
+          <li>Root canal treatment</li>
+          <li>Crowns &amp; bridges</li>
+          <li>Gum care</li>
+          <li>Emergency visits</li>
+          <li>Night guards</li>
+        </ul>
+        <p><b>Please note:</b> nothing here is medical advice or a real service offer. Suitability, benefits and risks of any treatment would be discussed with a licensed dentist after an examination — in the real world, not in this demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE SPACE ============ -->
+  <section class="space sec" aria-labelledby="space-title">
+    <div class="wrap space__grid">
+      <figure class="space__fig">
+        <img src="assets/c-reception.webp" width="1152" height="864" alt="A calm, bright dental room with blue chairs, an overhead lamp and a supply trolley." loading="lazy" decoding="async">
+      </figure>
+      <div class="space__copy">
+        <p class="sec-label eyebrow"><b>02</b> The space</p>
+        <h2 class="sec-title" id="space-title">Quiet rooms, <em>unhurried</em> appointments.</h2>
+        <p>In this fictional clinic the chairs sit in their own quiet rooms rather than one long row. Curtains and doors keep conversations private, and each appointment is given enough time to ask questions without feeling like you are holding up a queue.</p>
+        <blockquote class="space__quote">“Nothing here is real — but the pace is the kind we would design for if it were.”</blockquote>
+        <p class="space__fine">Illustrative photograph · No real clinic is shown</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="team sec" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label eyebrow"><b>03</b> The team</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title" id="team-title">Two people, <em>one long conversation.</em></h2>
+          <p class="sec-lede">Fictional dentists written for this demo. Their names, faces and focus areas are illustrative personas — nothing more.</p>
+        </div>
+      </div>
+
+      <div class="team__grid">
+        <article class="doc">
+          <figure class="doc__fig">
+            <img src="assets/c-doctor-t.webp" width="864" height="1152" alt="Portrait of a smiling man in navy scrubs, representing the fictional dentist Dr. Tarek Selim." loading="lazy" decoding="async">
+          </figure>
+          <div class="doc__info">
+            <p class="doc__tag">Illustrative persona 01</p>
+            <h3>Dr. Tarek Selim</h3>
+            <p class="doc__role">General &amp; restorative dentistry</p>
+            <p class="doc__bio">In this fictional clinic, Dr. Selim handles check-ups, fillings and the slower work of helping nervous patients feel at ease — one small step at a time.</p>
+          </div>
+        </article>
+
+        <article class="doc">
+          <figure class="doc__fig">
+            <img src="assets/c-doctor-m.webp" width="768" height="1344" alt="Portrait of a smiling man in a white coat and tie, representing the fictional dentist Dr. Karim Fouad." loading="lazy" decoding="async">
+          </figure>
+          <div class="doc__info">
+            <p class="doc__tag">Illustrative persona 02</p>
+            <h3>Dr. Karim Fouad</h3>
+            <p class="doc__role">Orthodontics &amp; clear aligners</p>
+            <p class="doc__bio">The fictional orthodontist of the pair: planning braces and aligner journeys, reviewing progress and explaining what every stage is for.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="team__note"><b>Important</b> Both dentists, their faces, focus areas and everything said about them are invented for this demo. No real people, qualifications, licences, specialties, years of experience or professional memberships are claimed or implied.</p>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="book sec" id="book" aria-labelledby="book-title">
+    <div class="wrap book__grid">
+      <div class="book__aside">
+        <p class="sec-label eyebrow"><b>04</b> Appointments</p>
+        <h2 class="sec-title" id="book-title">Request a visit, <em>slowly.</em></h2>
+        <p>Two short steps: say what kind of visit you would like, then how to reach you. It is a preview of how a calm booking flow could feel — nothing is sent, stored or confirmed.</p>
+        <ol class="book__steps">
+          <li><b>01</b><div><h3>Describe the visit</h3><p>Pick a treatment, a dentist and a time that suits you.</p></div></li>
+          <li><b>02</b><div><h3>Add your details</h3><p>Name, phone and an optional email. Then you see the request as the clinic would.</p></div></li>
+        </ol>
+        <p class="book__demo"><b>Demo note</b> This form has no backend. Your answers live in this page’s memory only, vanish on reload, and are never sent or saved anywhere.</p>
+      </div>
+
+      <div class="book__card">
+        <div class="book__progress" data-progress>
+          <span class="book__pstep is-on" data-pstep="1" aria-current="step"><i>1</i> Visit details</span>
+          <span class="book__pstep" data-pstep="2"><i>2</i> About you</span>
+        </div>
+
+        <form id="bookForm" novalidate autocomplete="off">
+          <!-- STEP 1 -->
+          <fieldset class="bstep" data-step="1">
+            <legend class="sr-only">Step 1 of 2 — Visit details</legend>
+
+            <div class="field" data-field="treatment">
+              <label for="treatment">Treatment</label>
+              <select id="treatment" name="treatment" required aria-describedby="err-treatment">
+                <option value="">Choose a treatment…</option>
+                <option>Check-up, clean &amp; polish</option>
+                <option>Clear aligners &amp; braces consult</option>
+                <option>Professional whitening consult</option>
+                <option>Children's first visit</option>
+                <option>Something else / not sure yet</option>
+              </select>
+              <p class="err" id="err-treatment" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="dentist">
+              <label for="dentist">Dentist</label>
+              <select id="dentist" name="dentist">
+                <option>No preference</option>
+                <option>Dr. Tarek Selim</option>
+                <option>Dr. Karim Fouad</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="day">
+              <label for="day">Preferred day</label>
+              <input type="date" id="day" name="day" required aria-describedby="err-day hint-day">
+              <p class="hint" id="hint-day">Sundays to Thursdays, or Saturdays until 14:00. Closed Fridays (fictional hours).</p>
+              <p class="err" id="err-day" role="alert"></p>
+            </div>
+
+            <fieldset class="field field--radios" data-field="time">
+              <legend>Preferred time</legend>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="time" value="Morning (10:00–13:00)"><span><strong>Morning</strong><small>10:00 – 13:00</small></span></label>
+                <label class="radio"><input type="radio" name="time" value="Afternoon (13:00–16:00)"><span><strong>Afternoon</strong><small>13:00 – 16:00</small></span></label>
+                <label class="radio"><input type="radio" name="time" value="Evening (16:00–19:00)"><span><strong>Evening</strong><small>16:00 – 19:00</small></span></label>
+              </div>
+              <p class="err" id="err-time" role="alert"></p>
+            </fieldset>
+
+            <button class="btn btn--pine btn--block" type="button" data-next>Continue to your details
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="bstep" data-step="2" hidden>
+            <legend class="sr-only">Step 2 of 2 — About you</legend>
+
+            <div class="review" aria-label="Your request so far">
+              <p class="review__title"><span>Your request so far</span>
+                <button class="review__edit" type="button" data-back>Edit visit</button>
+              </p>
+              <dl>
+                <div><dt>Treatment</dt><dd data-review="treatment">—</dd></div>
+                <div><dt>Dentist</dt><dd data-review="dentist">—</dd></div>
+                <div><dt>Day</dt><dd data-review="day">—</dd></div>
+                <div><dt>Time</dt><dd data-review="time">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="field" data-field="name">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name" placeholder="e.g. Omar Hassan">
+              <p class="err" id="err-name" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field="phone">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="err-phone hint-phone" placeholder="e.g. 010 555 0184">
+                <p class="hint" id="hint-phone">Any dummy number is fine — nothing is dialled or sent.</p>
+                <p class="err" id="err-phone" role="alert"></p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="email">Email <span>(optional)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="err-email" placeholder="you@example.com">
+                <p class="err" id="err-email" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="notes">
+              <label for="notes">Anything the clinic should know? <span>(optional)</span></label>
+              <textarea id="notes" name="notes" rows="3" maxlength="300" aria-describedby="notes-hint" placeholder="Nervous patient? Child’s first visit? Let the fictional team know."></textarea>
+              <p class="hint" id="notes-hint"><span data-notes-count>0</span> / 300 characters — kept in this page only</p>
+            </div>
+
+            <div class="bstep__actions">
+              <button class="btn btn--ghost" type="button" data-back>Back</button>
+              <button class="btn btn--pine" type="submit">Preview request
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+            <p class="hint">Submitting only reveals a preview below — no request is created, sent or saved.</p>
+          </fieldset>
+        </form>
+
+        <!-- CONFIRMATION PREVIEW -->
+        <div class="confirm" id="confirm" hidden>
+          <span class="confirm__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <p class="eyebrow">Request previewed — nothing was sent</p>
+          <h3 id="confirmTitle" tabindex="-1">That is how it would feel. This is only a preview.</h3>
+          <p>No request left this page, no appointment exists and nobody will call. In a real clinic, a request like this would be checked by reception and confirmed by phone.</p>
+          <dl class="confirm__receipt" id="confirmReceipt"></dl>
+          <p class="confirm__ref">Demo reference <b id="confirmRef">NR-000000</b></p>
+          <div class="confirm__actions">
+            <button class="btn btn--pine" type="button" data-again>Start another request</button>
+            <button class="btn btn--ghost" type="button" data-close-confirm>Back to treatments</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq-sec sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__intro">
+        <p class="sec-label eyebrow"><b>05</b> Questions</p>
+        <h2 class="sec-title" id="faq-title">Asked, <em>answered.</em></h2>
+        <p>Straight answers about what this demo is (and is not). If your question is about a real dental concern, please talk to a licensed dentist — not a website.</p>
+        <a class="btn btn--ghost" href="#book">Preview an appointment</a>
+      </div>
+
+      <div class="faq">
+        <details name="faq" open>
+          <summary>
+            <h3>Does anything on this page send a request?</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__body"><p><b>No.</b> The appointment form is a preview. When you submit it, nothing leaves your browser: no network request, no email, no WhatsApp message. Your answers stay in the page’s memory, are not saved to storage, and disappear as soon as you reload or close the tab.</p></div>
+        </details>
+        <details name="faq">
+          <summary>
+            <h3>What would happen at a first visit to the fictional clinic?</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__body"><p>In this fictional version: you would sit down and talk first, then the dentist would examine your teeth and gums, take any images they need, and explain what they found in plain language. Options, costs and timeframes would be written down, and nothing would go ahead without your agreement. This is general demo copy, not medical advice.</p></div>
+        </details>
+        <details name="faq">
+          <summary>
+            <h3>I feel nervous about dental visits. Could it go slower?</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__body"><p>That is exactly the kind of thing the fictional clinic is imagined around. You could agree a pause signal, start with a short get-to-know-you visit, and ask for numbing before anything uncomfortable. A real clinic would discuss these options with you individually — this page cannot.</p></div>
+        </details>
+        <details name="faq">
+          <summary>
+            <h3>Are the dentists, treatments and prices real?</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__body"><p>No. Dr. Tarek Selim and Dr. Karim Fouad are invented personas; the clinic, its address, hours and treatment descriptions are illustrative. No prices are shown because no real services are offered. No qualifications, licences or years of experience are claimed for anyone.</p></div>
+        </details>
+        <details name="faq">
+          <summary>
+            <h3>Is anything here medical advice?</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__body"><p><b>No.</b> Every word on this page is general demo content for a fictional clinic. It cannot replace an examination by a licensed dentist. If you have pain, swelling or a dental concern, please contact a real, qualified professional.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label eyebrow"><b>06</b> Visit</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title" id="visit-title">Finding the <em>fictional</em> clinic.</h2>
+          <p class="sec-lede">Everything below describes a clinic that does not exist. There is no door to knock on, no phone to ring and no map service loaded on this page.</p>
+        </div>
+      </div>
+
+      <div class="visit__grid">
+        <div class="vcard">
+          <span class="vcard__n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <h3>Where</h3>
+          <address>27 Abbas El-Akkad Street (fictional)<br>Nasr City, Cairo 11765<br>Egypt</address>
+          <small>Illustrative address only</small>
+        </div>
+        <div class="vcard">
+          <span class="vcard__n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+          <h3>Hours <span style="font-weight:500;font-size:.8rem;color:var(--muted)">(fictional)</span></h3>
+          <ul>
+            <li><span>Sunday – Thursday</span><strong>10:00 – 19:00</strong></li>
+            <li><span>Saturday</span><strong>10:00 – 14:00</strong></li>
+            <li><span>Friday</span><strong>Closed</strong></li>
+          </ul>
+          <small>Demo timetable — not a real schedule</small>
+        </div>
+        <div class="vcard">
+          <span class="vcard__n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></span>
+          <h3>Reception</h3>
+          <p><strong>+20 2 555 0184</strong><br><small style="display:inline;margin:0">Illustrative number — not monitored</small></p>
+          <p><strong>hello@noordental.example</strong><br><small style="display:inline;margin:0">Reserved demo address — never emailed</small></p>
+        </div>
+      </div>
+
+      <p class="visit__note"><b>Demo note</b> This page takes no bookings, opens no maps, loads no map API and stores nothing about you. The only interactive parts are the treatment filter, the FAQ and the appointment preview, which lives entirely in this tab’s memory.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__word">Noor <em>Dental.</em></p>
+        <p class="site-footer__tag">A fictional dental clinic in Nasr City, Cairo — imagined and built as an interactive demo. Calm by design, honest by default: nothing here is real, and nothing you type is sent.</p>
+      </div>
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <h2>Explore</h2>
+          <a href="#treatments">Treatments</a>
+          <a href="#team">Team</a>
+          <a href="#book">Request a visit</a>
+          <a href="#faq">Questions</a>
+          <a href="#visit">Visit</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>This demo</h2>
+          <a href="../../index.html">El-Peak Studio</a>
+          <a href="../../index.html#demos">All demos</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bar">
+      <p>© <span data-year>2026</span> Noor Dental Clinic — fictional clinic demo built by El-Peak Studio. Not medical advice. No real clinic, dentists, prices or bookings exist here.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY CTA ============ -->
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn--pine" href="#book">Request an appointment
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+  </a>
+</div>
+
 </body>
 </html>

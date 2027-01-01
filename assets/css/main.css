@@ -683,6 +683,21 @@ html.is-locked body{padding-inline-end:var(--sbw,0px)}
 @media (min-width:900px){
   .demos-track{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6);
     overflow:visible;scroll-snap-type:none;padding-bottom:0}
+  /* filtered view: visible cards centre in an auto-fit grid instead of leaving gaps */
+  .demos-track.is-filtered{grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}
+  .demos-track.is-filtered .demo-card{grid-column:auto}
+}
+/* full set at 900–1099: two columns, with the fifth card as a wide finale */
+@media (min-width:900px) and (max-width:1099px){
+  .demos-track:not(.is-filtered) .demo-card:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .demos-track:not(.is-filtered) .demo-card:nth-child(5) .demo-media{aspect-ratio:auto;min-height:100%;border-bottom:0;border-inline-end:1px solid var(--line)}
+}
+/* full set on wide screens: 2 large cards over 3 compact ones on a 6-column grid */
+@media (min-width:1100px){
+  .demos-track:not(.is-filtered){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .demos-track:not(.is-filtered) .demo-card:nth-child(1),
+  .demos-track:not(.is-filtered) .demo-card:nth-child(2){grid-column:span 3}
+  .demos-track:not(.is-filtered) .demo-card:nth-child(n+3){grid-column:span 2}
 }
 .demo-card{scroll-snap-align:center;display:flex;flex-direction:column;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;
@@ -690,14 +705,16 @@ html.is-locked body{padding-inline-end:var(--sbw,0px)}
 .demo-card:hover,.demo-card:focus-within{border-color:var(--control-border)}
 .demo-media{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:var(--tint,#E8E2D6)}
 .demo-media--restaurant{--tint:#33241A}
-.demo-media--store{--tint:#20262B}
+.demo-media--portfolio{--tint:#E6E1D6}
 .demo-media--clinic{--tint:#DCE8E1}
-.demo-media--contractor{--tint:#3A332B}
+.demo-media--real-estate{--tint:#D9D3C7}
+.demo-media--store{--tint:#20262B}
 [data-theme="dark"] .demo-media{--tint:#1B1815}
 [data-theme="dark"] .demo-media--clinic{--tint:#1A211E}
 [data-theme="dark"] .demo-media--restaurant{--tint:#231A13}
+[data-theme="dark"] .demo-media--portfolio{--tint:#1C1B19}
+[data-theme="dark"] .demo-media--real-estate{--tint:#1E1C18}
 [data-theme="dark"] .demo-media--store{--tint:#171A1D}
-[data-theme="dark"] .demo-media--contractor{--tint:#231F1A}
 .demo-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.001);
   transition:transform .48s var(--ease-out),opacity .26s var(--ease-out)}
 .demo-card:hover .demo-media img,.demo-card:focus-within .demo-media img{transform:scale(1.04)}

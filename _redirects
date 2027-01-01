@@ -1,0 +1,4 @@
+# Retired demo redirect (restaurant, portfolio, clinic, real-estate and electronics are current).
+# The contractor demo was replaced by Madaar Properties (real estate).
+/demos/contractor    /demos/real-estate/  301
+/demos/contractor/*  /demos/real-estate/  301

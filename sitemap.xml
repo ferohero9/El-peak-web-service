@@ -1,44 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Clean URLs (no .html, directory indexes with a trailing slash) are the forms
+  Cloudflare Pages serves with 200 and that the pages declare as canonical.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/"/>
+    <loc>https://el-peak.cloud/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/"/>
   </url>
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/"/>
+    <loc>https://el-peak.cloud/ar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/"/>
   </url>
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/privacy.html"/>
+    <loc>https://el-peak.cloud/privacy</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/privacy"/>
   </url>
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/ar/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/privacy.html"/>
+    <loc>https://el-peak.cloud/ar/privacy</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/privacy"/>
   </url>
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/terms.html"/>
+    <loc>https://el-peak.cloud/terms</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/terms"/>
   </url>
   <url>
-    <loc>https://ferohero9.github.io/El-peak-web-service/ar/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ferohero9.github.io/El-peak-web-service/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ferohero9.github.io/El-peak-web-service/ar/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ferohero9.github.io/El-peak-web-service/terms.html"/>
+    <loc>https://el-peak.cloud/ar/terms</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://el-peak.cloud/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://el-peak.cloud/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://el-peak.cloud/terms"/>
   </url>
-  <url><loc>https://ferohero9.github.io/El-peak-web-service/demos/restaurant/index.html</loc></url>
-  <url><loc>https://ferohero9.github.io/El-peak-web-service/demos/electronics/index.html</loc></url>
-  <url><loc>https://ferohero9.github.io/El-peak-web-service/demos/clinic/index.html</loc></url>
-  <url><loc>https://ferohero9.github.io/El-peak-web-service/demos/contractor/index.html</loc></url>
+  <url><loc>https://el-peak.cloud/demos/restaurant/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/portfolio/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/portfolio/work/riwaq</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/portfolio/work/lumen</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/portfolio/work/qamar</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/portfolio/work/tidal</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/clinic/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/real-estate/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://el-peak.cloud/demos/electronics/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

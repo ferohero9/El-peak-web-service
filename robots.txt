@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ferohero9.github.io/El-peak-web-service/sitemap.xml
+Sitemap: https://el-peak.cloud/sitemap.xml
