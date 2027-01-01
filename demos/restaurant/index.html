@@ -1,365 +1,426 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A sample Levantine restaurant menu with a browsable menu and an order-message preview. Demo template by El-Peak.">
-  <meta name="theme-color" content="#2C1D12">
-  <title>Al-Noor Kitchen — Levantine grill house &amp; mezze bar · Live Demo</title>
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23C4502B'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Georgia,serif'%20font-size='34'%20font-weight='700'%20text-anchor='middle'%20fill='%23FAF3E7'%3EA%3C/text%3E%3C/svg%3E">
-
-  <link rel="stylesheet" href="css/menu-style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Noor Kitchen — Charcoal Grill &amp; Mezze Bar · Fictional Restaurant Demo</title>
+<meta name="description" content="Al-Noor Kitchen: a fictional Alexandria charcoal grill and mezze bar. Browse the illustrated menu, build a preview order and explore the room. Interactive demo by El-Peak Studio.">
+<meta name="theme-color" content="#17100C">
+<link rel="canonical" href="https://el-peak.cloud/demos/restaurant/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="El-Peak Studio">
+<meta property="og:locale" content="en_EG">
+<meta property="og:title" content="Al-Noor Kitchen — Charcoal Grill &amp; Mezze Bar · Fictional Restaurant Demo">
+<meta property="og:description" content="Al-Noor Kitchen: a fictional Alexandria charcoal grill and mezze bar. Browse the illustrated menu, build a preview order and explore the room. Interactive demo by El-Peak Studio.">
+<meta property="og:url" content="https://el-peak.cloud/demos/restaurant/">
+<meta property="og:image" content="https://el-peak.cloud/assets/img/og-restaurant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustrative spread of mezze, dips, grilled chicken and flatbread on a wooden table — Al-Noor Kitchen demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Al-Noor Kitchen — Charcoal Grill &amp; Mezze Bar · Fictional Restaurant Demo">
+<meta name="twitter:description" content="Al-Noor Kitchen: a fictional Alexandria charcoal grill and mezze bar. Browse the illustrated menu, build a preview order and explore the room. Interactive demo by El-Peak Studio.">
+<meta name="twitter:image" content="https://el-peak.cloud/assets/img/og-restaurant.jpg">
+<meta name="twitter:image:alt" content="Illustrative spread of mezze, dips, grilled chicken and flatbread on a wooden table — Al-Noor Kitchen demo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317100C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-style='italic' font-weight='700' text-anchor='middle' fill='%23D99B2B'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/restaurant.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/restaurant.js" defer></script>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to menu</a>
+<a class="skip" href="#menu">Skip to the menu</a>
 
-  <!-- ============================================================
-       1. Demo banner strip (dark espresso, sticky — the category
-          bar docks underneath it)
-       ============================================================ -->
-  <section class="demo-banner" id="demoBanner" aria-label="Demo notice">
-    <p class="demo-banner__note">
-      <span aria-hidden="true" style="display:inline-flex; vertical-align:middle; margin-right:4px;">
-        <svg viewBox="0 0 40 40" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 32 L16 10 L23 23 L28 13 L35 32"/></svg>
-      </span>
-      Live showcase by <a href="../../index.html"><strong>El-Peak Studio</strong></a> — fictional restaurant, menu, prices and halal claims for illustration only (buttons preview WhatsApp ordering and send nothing)
-    </p>
-    <a class="demo-banner__back" href="../../index.html">← Return to El-Peak Studio</a>
-  </section>
+<!-- El-Peak demo notice -->
+<div class="demo-strip">
+  <div class="wrap">
+    <p><strong>Demo</strong> — Al-Noor Kitchen is a fictional restaurant created by <a href="../../index.html">El-Peak Studio</a>. Dishes, prices, people and address are illustrative; ordering is a preview and nothing is sent or charged.</p>
+    <a href="../../index.html">← Return to El-Peak Studio</a>
+  </div>
+</div>
 
-  <!-- ============================================================
-       2. Full-bleed hero — r-hero.jpg + espresso gradient overlay
-       ============================================================ -->
-  <header class="hero" id="top">
-    <img class="hero__img"
-         src="assets/r-hero.jpg"
-         alt="Overhead spread of Middle Eastern salads, falafel, dips, grilled chicken, rice and flatbread on a light wooden table"
-         width="1600" height="1000"
-         loading="eager" fetchpriority="high">
-    <div class="hero__scrim" aria-hidden="true"></div>
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="Al-Noor Kitchen — back to top"><b>Al-<i>Noor</i></b><span>Kitchen</span></a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <a href="#story">The room</a>
+      <a href="#specials">Signature</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="order-btn" type="button" data-open-order aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.2 11.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span>Order</span>
+      <span class="count" data-count>0</span>
+    </button>
+  </div>
+</header>
 
-    <div class="hero__content">
-      <p class="hero__eyebrow">Downtown Alexandria · Charcoal Grill &amp; Mezze Bar · Est. 1987</p>
-      <h1 class="hero__brand"><em>Al-Noor</em> Kitchen</h1>
-      <p class="hero__tagline">Traditional Aleppo marinades, open-flame charcoal grilling, and hand-whipped mezze made fresh every morning.</p>
+<main id="main">
 
-      <div class="hero__actions">
-        <a class="btn hero__btn-primary" href="#appetizers">Explore the menu
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn hero__btn-ghost" href="#specials">Chef&rsquo;s seasonal plate</a>
+  <!-- ============ HERO / COVER ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__kicker eyebrow">
+        <span><b>Issue 07</b> — Alexandria, Egypt</span>
+        <span>Charcoal kitchen &amp; mezze bar</span>
+        <span>Open late · Est. 2014 <span aria-hidden="true">(fictional)</span></span>
       </div>
 
-      <ul class="hero__chips" aria-label="Restaurant information">
-        <li class="hero__chip">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-          </svg>
-          100% Fresh Halal Meats
-        </li>
-        <li class="hero__chip">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.4 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5c3.2 0 5 3.2 3.6 6.4C19 15.6 12 20 12 20z"/>
-          </svg>
-          Wood-Fired Saj Flatbread
-        </li>
-        <li class="hero__chip">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-          </svg>
-          Fast Direct WhatsApp Orders
-        </li>
-      </ul>
-    </div>
-  </header>
+      <div class="hero__stage">
+        <h1 class="hero__mast" id="hero-title">Al-Noor <em>Kitchen</em></h1>
 
-  <!-- ============================================================
-       2b. Story / interior — editorial two-column section
-       ============================================================ -->
-  <section class="story" id="story" aria-labelledby="story-title">
-    <div class="story__inner">
-      <figure class="story__media">
-        <img src="assets/r-interior.jpg"
-             alt="Dining room with a warm orange wall, woven pendant lamps, cushioned bench seating and white tables and chairs"
-             width="1200" height="900" loading="lazy" decoding="async">
-        <figcaption class="story__badge">
-          <strong>Since 1987</strong>
-          <span>Family-run in Alexandria</span>
-        </figcaption>
-      </figure>
-      <div class="story__copy">
-        <p class="story__eyebrow">Our kitchen</p>
-        <h2 class="story__title" id="story-title">Aleppo recipes, cooked over <em>live charcoal.</em></h2>
-        <p class="story__text">Al-Noor began as a six-table grill room on Mahmoud Bassiouny Street, where our grandfather skewered kofta by hand and mixed mezze in the morning light. Nearly four decades later, the same family recipes still anchor the kitchen.</p>
-        <p class="story__text">Every kebab is marinated overnight in Aleppo pepper, garlic and strained yogurt. Flatbread is rolled to order and baked against the saj, and our hummus is whipped fresh each morning — never from a tub.</p>
-        <dl class="story__stats">
-          <div><dt>14 hrs</dt><dd>overnight marinade</dd></div>
-          <div><dt>Daily</dt><dd>hand-rolled saj bread</dd></div>
-          <div><dt>100%</dt><dd>halal, butchered fresh</dd></div>
-        </dl>
-        <div class="story__actions">
-          <a class="btn btn-primary" href="#appetizers">Browse the menu</a>
-          <a class="story__link" href="#visit">Find us in Downtown
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="hero__media">
+          <figure class="hero__photo">
+            <img src="assets/r-hero.webp" width="1200" height="686" alt="A table spread of Levantine mezze, grilled meats and fresh bread photographed from above in warm light." fetchpriority="high" decoding="async">
+            <span class="hero__tag"><b>Cover dish</b> Mixed Grill Feast · EGP 260</span>
+            <span class="hero__hours"><i aria-hidden="true"></i> Today — 12:00 to 01:00</span>
+          </figure>
 
-  <!-- ============================================================
-       3. Sticky category bar (docks below the demo banner)
-       ============================================================ -->
-  <nav class="cat-bar" id="catBar" aria-label="Menu categories">
-    <div class="cat-bar__inner">
-      <a class="chip is-active" href="#appetizers" data-target="appetizers" aria-current="true">Appetizers</a>
-      <a class="chip" href="#mains" data-target="mains">Main Courses</a>
-      <a class="chip" href="#desserts" data-target="desserts">Desserts</a>
-      <a class="chip" href="#beverages" data-target="beverages">Beverages</a>
-    </div>
-  </nav>
-
-  <main id="main">
-
-    <!-- ============================================================
-         4. Menu sections — items are rendered by js/menu-cart.js
-            from the ✏️ MENU array (see menu-cart.js)
-         ============================================================ -->
-    <section class="menu-section" id="appetizers" aria-labelledby="appetizers-title">
-      <div class="section-head">
-        <h2 class="section-title" id="appetizers-title">Appetizers</h2>
-        <p class="section-sub">Mezze made for sharing</p>
-        <span class="saffron-rule" aria-hidden="true"></span>
-      </div>
-      <div class="menu-list" data-menu-list="appetizers"></div>
-    </section>
-
-    <section class="menu-section" id="mains" aria-labelledby="mains-title">
-      <div class="section-head">
-        <h2 class="section-title" id="mains-title">Main Courses</h2>
-        <p class="section-sub">From the charcoal grill</p>
-        <span class="saffron-rule" aria-hidden="true"></span>
-      </div>
-      <div class="menu-list" data-menu-list="mains"></div>
-    </section>
-
-    <section class="menu-section" id="desserts" aria-labelledby="desserts-title">
-      <div class="section-head">
-        <h2 class="section-title" id="desserts-title">Desserts</h2>
-        <p class="section-sub">Sweet finishes, made in-house</p>
-        <span class="saffron-rule" aria-hidden="true"></span>
-      </div>
-      <div class="menu-list" data-menu-list="desserts"></div>
-    </section>
-
-    <section class="menu-section" id="beverages" aria-labelledby="beverages-title">
-      <div class="section-head">
-        <h2 class="section-title" id="beverages-title">Beverages</h2>
-        <p class="section-sub">Sips &amp; steeps</p>
-        <span class="saffron-rule" aria-hidden="true"></span>
-      </div>
-      <div class="menu-list" data-menu-list="beverages"></div>
-    </section>
-
-    <noscript>
-      <p class="noscript-note">Our full menu needs JavaScript. Please enable it to browse dishes and place an order.</p>
-    </noscript>
-
-    <!-- ============================================================
-         5. Chef's Specials strip (deep olive panel)
-         ============================================================ -->
-    <section class="specials" id="specials" aria-labelledby="specials-title">
-      <div class="specials__inner">
-        <div class="specials__copy-wrap">
-          <p class="specials__eyebrow">Chef's Seasonal Feature</p>
-          <h2 class="specials__title" id="specials-title">Smoked Lamb Shank with <em>Freekeh</em></h2>
-          <p class="specials__copy">Slow-braised for 6 hours with Damascus dried lime, cardamom, and pomegranate reduction. Served over wood-smoked green wheat with toasted pine nuts and house pickles. <strong>EGP 285</strong></p>
-          <button class="specials__chip" id="specialsChip" type="button">
-            Add Chef's Special to Order (EGP 285)
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h13"/><path d="M13 6l6 6-6 6"/>
+          <div class="hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <defs><path id="stampPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+              <circle cx="60" cy="60" r="58" fill="#D99B2B"/>
+              <circle cx="60" cy="60" r="35" fill="none" stroke="#17100C" stroke-width="0.8" opacity="0.4"/>
+              <text><textPath href="#stampPath" startOffset="0">CHARCOAL FIRED · ALEXANDRIA · EST. 2014 · AL-NOOR · </textPath></text>
+              <text x="60" y="67" text-anchor="middle" font-size="22" fill="#17100C" font-family="Georgia, serif" font-style="italic">✦</text>
             </svg>
-          </button>
-        </div>
-        <div class="specials__seal" aria-hidden="true">
-          <span class="specials__seal-small">Chef's pick</span>
-          <span class="specials__seal-big">6 hrs</span>
-          <span class="specials__seal-small">slow-braised</span>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============================================================
-         5b. Direct ordering — three simple steps
-         ============================================================ -->
-    <section class="order-steps" aria-labelledby="steps-title">
-      <div class="order-steps__inner">
-        <div class="order-steps__head">
-          <p class="order-steps__eyebrow">Direct to the kitchen</p>
-          <h2 class="order-steps__title" id="steps-title">Order in three simple steps</h2>
+      <div class="hero__foot">
+        <p class="hero__lede">Aleppo recipes, cooked over <em>live charcoal.</em></p>
+        <div class="hero__copy">
+          <p>A neighbourhood dining room on the Corniche: hand-rolled mezze, bread from the oven, and a grill that never really stops. Everything on this page is a fictional demo — pull up a chair and try the ordering flow.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--saffron" href="#menu">Explore the menu
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#visit">Find the room</a>
+          </div>
+          <p class="hero__fine">Illustrative menu · prices in EGP · no real orders are taken</p>
         </div>
-        <ol class="steps-list">
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">1</span>
-            <h3 class="step-card__title">Pick your dishes</h3>
-            <p class="step-card__text">Browse the menu and add what you crave. The cart keeps a running subtotal as you go.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">2</span>
-            <h3 class="step-card__title">Add your name</h3>
-            <p class="step-card__text">Your name and phone are optional — just enough for the kitchen to confirm your order.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">3</span>
-            <h3 class="step-card__title">Send on WhatsApp</h3>
-            <p class="step-card__text">One tidy message lists every item, quantity and total. No app, no account, no aggregator fees.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-       8. Footer (espresso, sticky-footer pattern via CSS)
-       ============================================================ -->
-  <footer class="site-footer" id="visit">
-    <div class="site-footer__inner">
-      <div class="site-footer__col site-footer__col--brand">
-        <p class="site-footer__brand"><em>Al-Noor</em> Kitchen</p>
-        <p class="site-footer__text">Authentic Levantine grill house in the heart of Alexandria. Pure halal meats butchered fresh daily, marinated in Aleppo herbs, and charcoal-grilled to order with warm wood-fired flatbread.</p>
-      </div>
-      <div class="site-footer__col">
-        <h2 class="site-footer__heading">Direct Orders</h2>
-        <p class="site-footer__text">Open daily 12:00 PM – 1:00 AM.<br>Fast direct delivery across Downtown, Smouha, Sidi Gaber &amp; Gleem. Zero aggregator fees.</p>
-      </div>
-      <div class="site-footer__col">
-        <h2 class="site-footer__heading">Visit &amp; WhatsApp</h2>
-        <address class="site-footer__text">
-          14 Mahmoud Bassiouny St, Downtown Alexandria<br>
-          WhatsApp orders: <span class="site-footer__link">+20 100 000 0000</span>
-        </address>
       </div>
     </div>
-    <div class="site-footer__bottom">
-      <p>© <span id="year">2026</span> Al-Noor Kitchen · Fictional demo template by <a href="../../index.html">El-Peak</a> — menu items, prices and halal claims are illustrative only.</p>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Charcoal-grilled to order <b>✦</b> Hand-rolled mezze <b>✦</b> Bread from the oven <b>✦</b> Mint lemonade by the jug <b>✦</b> Open late on the Corniche <b>✦</b></span>
+      <span>Charcoal-grilled to order <b>✦</b> Hand-rolled mezze <b>✦</b> Bread from the oven <b>✦</b> Mint lemonade by the jug <b>✦</b> Open late on the Corniche <b>✦</b></span>
     </div>
-  </footer>
-
-  <!-- ============================================================
-       7. Floating cart pill (opens the drawer)
-       ============================================================ -->
-  <button class="cart-fab" id="cartFab" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" aria-label="Open your order — 0 items, EGP 0">
-    <svg class="cart-fab__bag" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6.4 8.6h11.2l-.9 10.1a1.9 1.9 0 0 1-1.9 1.7H9.2a1.9 1.9 0 0 1-1.9-1.7L6.4 8.6z"/>
-      <path d="M9.1 8.6V7.2a2.9 2.9 0 0 1 5.8 0v1.4"/>
-    </svg>
-    <span class="cart-fab__count" id="fabCount">0</span>
-    <span class="cart-fab__subtotal" id="fabSubtotal">EGP 0</span>
-  </button>
-
-  <!-- ============================================================
-       6. Cart drawer (right slide-in / bottom sheet) + overlay
-       ============================================================ -->
-  <div class="overlay" id="cartOverlay" aria-hidden="true"></div>
-
-  <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
-
-    <!-- View A: cart & details -->
-    <div class="drawer__view" id="cartView">
-      <header class="drawer__head">
-        <div>
-          <h2 class="drawer__title" id="cartTitle">Your order</h2>
-          <p class="drawer__meta" id="cartCountLabel">0 items</p>
-        </div>
-        <button class="drawer__close" id="drawerClose" type="button" aria-label="Close your order">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6L6 18"/>
-          </svg>
-        </button>
-      </header>
-
-      <div class="drawer__body">
-        <ul class="cart-lines" id="cartLines"></ul>
-
-        <div class="subtotal-row">
-          <span class="subtotal-row__label">Subtotal</span>
-          <strong class="subtotal-row__amt" id="subtotalAmt">EGP 0</strong>
-        </div>
-
-        <hr class="drawer__divider">
-
-        <h3 class="drawer__subhead">Your details</h3>
-        <p class="drawer__note">Optional — we&rsquo;d only use them to confirm your order.</p>
-
-        <div class="field">
-          <label class="field__label" for="custName">Name</label>
-          <input class="field__input" id="custName" name="custName" type="text" autocomplete="name" placeholder="e.g. Layla Hassan">
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="custPhone">Phone</label>
-          <input class="field__input" id="custPhone" name="custPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +20 100 123 4567" aria-describedby="phoneErr">
-          <p class="field-err" id="phoneErr" hidden>Please enter at least 7 digits — or leave the field blank.</p>
-        </div>
-
-        <p class="drawer-hint" id="placeHint" hidden>Your order is empty — add a dish or two first.</p>
-      </div>
-
-      <footer class="drawer__foot">
-        <button class="btn btn-primary btn-lg" id="placeOrderBtn" type="button">
-          <svg class="wa-glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 3.7a8.3 8.3 0 0 0-7.1 12.6L4 20.3l4.1-1a8.3 8.3 0 1 0 3.9-15.6z"/>
-            <path d="M9.4 8.5c.5 2.7 2.6 4.8 5.3 5.3l.9-1.5 2 .9c-.4 1.5-1.7 2.3-3.2 2-3.2-.6-5.8-3.2-6.4-6.4-.3-1.5.5-2.8 2-3.2l.9 2-1.5.9z"/>
-          </svg>
-          Place Order via WhatsApp
-        </button>
-        <button class="btn btn-ghost" id="clearCartBtn" type="button">Clear cart</button>
-      </footer>
-    </div>
-
-    <!-- View B: in-drawer confirmation (demo preview, no real messages) -->
-    <div class="drawer__view drawer__view--confirm" id="confirmView" hidden>
-      <header class="drawer__head">
-        <h2 class="drawer__title">Order preview</h2>
-        <button class="drawer__close" id="confirmClose" type="button" aria-label="Close order preview">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6L6 18"/>
-          </svg>
-        </button>
-      </header>
-
-      <div class="drawer__body confirm__body">
-        <p class="confirm__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <path d="M4 12.5l5.2 5L20 6.8"/>
-          </svg>
-        </p>
-        <h3 class="confirm__title" id="confirmTitle">Shukran!</h3>
-        <p class="confirm__sub">Here&rsquo;s the message your order would send:</p>
-        <pre class="confirm__msg" id="orderMsg" tabindex="0"></pre>
-        <p class="confirm__demo-note">
-          <strong>Demo preview</strong> — This template doesn&rsquo;t send real messages — on your live site, this order opens WhatsApp pre-filled. Get yours at
-          <a href="../../index.html">El-Peak →</a>
-        </p>
-      </div>
-
-      <footer class="drawer__foot drawer__foot--column">
-        <button class="btn btn-primary btn-lg" id="newOrderBtn" type="button">Start a new order</button>
-        <button class="btn btn-ghost" id="backToMenuBtn" type="button">Back to menu</button>
-      </footer>
-    </div>
-
   </div>
 
-  <!-- Screen-reader live region for cart updates -->
-  <p class="sr-only" id="cartStatus" role="status" aria-live="polite"></p>
+  <!-- ============ STORY ============ -->
+  <section class="story sec" id="story" aria-labelledby="story-title">
+    <div class="wrap story__grid">
+      <figure class="story__fig">
+        <div class="story__frame">
+          <img src="assets/r-interior.webp" width="1024" height="768" alt="Warm, low-lit dining room with wooden tables, patterned tiles and hanging brass lanterns." loading="lazy" decoding="async">
+        </div>
+        <span class="story__stamp" aria-hidden="true">Since<br>2014<br>✦</span>
+        <figcaption class="story__figcap"><span>The room — Raml Station, Alexandria</span><span>Fig. 02</span></figcaption>
+      </figure>
 
-  <!-- Micro-feedback toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="story__info">
+        <p class="sec-label eyebrow"><b>01</b> The room</p>
+        <h2 class="sec-title" id="story-title">A family table that grew into a <em>dining room.</em></h2>
+        <p>Al-Noor began, in this fictional telling, as one long table in a Raml Station apartment — grandparents arguing about the correct amount of cardamom, cousins rolling vine leaves faster than anyone could count them. The table got longer every year until the family opened a door onto the street.</p>
+        <p>Today the kitchen still works the old way: chickpeas soaked overnight, bread baked to order, kebabs minced fresh each morning and finished over open charcoal. The dining room is dark wood, brass light and the smell of charcoal and lemon — built for long dinners that turn into late nights.</p>
+        <dl class="story__facts">
+          <div><dt>01</dt><dd><b>Charcoal grill.</b> Every kebab, kofta and shish is finished over live coals, never on a flat-top.</dd></div>
+          <div><dt>02</dt><dd><b>Bread to order.</b> Flatbread goes into the oven when your mezze order lands — and comes out blistered.</dd></div>
+          <div><dt>03</dt><dd><b>Forty-two seats.</b> Tight, warm and loud in the best way. Walk-ins welcome; groups are best by phone.</dd></div>
+        </dl>
+        <p class="story__sign">— The Haddad family (fictional), keepers of the grill</p>
+        <p class="story__note"><b>Note</b> Al-Noor Kitchen is an imaginary restaurant built for this demo. Story, people and details are illustrative.</p>
+      </div>
+    </div>
+  </section>
 
-  <script src="js/menu-cart.js"></script>
+  <!-- ============ SIGNATURE / SPECIALS ============ -->
+  <section class="specials sec" id="specials" aria-labelledby="specials-title">
+    <div class="wrap">
+      <p class="sec-label eyebrow"><b>02</b> From the charcoal</p>
+      <div class="specials__grid">
+        <figure class="specials__fig">
+          <div class="specials__frame">
+            <img src="assets/r-shank.webp" width="800" height="800" alt="Slow-braised lamb shank with toasted almonds served over spiced freekeh on a white plate." loading="lazy" decoding="async">
+          </div>
+          <span class="specials__price" aria-hidden="true">Chef's plate<b>EGP 285</b></span>
+        </figure>
+        <div class="specials__info">
+          <h2 id="specials-title">Smoked Lamb Shank <em>with Freekeh.</em></h2>
+          <p>Our fictional head chef's favourite: a lamb shank braised six hours with dried lime, cardamom and pomegranate, then finished over the coals and laid on roasted green wheat freekeh with toasted almonds. One plate, no sharing — though you'll be asked to.</p>
+          <ul class="specials__meta" aria-label="Dish details">
+            <li>6-hour braise</li>
+            <li>Smoked over charcoal</li>
+            <li>Serves one, generously</li>
+          </ul>
+          <div class="specials__ctas">
+            <button class="btn btn--saffron" type="button" data-add="shank" data-qty="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add to order — EGP 285
+            </button>
+            <button class="btn btn--ghost" type="button" data-view="shank">Dish details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label eyebrow"><b>03</b> The menu</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title" id="menu-title">Order like a <em>local.</em></h2>
+          <p class="sec-lede">Thirteen dishes, all illustrative. Tap any photo for a closer look, then build a preview order — it stays in this browser only and nothing is ever sent to a kitchen.</p>
+        </div>
+      </div>
+
+      <div class="menu__bar">
+        <div class="tabs" role="group" aria-label="Filter the menu by course">
+          <button class="tab" type="button" data-cat="all" aria-pressed="true">All <span data-cat-count="all">13</span></button>
+          <button class="tab" type="button" data-cat="mezze" aria-pressed="false">Mezze &amp; starters <span data-cat-count="mezze">4</span></button>
+          <button class="tab" type="button" data-cat="grill" aria-pressed="false">From the charcoal <span data-cat-count="grill">5</span></button>
+          <button class="tab" type="button" data-cat="sweets" aria-pressed="false">Sweets <span data-cat-count="sweets">2</span></button>
+          <button class="tab" type="button" data-cat="drinks" aria-pressed="false">Drinks <span data-cat-count="drinks">2</span></button>
+        </div>
+        <p class="menu__status" id="menuStatus" role="status" aria-live="polite">Showing 13 of 13 dishes</p>
+      </div>
+
+      <div class="dishes" id="dishGrid"></div>
+
+      <div class="menu__foot">
+        <p><b>Allergies?</b> This is a demo, so nothing here is prepared anywhere. In a real restaurant the kitchen would talk you through the menu — dishes here mention sesame, gluten, dairy and nuts in their descriptions.</p>
+        <button class="btn btn--line" type="button" data-open-order aria-haspopup="dialog">View your order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label eyebrow"><b>04</b> Visit</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title" id="visit-title">Come hungry. <em>Stay late.</em></h2>
+          <p class="sec-lede">A fictional corner room in Raml Station. Everything below is illustrative — there is no real door to knock on, and no reservation is taken from this page.</p>
+        </div>
+      </div>
+
+      <div class="visit__grid">
+        <div class="visit__details">
+          <div class="visit__block">
+            <h3>Find us</h3>
+            <address>27 Corniche Road (fictional), Raml Station<br>Alexandria 21599, Egypt</address>
+          </div>
+          <div class="visit__block">
+            <h3>Talk to us</h3>
+            <p>+20 3 555 0142 <small>Illustrative number — not monitored</small></p>
+            <p>salam@alnoor-kitchen.example <small>Reserved demo address</small></p>
+          </div>
+          <div class="visit__block">
+            <h3>Hours</h3>
+            <dl class="visit__hours">
+              <div><dt>Saturday — Thursday</dt><dd>12:00 — 01:00</dd></div>
+              <div><dt>Friday</dt><dd>14:00 — 02:00</dd></div>
+              <div><dt>Grill fires</dt><dd>18:00 — 00:30</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="visit__map">
+          <svg viewBox="0 0 560 400" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Illustrative map of Raml Station, Alexandria</title>
+            <desc id="mapDesc">A stylised, not-to-scale map showing the Mediterranean sea, Corniche Road and a pin for Al-Noor Kitchen. Fictional and illustrative only.</desc>
+            <rect width="560" height="400" fill="#F5ECDD"/>
+            <!-- sea -->
+            <rect width="560" height="86" fill="#C9D6D0"/>
+            <path d="M0 86 C 90 74, 150 98, 240 88 S 420 74, 560 90" fill="none" stroke="#8FA79E" stroke-width="2"/>
+            <path d="M20 40 q 14 -12 28 0 t 28 0 M 120 52 q 14 -12 28 0 t 28 0 M 300 36 q 14 -12 28 0 t 28 0 M 430 56 q 14 -12 28 0 t 28 0" fill="none" stroke="#F5ECDD" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <text x="24" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.4" fill="#3F5A52">M E D I T E R R A N E A N</text>
+            <!-- city blocks -->
+            <g fill="#E7DAC4" stroke="#17100C" stroke-opacity="0.12">
+              <rect x="34" y="128" width="104" height="70" rx="2"/>
+              <rect x="158" y="128" width="120" height="70" rx="2"/>
+              <rect x="300" y="128" width="96" height="70" rx="2"/>
+              <rect x="416" y="128" width="110" height="70" rx="2"/>
+              <rect x="34" y="222" width="80" height="62" rx="2"/>
+              <rect x="134" y="222" width="144" height="62" rx="2"/>
+              <rect x="300" y="222" width="120" height="62" rx="2"/>
+              <rect x="440" y="222" width="86" height="62" rx="2"/>
+              <rect x="34" y="306" width="128" height="66" rx="2"/>
+              <rect x="184" y="306" width="94" height="66" rx="2"/>
+              <rect x="300" y="306" width="100" height="66" rx="2"/>
+              <rect x="422" y="306" width="104" height="66" rx="2"/>
+            </g>
+            <!-- roads -->
+            <g stroke="#F5ECDD" stroke-width="14" stroke-linecap="round" fill="none">
+              <path d="M0 112 H560"/><path d="M0 208 H560"/><path d="M0 292 H560"/>
+              <path d="M146 112 V400"/><path d="M284 112 V400"/><path d="M406 112 V400"/>
+            </g>
+            <g stroke="#17100C" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 7" fill="none">
+              <path d="M0 112 H560"/><path d="M0 208 H560"/><path d="M284 112 V400"/>
+            </g>
+            <!-- labels -->
+            <g font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2" fill="#5a4d41">
+              <text x="20" y="106">CORNICHE ROAD</text>
+              <text x="300" y="201">SIDI EL-METWALLI ST</text>
+              <text x="294" y="346" transform="rotate(-90 294 346)">EL-NOOR LANE</text>
+            </g>
+            <!-- pin -->
+            <g transform="translate(322 236)">
+              <circle r="30" fill="#9E2B33" opacity="0.14"/>
+              <path d="M0 10 C -15 -8, -19 -16, -19 -24 a 19 19 0 1 1 38 0 c 0 8 -4 16 -19 34 Z" fill="#9E2B33"/>
+              <circle cy="-24" r="7.5" fill="#F5ECDD"/>
+              <rect x="18" y="-50" width="150" height="40" rx="3" fill="#17100C"/>
+              <text x="30" y="-32" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2" fill="#D99B2B">AL-NOOR KITCHEN</text>
+              <text x="30" y="-19" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.6" fill="#F5ECDD">RAML STATION · ON THE CORNICHE</text>
+            </g>
+            <text x="24" y="386" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="2" fill="#7a6c5e">ILLUSTRATIVE MAP · NOT TO SCALE · NO REAL ADDRESS</text>
+          </svg>
+          <figcaption>Fig. 03 — An authored, illustrative map. No map service, API or tracking is loaded.</figcaption>
+        </figure>
+
+        <div class="visit__know">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Walk-ins are welcome; the grill runs from 18:00.</li>
+            <li>Mezze and bread suit sharing — the grill plates do not.</li>
+            <li>Groups of six or more would call ahead in a real restaurant.</li>
+            <li>The fictional menu is alcohol-free and pork-free; it is an invented kitchen and claims no certification.</li>
+          </ul>
+          <p class="visit__demo"><b>Demo note</b> This page takes no reservations, opens no maps and calls no one. Ordering is a preview saved to this browser only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__word">Al-<em>Noor</em></p>
+        <p class="site-footer__tag">Charcoal kitchen &amp; mezze bar — a fictional restaurant in Raml Station, Alexandria, imagined and built as an interactive demo.</p>
+      </div>
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <h2>Explore</h2>
+          <a href="#story">The room</a>
+          <a href="#specials">Signature dish</a>
+          <a href="#menu">Menu</a>
+          <a href="#visit">Visit</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>This demo</h2>
+          <a href="#" data-open-order>Your order</a>
+          <a href="../../index.html">El-Peak Studio</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bar">
+      <p>© <span data-year>2026</span> Al-Noor Kitchen — fictional restaurant demo built by El-Peak Studio. No real restaurant, people, prices or orders exist here.</p>
+      <p><a href="../../index.html">← All El-Peak demos</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE ORDER BAR ============ -->
+<div class="mbar" data-mbar hidden>
+  <button class="mbar__btn" type="button" data-open-order aria-haspopup="dialog" aria-label="View your order">
+    <span class="mbar__bag" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.2 11.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <b data-count>0</b>
+    </span>
+    <span class="mbar__txt"><small>Your order</small><strong data-total>EGP 0</strong></span>
+    <span class="mbar__go">View order →</span>
+  </button>
+</div>
+
+<!-- ============ ORDER DRAWER ============ -->
+<dialog class="drawer" id="orderDrawer" aria-labelledby="drawerTitle">
+  <div class="drawer__in">
+    <header class="drawer__head">
+      <div>
+        <p class="eyebrow">Preview order</p>
+        <h2 id="drawerTitle">Your table's order</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="drawer__body">
+      <div class="drawer__empty" data-empty>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16h28l2.4 23a3 3 0 0 1-3 3.4H10.6a3 3 0 0 1-3-3.4L10 16Z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/><path d="M18 26c2.4 3.2 9.6 3.2 12 0"/></svg>
+        <h3>Nothing on the table yet.</h3>
+        <p>Add a few mezze, something from the charcoal and a mint lemonade. Your picks are kept in this browser so they survive a refresh.</p>
+        <button class="btn btn--dark" type="button" data-browse>Browse the menu</button>
+      </div>
+
+      <ul class="olist" id="orderList" aria-label="Items in your order"></ul>
+
+      <div class="done" data-done hidden>
+        <span class="done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#17100C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <p class="eyebrow">Demo preview · nothing sent</p>
+        <h3>That's the whole flow — and nothing left the page.</h3>
+        <p>On a live restaurant site this is where the order would go to the kitchen or WhatsApp. Here it is only a preview: no payment was taken, no message was sent and no table was booked.</p>
+        <div class="done__receipt"><span data-done-summary>0 items</span><strong data-done-total>EGP 0</strong></div>
+        <button class="btn btn--dark" type="button" data-keep>Back to my order</button>
+        <button class="drawer__clear" type="button" data-startover>Start a new order</button>
+      </div>
+    </div>
+
+    <footer class="drawer__foot" data-foot hidden>
+      <div class="drawer__sub"><span>Subtotal</span><strong data-subtotal>EGP 0</strong></div>
+      <p class="drawer__note">Preview only — nothing is sent, charged or cooked. Your order is saved in this browser (localStorage key “alnoor-cart”) and never leaves your device.</p>
+      <button class="btn btn--dark btn--block" type="button" data-preview>Preview order
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <button class="drawer__clear" type="button" data-clear>Clear order</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- ============ DISH QUICK VIEW ============ -->
+<dialog class="dish-dialog" id="dishDialog" aria-labelledby="dishDialogTitle">
+  <div class="dd">
+    <div class="dd__media">
+      <img id="ddImg" src="assets/r-hummus.webp" width="800" height="800" alt="">
+      <span class="dd__badge" id="ddBadge"></span>
+    </div>
+    <button class="icon-btn dd__close" type="button" data-close-dish aria-label="Close dish details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="dd__body">
+      <p class="eyebrow" id="ddCat">Mezze &amp; starters</p>
+      <h2 class="dd__title" id="dishDialogTitle">Creamy Hummus</h2>
+      <p class="dd__desc" id="ddDesc"></p>
+      <p class="dd__note" id="ddNote"></p>
+      <div class="dd__buy">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" data-dd-dec aria-label="Decrease quantity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="ddQty" aria-live="polite">1</output>
+          <button type="button" data-dd-inc aria-label="Increase quantity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn--dark dd__add" type="button" id="ddAdd" data-add-dish>Add to order — EGP 85</button>
+      </div>
+      <p class="dd__fine">Demo dish · adding it only updates the preview order in this browser</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
